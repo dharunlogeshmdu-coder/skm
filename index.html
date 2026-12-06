@@ -1476,6 +1476,34 @@
       return `${months[parseInt(m, 10) - 1] || m} ${y}`;
     }
 
+    function formatTimeAMPM(time24) {
+      if (!time24 || typeof time24 !== 'string') return '';
+      if (/am|pm/i.test(time24)) return time24.toUpperCase();
+      const parts = time24.split(':');
+      if (parts.length < 2) return time24;
+      let h = parseInt(parts[0], 10);
+      const m = parts[1].padStart(2, '0');
+      if (isNaN(h)) return time24;
+      const period = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+      return `${String(h).padStart(2, '0')}:${m} ${period}`;
+    }
+
+    function formatShiftTimingAMPM(timingStr) {
+      if (!timingStr) return '';
+      if (/am|pm/i.test(timingStr)) return timingStr;
+      return timingStr.replace(/\b(\d{1,2}:\d{2})\b/g, (match) => formatTimeAMPM(match));
+    }
+
+    function getCurrentTimeAMPM(includeSeconds = false) {
+      return new Date().toLocaleTimeString('en-US', {
+        hour: '2-digit',
+        minute: '2-digit',
+        ...(includeSeconds ? { second: '2-digit' } : {}),
+        hour12: true
+      });
+    }
+
     // -------------------------------------------------------------------------
     // 1. DEFAULT DEMO DATA & LOCALSTORAGE PERSISTENCE
     // -------------------------------------------------------------------------
@@ -1488,12 +1516,12 @@
 
       return {
         shifts: [
-          { id: 'Morning', label: 'Morning Tiffin', timing: '06:00 - 14:00' },
-          { id: 'Afternoon', label: 'Afternoon Meals', timing: '14:00 - 20:00' },
-          { id: 'Night', label: 'Night Dinner', timing: '20:00 - 01:00' }
+          { id: 'Morning', label: 'Morning Tiffin', timing: '06:00 AM - 02:00 PM' },
+          { id: 'Afternoon', label: 'Afternoon Meals', timing: '02:00 PM - 08:00 PM' },
+          { id: 'Night', label: 'Night Dinner', timing: '08:00 PM - 01:00 AM' }
         ],
         staff: [
-          { id: 'STF-01', name: 'Murugan S.', role: 'Tiffin Counter', shift: 'Morning', openingFloat: 3000, phone: '98421-11021', status: 'Handed Over', actualCashCounted: 5400, handoverNotes: 'Morning tiffin settled.', closedAt: '14:05' },
+          { id: 'STF-01', name: 'Murugan S.', role: 'Tiffin Counter', shift: 'Morning', openingFloat: 3000, phone: '98421-11021', status: 'Handed Over', actualCashCounted: 5400, handoverNotes: 'Morning tiffin settled.', closedAt: '02:05 PM' },
           { id: 'STF-02', name: 'Karthik R.', role: 'Main Cashier', shift: 'Afternoon', openingFloat: 4000, phone: '98421-22045', status: 'Active', actualCashCounted: null, handoverNotes: '', closedAt: null },
           { id: 'STF-03', name: 'Priya D.', role: 'Parcel & Online', shift: 'Afternoon', openingFloat: 2000, phone: '98421-33089', status: 'Active', actualCashCounted: null, handoverNotes: '', closedAt: null },
           { id: 'STF-04', name: 'Selvam K.', role: 'Main Cashier', shift: 'Night', openingFloat: 3500, phone: '98421-44012', status: 'Active', actualCashCounted: null, handoverNotes: '', closedAt: null }
@@ -1523,7 +1551,7 @@
             id: 'SKM-1050',
             date: todayStr,
             month: todayStr.slice(0, 7),
-            printedAt: '17:10',
+            printedAt: '05:10 PM',
             shift: 'Afternoon',
             staffId: 'STF-02',
             staffNameSnapshot: 'Karthik R.',
@@ -1545,13 +1573,13 @@
           }
         ],
         bills: [
-          { id: 'SKM-1018', date: prevMonthDate2, month: prevMonthDate2.slice(0, 7), time: '14:25', shift: 'Afternoon', staffId: 'STF-02', customerTier: 'Guest', diningMode: 'Dine-In', diningRef: 'Table 8', items: [{ name: 'Madurai Mutton Biryani', qty: 4, price: 285, note: '' }], subtotal: 1140, discount: 0, packingCharge: 0, gstApplied: true, sgst: 28.50, cgst: 28.50, total: 1197, paymentMode: 'Card', isVoided: false },
-          { id: 'SKM-1025', date: prevMonthDate1, month: prevMonthDate1.slice(0, 7), time: '19:45', shift: 'Night', staffId: 'STF-04', customerTier: 'Regular', diningMode: 'Parcel', diningRef: 'Parcel #P-09', items: [{ name: 'Chettinad Chicken Gravy', qty: 3, price: 195, note: '' }], subtotal: 585, discount: 0, packingCharge: 20, gstApplied: true, sgst: 15.13, cgst: 15.13, total: 635, paymentMode: 'UPI', isVoided: false },
-          { id: 'SKM-1031', date: curMonthEarlyStr, month: curMonthEarlyStr.slice(0, 7), time: '13:30', shift: 'Morning', staffId: 'STF-01', customerTier: 'Regular', diningMode: 'Dine-In', diningRef: 'Table 5', items: [{ name: 'Full South Indian Meals', qty: 6, price: 130, note: '' }], subtotal: 780, discount: 0, packingCharge: 0, gstApplied: true, sgst: 19.50, cgst: 19.50, total: 819, paymentMode: 'Cash', isVoided: false },
-          { id: 'SKM-1038', date: yesterdayStr, month: yesterdayStr.slice(0, 7), time: '13:50', shift: 'Morning', staffId: 'STF-01', customerTier: 'Regular', diningMode: 'Dine-In', diningRef: 'Table 9', items: [{ name: 'Full South Indian Meals', qty: 5, price: 130, note: '' }], subtotal: 650, discount: 0, packingCharge: 0, gstApplied: true, sgst: 16.25, cgst: 16.25, total: 683, paymentMode: 'Cash', isVoided: false },
-          { id: 'SKM-1041', date: todayStr, month: todayStr.slice(0, 7), time: '08:15', shift: 'Morning', staffId: 'STF-01', customerTier: 'Regular', diningMode: 'Dine-In', diningRef: 'Table 3', items: [{ name: 'Ghee Roast Dosa', qty: 2, price: 80, note: '' }, { name: 'Kumbakonam Filter Coffee', qty: 3, price: 30, note: '' }], subtotal: 250, discount: 0, packingCharge: 0, gstApplied: true, sgst: 6.25, cgst: 6.25, total: 263, paymentMode: 'Cash', isVoided: false },
-          { id: 'SKM-1045', date: todayStr, month: todayStr.slice(0, 7), time: '14:35', shift: 'Afternoon', staffId: 'STF-02', customerTier: 'Regular', diningMode: 'Dine-In', diningRef: 'Table 1', items: [{ name: 'Chicken Dum Biryani', qty: 2, price: 200, note: '' }, { name: 'Mutton Sukka Varuval', qty: 1, price: 240, note: '' }], subtotal: 640, discount: 0, packingCharge: 0, gstApplied: true, sgst: 16.00, cgst: 16.00, total: 672, paymentMode: 'Cash', isVoided: false },
-          { id: 'SKM-1048', date: todayStr, month: todayStr.slice(0, 7), time: '16:20', shift: 'Afternoon', staffId: 'STF-03', customerTier: 'Guest', diningMode: 'Online Order', diningRef: 'Zomato #ZM-419', items: [{ name: 'Famous Madurai Jigarthanda', qty: 4, price: 95, note: '' }], subtotal: 380, discount: 0, packingCharge: 10, gstApplied: true, sgst: 9.75, cgst: 9.75, total: 410, paymentMode: 'UPI', isVoided: false }
+          { id: 'SKM-1018', date: prevMonthDate2, month: prevMonthDate2.slice(0, 7), time: '02:25 PM', shift: 'Afternoon', staffId: 'STF-02', customerTier: 'Guest', diningMode: 'Dine-In', diningRef: 'Table 8', items: [{ name: 'Madurai Mutton Biryani', qty: 4, price: 285, note: '' }], subtotal: 1140, discount: 0, packingCharge: 0, gstApplied: true, sgst: 28.50, cgst: 28.50, total: 1197, paymentMode: 'Card', isVoided: false },
+          { id: 'SKM-1025', date: prevMonthDate1, month: prevMonthDate1.slice(0, 7), time: '07:45 PM', shift: 'Night', staffId: 'STF-04', customerTier: 'Regular', diningMode: 'Parcel', diningRef: 'Parcel #P-09', items: [{ name: 'Chettinad Chicken Gravy', qty: 3, price: 195, note: '' }], subtotal: 585, discount: 0, packingCharge: 20, gstApplied: true, sgst: 15.13, cgst: 15.13, total: 635, paymentMode: 'UPI', isVoided: false },
+          { id: 'SKM-1031', date: curMonthEarlyStr, month: curMonthEarlyStr.slice(0, 7), time: '01:30 PM', shift: 'Morning', staffId: 'STF-01', customerTier: 'Regular', diningMode: 'Dine-In', diningRef: 'Table 5', items: [{ name: 'Full South Indian Meals', qty: 6, price: 130, note: '' }], subtotal: 780, discount: 0, packingCharge: 0, gstApplied: true, sgst: 19.50, cgst: 19.50, total: 819, paymentMode: 'Cash', isVoided: false },
+          { id: 'SKM-1038', date: yesterdayStr, month: yesterdayStr.slice(0, 7), time: '01:50 PM', shift: 'Morning', staffId: 'STF-01', customerTier: 'Regular', diningMode: 'Dine-In', diningRef: 'Table 9', items: [{ name: 'Full South Indian Meals', qty: 5, price: 130, note: '' }], subtotal: 650, discount: 0, packingCharge: 0, gstApplied: true, sgst: 16.25, cgst: 16.25, total: 683, paymentMode: 'Cash', isVoided: false },
+          { id: 'SKM-1041', date: todayStr, month: todayStr.slice(0, 7), time: '08:15 AM', shift: 'Morning', staffId: 'STF-01', customerTier: 'Regular', diningMode: 'Dine-In', diningRef: 'Table 3', items: [{ name: 'Ghee Roast Dosa', qty: 2, price: 80, note: '' }, { name: 'Kumbakonam Filter Coffee', qty: 3, price: 30, note: '' }], subtotal: 250, discount: 0, packingCharge: 0, gstApplied: true, sgst: 6.25, cgst: 6.25, total: 263, paymentMode: 'Cash', isVoided: false },
+          { id: 'SKM-1045', date: todayStr, month: todayStr.slice(0, 7), time: '02:35 PM', shift: 'Afternoon', staffId: 'STF-02', customerTier: 'Regular', diningMode: 'Dine-In', diningRef: 'Table 1', items: [{ name: 'Chicken Dum Biryani', qty: 2, price: 200, note: '' }, { name: 'Mutton Sukka Varuval', qty: 1, price: 240, note: '' }], subtotal: 640, discount: 0, packingCharge: 0, gstApplied: true, sgst: 16.00, cgst: 16.00, total: 672, paymentMode: 'Cash', isVoided: false },
+          { id: 'SKM-1048', date: todayStr, month: todayStr.slice(0, 7), time: '04:20 PM', shift: 'Afternoon', staffId: 'STF-03', customerTier: 'Guest', diningMode: 'Online Order', diningRef: 'Zomato #ZM-419', items: [{ name: 'Famous Madurai Jigarthanda', qty: 4, price: 95, note: '' }], subtotal: 380, discount: 0, packingCharge: 10, gstApplied: true, sgst: 9.75, cgst: 9.75, total: 410, paymentMode: 'UPI', isVoided: false }
         ],
         activeShift: 'Afternoon',
         activeStaffId: 'STF-02',
@@ -1574,12 +1602,37 @@
               const gst = typeof item.guestPrice === 'number' ? item.guestPrice : Math.ceil((reg * 1.15) / 5) * 5;
               return { ...item, regularPrice: reg, guestPrice: gst };
             });
+            parsed.shifts = Array.isArray(parsed.shifts) ? parsed.shifts.map(sh => ({
+              ...sh,
+              timing: formatShiftTimingAMPM(sh.timing)
+            })) : getDefaultData().shifts;
+            parsed.staff = parsed.staff.map(st => ({
+              ...st,
+              closedAt: st.closedAt ? formatTimeAMPM(st.closedAt) : null
+            }));
             parsed.bills = parsed.bills.map(b => {
               const d = b.date || todayStr;
-              return { ...b, date: d, month: b.month || d.slice(0, 7), customerTier: b.customerTier || 'Regular', isVoided: Boolean(b.isVoided) };
+              return {
+                ...b,
+                time: formatTimeAMPM(b.time),
+                voidedAt: b.voidedAt ? formatTimeAMPM(b.voidedAt) : b.voidedAt,
+                date: d,
+                month: b.month || d.slice(0, 7),
+                customerTier: b.customerTier || 'Regular',
+                isVoided: Boolean(b.isVoided)
+              };
             });
-            parsed.pendingBills = Array.isArray(parsed.pendingBills) ? parsed.pendingBills.map(pb => ({ ...pb, isVoided: Boolean(pb.isVoided) })) : [];
-            parsed.shortages = Array.isArray(parsed.shortages) ? parsed.shortages : [];
+            parsed.pendingBills = Array.isArray(parsed.pendingBills) ? parsed.pendingBills.map(pb => ({
+              ...pb,
+              printedAt: formatTimeAMPM(pb.printedAt),
+              voidedAt: pb.voidedAt ? formatTimeAMPM(pb.voidedAt) : pb.voidedAt,
+              isVoided: Boolean(pb.isVoided)
+            })) : [];
+            parsed.shortages = Array.isArray(parsed.shortages) ? parsed.shortages.map(s => ({
+              ...s,
+              time: formatTimeAMPM(s.time),
+              restockedAt: s.restockedAt ? formatTimeAMPM(s.restockedAt) : s.restockedAt
+            })) : [];
             return parsed;
           }
         }
@@ -1713,7 +1766,7 @@
 
     function updateClock() {
       const now = new Date();
-      const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+      const timeStr = getCurrentTimeAMPM(true);
       const dateStr = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
       const el = document.getElementById('live-clock');
       if (el) el.textContent = `${dateStr} • ${timeStr}`;
@@ -2298,8 +2351,7 @@
     function printKitchenOrderTicket() {
       if (uiState.cart.length === 0) return;
       const activeStaff = DB.staff.find(s => s.id === DB.activeStaffId);
-      const now = new Date();
-      const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
+      const timeStr = getCurrentTimeAMPM(false);
       const dateStr = formatDisplayDate(getLocalISODate(0));
       const ref = getCurrentDiningReference();
 
@@ -2338,8 +2390,7 @@
       if (uiState.cart.length === 0) return;
 
       const totals = calculateOrderTotals();
-      const now = new Date();
-      const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
+      const timeStr = getCurrentTimeAMPM(false);
       const todayIso = getLocalISODate(0);
       const billId = `SKM-${DB.billCounter++}`;
       const ref = getCurrentDiningReference();
@@ -2406,7 +2457,7 @@
         'Mark as Voided',
         () => {
           pb.isVoided = true;
-          pb.voidedAt = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
+          pb.voidedAt = getCurrentTimeAMPM(false);
           saveToStorage();
           refreshAll();
           showToast('Bill Marked Voided', `${pb.id} struck through and kept in safety log.`, 'warning');
@@ -2477,7 +2528,7 @@
         }
       }
 
-      const settledTime = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
+      const settledTime = getCurrentTimeAMPM(false);
       const settledBill = {
         id: pb.id,
         date: pb.date,
@@ -2532,8 +2583,7 @@
         }
       }
 
-      const now = new Date();
-      const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
+      const timeStr = getCurrentTimeAMPM(false);
       const todayIso = getLocalISODate(0);
       const billId = `SKM-${DB.billCounter++}`;
       const ref = getCurrentDiningReference();
@@ -3330,9 +3380,9 @@
       };
 
       const buckets = [
-        { title: 'Morning Top 5', sub: '06:00 - 14:00 Tiffin', badgeCls: 'bg-amber-100 text-amber-900 border-amber-300', items: buildTop5('Morning') },
-        { title: 'Evening / Afternoon Top 5', sub: '14:00 - 20:00 Meals & Snacks', badgeCls: 'bg-orange-100 text-orange-900 border-orange-300', items: buildTop5('Afternoon') },
-        { title: 'Night Top 5', sub: '20:00 - 01:00 Dinner', badgeCls: 'bg-indigo-100 text-indigo-900 border-indigo-300', items: buildTop5('Night') },
+        { title: 'Morning Top 5', sub: '06:00 AM - 02:00 PM Tiffin', badgeCls: 'bg-amber-100 text-amber-900 border-amber-300', items: buildTop5('Morning') },
+        { title: 'Evening / Afternoon Top 5', sub: '02:00 PM - 08:00 PM Meals & Snacks', badgeCls: 'bg-orange-100 text-orange-900 border-orange-300', items: buildTop5('Afternoon') },
+        { title: 'Night Top 5', sub: '08:00 PM - 01:00 AM Dinner', badgeCls: 'bg-indigo-100 text-indigo-900 border-indigo-300', items: buildTop5('Night') },
         { title: 'Overall Week Max Top 5', sub: 'All Shifts Combined', badgeCls: 'bg-emerald-100 text-emerald-900 border-emerald-300', items: buildTop5('ALL') }
       ];
 
@@ -3480,7 +3530,7 @@
 
       const activeStaff = DB.staff.find(s => s.id === DB.activeStaffId);
       const todayIso = getLocalISODate(0);
-      const timeStr = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
+      const timeStr = getCurrentTimeAMPM(false);
 
       item.inStock = false;
       if (!Array.isArray(DB.shortages)) DB.shortages = [];
@@ -3514,7 +3564,7 @@
       const entry = (DB.shortages || []).find(s => s.id === shortageId);
       if (!entry) return;
       entry.restocked = true;
-      entry.restockedAt = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
+      entry.restockedAt = getCurrentTimeAMPM(false);
 
       const menuItem = DB.menu.find(m => m.id === entry.itemId);
       if (menuItem) menuItem.inStock = true;
@@ -3579,7 +3629,7 @@
         'Mark as Voided',
         () => {
           bill.isVoided = true;
-          bill.voidedAt = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
+          bill.voidedAt = getCurrentTimeAMPM(false);
           saveToStorage();
           refreshAll();
           showToast('Bill Voided', `Bill ${bill.id} struck through and deducted from shift totals.`, 'warning');
@@ -4717,11 +4767,10 @@
           return;
         }
 
-        const now = new Date();
         staff.status = 'Handed Over';
         staff.actualCashCounted = actualCash;
         staff.handoverNotes = document.getElementById('rec-handover-notes').value.trim();
-        staff.closedAt = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
+        staff.closedAt = getCurrentTimeAMPM(false);
 
         saveToStorage();
         closeReconcile();
