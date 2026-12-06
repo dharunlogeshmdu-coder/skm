@@ -262,7 +262,6 @@
             <div class="hidden sm:flex items-center gap-1.5 text-[11px] text-slate-500 font-medium shrink-0">
               <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-[10px] font-bold">F2</kbd> Search
               <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-[10px] font-bold ml-1">F8</kbd> Print Bill
-              <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-[10px] font-bold ml-1">F9</kbd> Settle
             </div>
           </div>
 
@@ -414,41 +413,15 @@
               </div>
             </div>
 
-            <!-- Instant Settle Payment Mode Pills -->
-            <div class="grid grid-cols-4 gap-1" id="payment-mode-grid">
-              <button type="button" data-mode="Cash" class="pay-mode-btn active py-1.5 px-1.5 rounded-lg border-2 border-amber-600 bg-amber-50 text-amber-900 text-[11px] font-bold cursor-pointer">Cash</button>
-              <button type="button" data-mode="UPI" class="pay-mode-btn py-1.5 px-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 text-[11px] font-semibold cursor-pointer">UPI</button>
-              <button type="button" data-mode="Card" class="pay-mode-btn py-1.5 px-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 text-[11px] font-semibold cursor-pointer">Card</button>
-              <button type="button" data-mode="Split" class="pay-mode-btn py-1.5 px-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 text-[11px] font-semibold cursor-pointer">Split</button>
-            </div>
-
-            <div id="split-payment-box" class="hidden p-2 bg-amber-50/80 border border-amber-200 rounded-xl space-y-1">
-              <div class="grid grid-cols-2 gap-2">
-                <div>
-                  <label class="block text-[10px] font-bold text-amber-900 uppercase">Cash (₹)</label>
-                  <input id="split-cash-input" type="number" min="0" step="1" class="w-full px-2 py-1 text-xs font-bold bg-white border border-amber-300 rounded-lg tabular-nums" value="0" />
-                </div>
-                <div>
-                  <label class="block text-[10px] font-bold text-amber-900 uppercase">UPI (₹)</label>
-                  <input id="split-upi-input" type="number" min="0" step="1" class="w-full px-2 py-1 text-xs font-bold bg-white border border-amber-300 rounded-lg tabular-nums" value="0" />
-                </div>
-              </div>
-              <div id="split-validation-msg" class="text-[10px] font-semibold text-emerald-700">Split matches Grand Total</div>
-            </div>
-
-            <!-- 2-Step & Instant Billing Action Buttons -->
-            <div class="grid grid-cols-12 gap-1.5 pt-0.5">
-              <button id="btn-print-kot" type="button" class="col-span-3 py-2.5 px-2 rounded-xl bg-slate-800 hover:bg-slate-900 disabled:bg-slate-300 text-white font-bold text-xs transition flex items-center justify-center gap-1 cursor-pointer" title="Print Kitchen Order Ticket">
+            <!-- Step 1 Billing Action Buttons (KOT & Print Bill to Awaiting Payment Queue) -->
+            <div class="grid grid-cols-12 gap-2 pt-0.5">
+              <button id="btn-print-kot" type="button" class="col-span-4 py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-900 disabled:bg-slate-300 text-white font-bold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer" title="Print Kitchen Order Ticket">
                 <i data-lucide="flame" class="w-3.5 h-3.5 text-amber-400"></i>
-                <span>KOT</span>
+                <span>Print KOT</span>
               </button>
-              <button id="btn-print-pending-bill" type="button" class="col-span-5 py-2.5 px-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 disabled:bg-slate-300 text-white font-extrabold text-xs shadow-sm transition flex items-center justify-center gap-1 cursor-pointer" title="Step 1: Print Customer Bill & Park in Awaiting Payment Queue [F8]">
-                <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+              <button id="btn-print-pending-bill" type="button" class="col-span-8 py-2.5 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 disabled:bg-slate-300 text-white font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer" title="Step 1: Print Customer Bill & Park in Awaiting Payment Queue [F8]">
+                <i data-lucide="printer" class="w-4 h-4"></i>
                 <span>1. Print Bill [F8]</span>
-              </button>
-              <button id="btn-complete-sale" type="button" class="col-span-4 py-2.5 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 text-white font-extrabold text-xs shadow-sm transition flex items-center justify-center gap-1 cursor-pointer" title="Instant Settle & Print Paid Receipt [F9]">
-                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
-                <span>Settle [F9]</span>
               </button>
             </div>
           </div>
@@ -2164,32 +2137,14 @@
       document.getElementById('summary-cgst').textContent = formatINR(totals.cgst);
       document.getElementById('summary-total').textContent = formatINR(totals.grandTotal);
 
-      if (uiState.paymentMode === 'Split') {
-        syncSplitInputs(totals.grandTotal);
-      }
-
       const activeStaff = DB.staff.find(s => s.id === DB.activeStaffId);
       const isClosed = activeStaff && activeStaff.status === 'Handed Over';
-      document.getElementById('btn-complete-sale').disabled = isClosed || uiState.cart.length === 0;
       document.getElementById('btn-print-pending-bill').disabled = isClosed || uiState.cart.length === 0;
       document.getElementById('btn-print-kot').disabled = isClosed || uiState.cart.length === 0;
 
       renderDiningSubSelector();
       renderPendingBillsQueue();
       lucide.createIcons();
-    }
-
-    function syncSplitInputs(grandTotal) {
-      const cash = parseFloat(document.getElementById('split-cash-input').value) || 0;
-      const upi = parseFloat(document.getElementById('split-upi-input').value) || 0;
-      const msg = document.getElementById('split-validation-msg');
-      if (Math.abs((cash + upi) - grandTotal) < 0.01 && cash > 0 && upi > 0) {
-        msg.textContent = `Split matches Grand Total (${formatINR(grandTotal)})`;
-        msg.className = 'text-[10px] font-semibold text-emerald-700';
-      } else {
-        msg.textContent = `Split sum (${formatINR(cash + upi)}) must equal ${formatINR(grandTotal)}`;
-        msg.className = 'text-[10px] font-semibold text-rose-600';
-      }
     }
 
     function renderPendingBillsQueue() {
@@ -4315,7 +4270,7 @@
         renderShortageSuggestions();
       });
 
-      // Global Fast Billing Keyboard Shortcuts (F2 = Focus Search, F8 = Print Bill & Park, F9 = Instant Settle)
+      // Global Fast Billing Keyboard Shortcuts (F2 = Focus Search, F8 = Print Bill & Park)
       document.addEventListener('keydown', (e) => {
         if (uiState.activeTab !== 'pos') return;
         if (e.key === 'F2') {
@@ -4326,11 +4281,6 @@
           e.preventDefault();
           if (uiState.cart.length > 0) {
             printAndParkPendingBill();
-          }
-        } else if (e.key === 'F9') {
-          e.preventDefault();
-          if (uiState.cart.length > 0) {
-            settleAndPrintBill();
           }
         }
       });
@@ -4415,10 +4365,10 @@
         uiState.applyGst = e.target.checked;
         renderOrderCart();
       });
-      // KOT, Step 1 Print Bill (Park Unpaid) & Direct Settle Bill
+
+      // KOT & Step 1 Print Bill (Park Unpaid in Awaiting Payment Queue)
       document.getElementById('btn-print-kot').addEventListener('click', printKitchenOrderTicket);
       document.getElementById('btn-print-pending-bill').addEventListener('click', printAndParkPendingBill);
-      document.getElementById('btn-complete-sale').addEventListener('click', settleAndPrintBill);
 
       // Step 2 Settle Pending Bill Modal Events
       const closeSettlePending = () => document.getElementById('settle-pending-modal').classList.add('hidden');
