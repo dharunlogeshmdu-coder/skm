@@ -2283,6 +2283,22 @@
     // -------------------------------------------------------------------------
     // 6. TAB 1: COMPACT POS MENU (ONLY NAME & PRICE) & SPACIOUS CURRENT ORDER
     // -------------------------------------------------------------------------
+    function getOccupiedTablesMap() {
+      const occupied = {};
+      (DB.pendingBills || []).forEach(pb => {
+        if (!pb.isVoided && pb.diningMode === 'Dine-In' && pb.diningRef) {
+          occupied[pb.diningRef] = pb;
+        }
+      });
+      return occupied;
+    }
+
+    window.selectDiningTable = function(tableName) {
+      uiState.diningRef = tableName;
+      renderDiningSubSelector();
+      renderOrderCart();
+    };
+
     function renderDiningSubSelector() {
       const container = document.getElementById('dining-sub-selector');
       if (!container) return;
@@ -2290,12 +2306,51 @@
       if (uiState.diningMode === 'Dine-In') {
         const tables = Array.from({ length: 14 }, (_, i) => `Table ${i + 1}`);
         if (!tables.includes(uiState.diningRef)) uiState.diningRef = 'Table 1';
+        const occupiedMap = getOccupiedTablesMap();
+        const isCurrentOccupied = Boolean(occupiedMap[uiState.diningRef]);
+        const isCurrentActive = uiState.cart.length > 0;
+
         container.innerHTML = `
-          <div class="flex items-center justify-between bg-white border border-slate-200 rounded-xl px-3 py-1.5">
-            <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Dining Table</span>
-            <select id="dining-ref-select" class="text-xs font-extrabold text-amber-900 bg-transparent focus:outline-none cursor-pointer">
-              ${tables.map(t => `<option value="${t}" ${uiState.diningRef === t ? 'selected' : ''}>${t}</option>`).join('')}
-            </select>
+          <div class="bg-white border border-slate-200 rounded-xl p-2 space-y-1.5">
+            <div class="flex items-center justify-between px-0.5">
+              <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Select Dining Table</span>
+              <div class="flex items-center gap-2 text-[10px] font-bold">
+                <span class="flex items-center gap-1 text-slate-500"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Free</span>
+                <span class="flex items-center gap-1 text-rose-700"><span class="w-2 h-2 rounded-full bg-rose-600"></span>Occupied (Unsettled)</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-7 gap-1">
+              ${tables.map(t => {
+                const num = t.replace('Table ', 'T');
+                const isSelected = uiState.diningRef === t;
+                const isOccupied = Boolean(occupiedMap[t]) || (isSelected && isCurrentActive);
+                let btnClass = '';
+                if (isOccupied) {
+                  btnClass = isSelected
+                    ? 'bg-rose-600 text-white border-2 border-rose-900 shadow-sm font-extrabold'
+                    : 'bg-rose-600 hover:bg-rose-700 text-white border border-rose-700 font-extrabold';
+                } else {
+                  btnClass = isSelected
+                    ? 'bg-emerald-600 text-white border-2 border-emerald-900 shadow-sm font-extrabold'
+                    : 'bg-slate-50 hover:bg-emerald-50 text-slate-700 border border-slate-200 font-bold';
+                }
+                return `
+                  <button type="button" onclick="selectDiningTable('${t}')" title="${t} — ${isOccupied ? 'Occupied (Bill Unsettled)' : 'Available'}" class="py-1.5 rounded-lg text-[11px] tabular-nums transition cursor-pointer ${btnClass}">
+                    ${num}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <div class="flex items-center justify-between px-1 pt-0.5 text-[11px]">
+              <span class="font-bold text-slate-700">Selected: <strong class="${isCurrentOccupied || isCurrentActive ? 'text-rose-700' : 'text-emerald-700'}">${uiState.diningRef}</strong></span>
+              <span class="font-extrabold uppercase tracking-wider text-[10px] px-2 py-0.5 rounded ${
+                isCurrentOccupied || isCurrentActive
+                  ? 'bg-rose-100 text-rose-800 border border-rose-300'
+                  : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+              }">
+                ${isCurrentOccupied ? 'Occupied • Awaiting Settlement' : isCurrentActive ? 'Occupied • Billing Now' : 'Available'}
+              </span>
+            </div>
           </div>
         `;
       } else if (uiState.diningMode === 'Parcel') {
@@ -2550,6 +2605,9 @@
       document.getElementById('btn-print-kot').disabled = isClosed || uiState.cart.length === 0;
 
       renderPendingBillsSidebar();
+      if (uiState.diningMode === 'Dine-In') {
+        renderDiningSubSelector();
+      }
       lucide.createIcons();
     }
 
@@ -3512,6 +3570,9 @@
         const partner = document.getElementById('delivery-partner-select')?.value || 'Swiggy';
         const ordId = document.getElementById('delivery-order-id')?.value || '#ORD-101';
         return `${partner} ${ordId}`;
+      }
+      if (uiState.diningMode === 'Dine-In') {
+        return uiState.diningRef || 'Table 1';
       }
       const refEl = document.getElementById('dining-ref-select');
       return refEl ? refEl.value : uiState.diningRef;
