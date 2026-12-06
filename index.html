@@ -2399,9 +2399,6 @@
               <div class="text-sm font-extrabold text-amber-900 tabular-nums mt-0.5">${formatINR(pb.total)}</div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" onclick="reprintPendingBill('${pb.id}')" class="px-2 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold cursor-pointer" title="Reprint Unpaid Bill">
-                Reprint
-              </button>
               <button type="button" onclick="openSettlePendingModal('${pb.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-2xs cursor-pointer">
                 Settle
               </button>
@@ -2976,8 +2973,8 @@
             <td class="py-3.5 px-3 text-center">${statusHtml}</td>
             <td class="py-3.5 px-4 text-right">
               <button type="button" onclick="openReconcileModal('${staff.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition inline-flex items-center gap-1.5 cursor-pointer ${staff.status === 'Active' ? 'bg-amber-600 hover:bg-amber-700 text-white shadow-sm' : 'bg-slate-800 hover:bg-slate-900 text-white'}">
-                <i data-lucide="${staff.status === 'Active' ? 'calculator' : 'file-check'}" class="w-3.5 h-3.5"></i>
-                <span>${staff.status === 'Active' ? 'Close Shift & Count Cash' : 'Print Z-Report'}</span>
+                <i data-lucide="${staff.status === 'Active' ? 'calculator' : 'eye'}" class="w-3.5 h-3.5"></i>
+                <span>${staff.status === 'Active' ? 'Close Shift & Count Cash' : 'View Denom & Z-Report'}</span>
               </button>
             </td>
           </tr>
@@ -4114,6 +4111,11 @@
       const actualCash = parseFloat(document.getElementById('rec-actual-cash-input').value) || 0;
       const variance = Number((actualCash - m.expectedCashInDrawer).toFixed(2));
       const notes = document.getElementById('rec-handover-notes').value || 'None';
+      const denoms = staff.denominationBreakdown || {};
+      const denomLines = [500, 200, 100, 50, 20, 10, 1]
+        .filter(d => (denoms[d] || 0) > 0)
+        .map(d => d === 1 ? `Coins: ${formatINR(denoms[1])}` : `₹${d} × ${denoms[d]} = ${formatINR(d * denoms[d])}`)
+        .join(' | ');
 
       const zHtml = `
         <div style="text-align:center; border-bottom:1.5px dashed #000; padding-bottom:6px; margin-bottom:6px;">
@@ -4133,6 +4135,7 @@
           <div style="display:flex; justify-content:space-between;"><span>Expected Drawer Cash:</span><strong>${formatINR(m.expectedCashInDrawer)}</strong></div>
           <div style="display:flex; justify-content:space-between;"><span>Actual Physical Cash:</span><strong>${formatINR(actualCash)}</strong></div>
           <div style="display:flex; justify-content:space-between;"><span>Surplus / Shortage:</span><strong>${formatINR(variance)}</strong></div>
+          ${denomLines ? `<div style="font-size:10px; margin-top:4px; padding-top:4px; border-top:1px dotted #000;"><strong>Denom:</strong> ${denomLines}</div>` : ''}
         </div>
         <div style="font-size:11.5px; border-bottom:1.5px dashed #000; padding-bottom:6px; margin-bottom:6px;">
           <div style="display:flex; justify-content:space-between;"><span>UPI Collected:</span><span>${formatINR(m.upiSales)}</span></div>
@@ -4376,6 +4379,7 @@
       const targetDate = uiState.collectionDateFilter || getLocalISODate(0);
       const m = getStaffMetrics(targetId, 'All', targetDate);
       const staff = m.staff;
+      const isClosed = staff.status === 'Handed Over';
 
       document.getElementById('rec-staff-name').textContent = `${staff.name} (${staff.id})`;
       document.getElementById('rec-shift-role').textContent = `${staff.shift} • ${formatDisplayDate(targetDate)}`;
@@ -4386,17 +4390,34 @@
       document.getElementById('rec-card-total').textContent = formatINR(m.cardSales);
       document.getElementById('rec-gross-sales').textContent = formatINR(m.totalSales);
 
-      document.querySelectorAll('.denom-input').forEach(inp => inp.value = 0);
+      const savedDenoms = staff.denominationBreakdown || {};
+      document.querySelectorAll('.denom-input').forEach(inp => {
+        const dKey = inp.dataset.denom;
+        inp.value = isClosed && savedDenoms[dKey] !== undefined ? savedDenoms[dKey] : 0;
+        inp.readOnly = isClosed;
+        inp.classList.toggle('bg-slate-100', isClosed);
+        inp.classList.toggle('text-slate-800', isClosed);
+      });
 
       const actualInput = document.getElementById('rec-actual-cash-input');
       const notesInput = document.getElementById('rec-handover-notes');
+      const autoFillBtn = document.getElementById('btn-auto-fill-exact');
+      const confirmCloseBtn = document.getElementById('btn-confirm-close-shift');
 
-      if (staff.status === 'Handed Over' && staff.actualCashCounted !== null) {
+      if (isClosed && staff.actualCashCounted !== null) {
         actualInput.value = staff.actualCashCounted;
         notesInput.value = staff.handoverNotes || '';
+        actualInput.readOnly = true;
+        notesInput.readOnly = true;
+        if (autoFillBtn) autoFillBtn.classList.add('hidden');
+        if (confirmCloseBtn) confirmCloseBtn.classList.add('hidden');
       } else {
         actualInput.value = '';
         notesInput.value = '';
+        actualInput.readOnly = false;
+        notesInput.readOnly = false;
+        if (autoFillBtn) autoFillBtn.classList.remove('hidden');
+        if (confirmCloseBtn) confirmCloseBtn.classList.remove('hidden');
       }
 
       updateReconcileVariance();
@@ -5255,15 +5276,21 @@
           return;
         }
 
+        const denomSnapshot = {};
+        document.querySelectorAll('.denom-input').forEach(d => {
+          denomSnapshot[d.dataset.denom] = parseInt(d.value, 10) || 0;
+        });
+
         staff.status = 'Handed Over';
         staff.actualCashCounted = actualCash;
+        staff.denominationBreakdown = denomSnapshot;
         staff.handoverNotes = document.getElementById('rec-handover-notes').value.trim();
         staff.closedAt = getCurrentTimeAMPM(false);
 
         saveToStorage();
         closeReconcile();
         refreshAll();
-        showToast('Shift Closed & Handed Over', `${staff.name}'s shift Z-Report locked and saved.`, 'success');
+        showToast('Shift Closed & Handed Over', `${staff.name}'s shift Z-Report & denominations locked and saved.`, 'success');
       });
 
       document.getElementById('btn-print-zreport').addEventListener('click', printShiftZReport);
