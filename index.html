@@ -411,7 +411,7 @@
                 <i data-lucide="flame" class="w-3.5 h-3.5 text-amber-400"></i>
                 <span>Print KOT</span>
               </button>
-              <button id="btn-print-pending-bill" type="button" class="col-span-8 py-2.5 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 disabled:bg-slate-300 text-white font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-1.5 cursor-pointer" title="Step 1: Print Customer Bill & Park in Awaiting Payment Queue [F8]">
+              <button id="btn-print-pending-bill" type="button" class="col-span-8 py-2.5 px-3 rounded-xl bg-amber-600 hover:bg-amber-700 active:bg-amber-800 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-extrabold text-xs sm:text-sm shadow-md shadow-amber-600/20 transition flex items-center justify-center gap-1.5 cursor-pointer">
                 <i data-lucide="printer" class="w-4 h-4"></i>
                 <span>1. Print Bill [F8]</span>
               </button>
@@ -420,17 +420,29 @@
         </div>
       </div>
 
-      <!-- Column 3 (Right - Right of Current Bill): Payment Awaiting Queue Box (3 cols) -->
-      <div class="lg:col-span-3 flex flex-col sticky top-24">
+      <!-- Column 3 (Right - Right of Current Bill): Payment Awaiting & KOT Kitchen Queue (3 cols) -->
+      <div class="lg:col-span-3 flex flex-col gap-3 sticky top-24">
         <div class="bg-amber-50/90 border border-amber-300/90 rounded-2xl shadow-sm overflow-hidden flex flex-col">
-          <div class="bg-amber-950 text-white px-3.5 py-3 flex items-center justify-between">
+          <div class="bg-amber-950 text-white px-3.5 py-2.5 flex items-center justify-between">
             <div class="flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
               <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-100">2. Payment Awaiting</h4>
             </div>
             <span id="pending-bills-count-badge" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-500/25 text-amber-300 border border-amber-400/30 tabular-nums">0 Unpaid</span>
           </div>
-          <div id="pending-bills-list" class="p-3 space-y-2.5 max-h-[calc(100vh-180px)] overflow-y-auto"></div>
+          <div id="pending-bills-list" class="p-3 space-y-2.5 max-h-[calc(50vh-110px)] overflow-y-auto"></div>
+        </div>
+
+        <!-- 3. KOT Kitchen Waiting List (Below Payment Awaiting) -->
+        <div class="bg-slate-900/5 border border-slate-300/90 rounded-2xl shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-[#0F172A] text-white px-3.5 py-2.5 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i data-lucide="flame" class="w-3.5 h-3.5 text-orange-400"></i>
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-100">3. KOT Kitchen Waiting</h4>
+            </div>
+            <span id="kot-queue-count-badge" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-orange-500/25 text-orange-300 border border-orange-400/30 tabular-nums">0 Preparing</span>
+          </div>
+          <div id="kot-waiting-list" class="p-3 space-y-2.5 max-h-[calc(50vh-110px)] overflow-y-auto bg-white/80"></div>
         </div>
       </div>
 
@@ -1689,6 +1701,11 @@
               voidedAt: pb.voidedAt ? formatTimeAMPM(pb.voidedAt) : pb.voidedAt,
               isVoided: Boolean(pb.isVoided)
             })) : [];
+            parsed.kotQueue = Array.isArray(parsed.kotQueue) ? parsed.kotQueue.map(k => ({
+              ...k,
+              printedAt: formatTimeAMPM(k.printedAt),
+              settledAt: k.settledAt ? formatTimeAMPM(k.settledAt) : k.settledAt
+            })) : [];
             parsed.shortages = Array.isArray(parsed.shortages) ? parsed.shortages.map(s => ({
               ...s,
               time: formatTimeAMPM(s.time),
@@ -1701,6 +1718,7 @@
         console.error('Failed to load POS data:', e);
       }
       const def = getDefaultData();
+      def.kotQueue = [];
       def.shortages = [];
       saveToStorage(def);
       return def;
@@ -2256,6 +2274,71 @@
 
       renderDiningSubSelector();
       renderPendingBillsQueue();
+      renderKotWaitingQueue();
+      lucide.createIcons();
+    }
+
+    function renderKotWaitingQueue() {
+      const listEl = document.getElementById('kot-waiting-list');
+      const badgeEl = document.getElementById('kot-queue-count-badge');
+      if (!listEl || !badgeEl) return;
+
+      const allKots = DB.kotQueue || [];
+      const preparingCount = allKots.filter(k => k.status !== 'Settled').length;
+      badgeEl.textContent = `${preparingCount} Preparing`;
+
+      if (allKots.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-3 text-xs text-slate-400">No KOT orders waiting in kitchen.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = allKots.slice().reverse().map(kot => {
+        const itemsText = kot.items.map(i => `${i.qty}× ${i.name}`).join(', ');
+        const isReady = kot.status === 'Settled';
+
+        if (isReady) {
+          return `
+            <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-2.5 flex items-center justify-between gap-2">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-extrabold text-emerald-900">${kot.id}</span>
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-white">${kot.diningRef}</span>
+                  <span class="text-[10px] text-emerald-700 font-semibold">• Ready ${kot.settledAt || ''}</span>
+                </div>
+                <div class="text-[11px] text-slate-600 truncate mt-0.5" title="${itemsText}">${itemsText}</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="px-2 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-300 text-[10px] font-extrabold uppercase">Food Ready</span>
+                <button type="button" onclick="removeKotFromQueue('${kot.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer" title="Clear Completed KOT">
+                  <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="bg-white border border-orange-300/90 rounded-xl p-2.5 shadow-2xs flex items-center justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-extrabold text-slate-900">${kot.id}</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-orange-600 text-white">${kot.diningRef}</span>
+                <span class="text-[10px] text-slate-400">• ${kot.printedAt}</span>
+              </div>
+              <div class="text-[11px] text-slate-700 font-medium truncate mt-0.5" title="${itemsText}">${itemsText}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="reprintKotTicket('${kot.id}')" class="px-2 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold cursor-pointer" title="Reprint KOT">
+                Reprint
+              </button>
+              <button type="button" onclick="settleKotOrder('${kot.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-2xs cursor-pointer" title="Mark Food Ready & Settle KOT">
+                Settled
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
       lucide.createIcons();
     }
 
@@ -2422,9 +2505,28 @@
       const dateStr = formatDisplayDate(getLocalISODate(0));
       const ref = getCurrentDiningReference();
 
+      if (!Array.isArray(DB.kotQueue)) DB.kotQueue = [];
+      const kotNumber = `KOT-${String(DB.kotQueue.length + 101)}`;
+      const kotEntry = {
+        id: kotNumber,
+        date: getLocalISODate(0),
+        printedAt: timeStr,
+        shift: DB.activeShift,
+        staffId: DB.activeStaffId,
+        staffName: activeStaff ? activeStaff.name : '',
+        customerTier: uiState.customerTier,
+        diningMode: uiState.diningMode,
+        diningRef: ref,
+        items: uiState.cart.map(i => ({ id: i.id, name: i.name, qty: i.qty, price: i.price, regularPrice: i.regularPrice, guestPrice: i.guestPrice, note: i.note })),
+        status: 'Preparing'
+      };
+      DB.kotQueue.push(kotEntry);
+      saveToStorage();
+      renderKotWaitingQueue();
+
       const kotHtml = `
         <div style="text-align:center; border-bottom:1.5px dashed #000; padding-bottom:4px;">
-          <div style="font-size:12px; font-weight:800;">*** KITCHEN ORDER TICKET ***</div>
+          <div style="font-size:12px; font-weight:800;">*** KITCHEN ORDER TICKET (${kotNumber}) ***</div>
           <div style="font-size:11px; font-weight:700;">${HOTEL_INFO.name}</div>
         </div>
         <div style="display:flex; justify-content:space-between; font-size:10px; border-bottom:1px dashed #000; padding:3px 0;">
@@ -2445,8 +2547,76 @@
         <div style="text-align:center; font-size:9.5px; padding-top:3px;">Cashier: ${activeStaff ? activeStaff.name : ''}</div>
       `;
       triggerCleanPrint(kotHtml, `paper-${uiState.paperSize}`);
-      showToast('Printing KOT', `Kitchen Order Ticket sent to printer for ${ref}.`, 'success');
+      showToast('KOT Printed & Queued', `${kotNumber} (${ref}) sent to kitchen & added to KOT Waiting List.`, 'success');
     }
+
+    window.reprintKotTicket = function(kotId) {
+      const kot = (DB.kotQueue || []).find(k => k.id === kotId);
+      if (!kot) return;
+      const kotHtml = `
+        <div style="text-align:center; border-bottom:1.5px dashed #000; padding-bottom:4px;">
+          <div style="font-size:12px; font-weight:800;">*** KITCHEN ORDER TICKET (${kot.id}) ***</div>
+          <div style="font-size:11px; font-weight:700;">${HOTEL_INFO.name}</div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:10px; border-bottom:1px dashed #000; padding:3px 0;">
+          <div><strong>${kot.diningRef}</strong> (${kot.diningMode})</div>
+          <div>${formatDisplayDate(kot.date)} ${kot.printedAt}</div>
+        </div>
+        <div style="padding:4px 0; border-bottom:1.5px dashed #000;">
+          ${kot.items.map(item => `
+            <div style="margin-bottom:3px;">
+              <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800;">
+                <span>${item.name}</span>
+                <span>x ${item.qty}</span>
+              </div>
+              ${item.note ? `<div style="font-size:10px; font-weight:700;">>> ${item.note}</div>` : ''}
+            </div>
+          `).join('')}
+        </div>
+        <div style="text-align:center; font-size:9.5px; padding-top:3px;">Cashier: ${kot.staffName || ''}</div>
+      `;
+      triggerCleanPrint(kotHtml, `paper-${uiState.paperSize}`);
+    };
+
+    window.settleKotOrder = function(kotId) {
+      const kot = (DB.kotQueue || []).find(k => k.id === kotId);
+      if (!kot || kot.status === 'Settled') return;
+
+      kot.status = 'Settled';
+      kot.settledAt = getCurrentTimeAMPM(false);
+
+      // Add KOT items into Current Order if not already loaded for that table
+      uiState.diningMode = kot.diningMode || 'Dine-In';
+      uiState.diningRef = kot.diningRef || uiState.diningRef;
+      if (kot.customerTier) uiState.customerTier = kot.customerTier;
+
+      kot.items.forEach(kItem => {
+        const existing = uiState.cart.find(c => c.id === kItem.id || c.name === kItem.name);
+        if (existing) {
+          existing.qty += kItem.qty;
+        } else {
+          uiState.cart.push({
+            id: kItem.id,
+            name: kItem.name,
+            regularPrice: kItem.regularPrice || kItem.price,
+            guestPrice: kItem.guestPrice || kItem.price,
+            price: kItem.price,
+            qty: kItem.qty,
+            note: kItem.note || ''
+          });
+        }
+      });
+
+      saveToStorage();
+      refreshAll();
+      showToast('Food Ready & Added', `${kot.id} (${kot.diningRef}) marked Food Ready & added to Current Order.`, 'success');
+    };
+
+    window.removeKotFromQueue = function(kotId) {
+      DB.kotQueue = (DB.kotQueue || []).filter(k => k.id !== kotId);
+      saveToStorage();
+      renderKotWaitingQueue();
+    };
 
     function printAndParkPendingBill() {
       const activeStaff = DB.staff.find(s => s.id === DB.activeStaffId);
@@ -4727,8 +4897,8 @@
       });
 
       // KOT & Step 1 Print Bill (Park Unpaid in Awaiting Payment Queue)
-      document.getElementById('btn-print-kot').addEventListener('click', printKitchenOrderTicket);
-      document.getElementById('btn-print-pending-bill').addEventListener('click', printAndParkPendingBill);
+      document.getElementById('btn-print-kot')?.addEventListener('click', printKitchenOrderTicket);
+      document.getElementById('btn-print-pending-bill')?.addEventListener('click', printAndParkPendingBill);
 
       // Step 2 Settle Pending Bill Modal Events
       const closeSettlePending = () => document.getElementById('settle-pending-modal').classList.add('hidden');
