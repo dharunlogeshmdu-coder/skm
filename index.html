@@ -1220,7 +1220,7 @@
           </div>
           <div>
             <h3 class="text-sm font-bold">Owner / Admin Authentication</h3>
-            <p class="text-[11px] text-slate-400">Unlock Menu, Staff & Bill History controls</p>
+            <p class="text-[11px] text-slate-400">Enter Admin Password to unlock owner controls</p>
           </div>
         </div>
         <button id="btn-close-admin-login" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer">
@@ -1230,17 +1230,12 @@
 
       <form id="admin-login-form" class="p-5 space-y-4 text-xs sm:text-sm">
         <div>
-          <label for="admin-email-input" class="block text-xs font-bold text-slate-700 mb-1">Admin User ID (Email)</label>
-          <input id="admin-email-input" type="email" required autocomplete="username" placeholder="Enter owner email ID" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:border-amber-500" />
-        </div>
-
-        <div>
           <label for="admin-pass-input" class="block text-xs font-bold text-slate-700 mb-1">Admin Password</label>
-          <input id="admin-pass-input" type="password" required autocomplete="current-password" placeholder="Enter password" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:border-amber-500" />
+          <input id="admin-pass-input" type="password" required autocomplete="current-password" placeholder="Enter admin password" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:border-amber-500" />
         </div>
 
         <div id="admin-login-error" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
-          Invalid Admin User ID or Password.
+          Incorrect Admin Password.
         </div>
 
         <div class="pt-1 flex items-center justify-end gap-2">
@@ -1356,10 +1351,7 @@
   <script>
     const STORAGE_KEY = 'skm_ac_restaurant_pos_v3';
 
-    const ADMIN_CREDENTIALS = {
-      email: 'dharunlogeshmdu@gmail.com',
-      password: '2525'
-    };
+    const ADMIN_PASSWORD = '2525';
 
     const HOTEL_INFO = {
       name: 'SKM A/C RESTAURANT',
@@ -2048,6 +2040,8 @@
       if (!isAdmin && ['menu', 'staff', 'audit'].includes(uiState.activeTab)) {
         switchTab('pos');
       }
+      renderPendingBillsSidebar();
+      renderAuditLogTab();
       lucide.createIcons();
     }
 
@@ -2283,22 +2277,6 @@
     // -------------------------------------------------------------------------
     // 6. TAB 1: COMPACT POS MENU (ONLY NAME & PRICE) & SPACIOUS CURRENT ORDER
     // -------------------------------------------------------------------------
-    function getOccupiedTablesMap() {
-      const occupied = {};
-      (DB.pendingBills || []).forEach(pb => {
-        if (!pb.isVoided && pb.diningMode === 'Dine-In' && pb.diningRef) {
-          occupied[pb.diningRef] = pb;
-        }
-      });
-      return occupied;
-    }
-
-    window.selectDiningTable = function(tableName) {
-      uiState.diningRef = tableName;
-      renderDiningSubSelector();
-      renderOrderCart();
-    };
-
     function renderDiningSubSelector() {
       const container = document.getElementById('dining-sub-selector');
       if (!container) return;
@@ -2306,51 +2284,12 @@
       if (uiState.diningMode === 'Dine-In') {
         const tables = Array.from({ length: 14 }, (_, i) => `Table ${i + 1}`);
         if (!tables.includes(uiState.diningRef)) uiState.diningRef = 'Table 1';
-        const occupiedMap = getOccupiedTablesMap();
-        const isCurrentOccupied = Boolean(occupiedMap[uiState.diningRef]);
-        const isCurrentActive = uiState.cart.length > 0;
-
         container.innerHTML = `
-          <div class="bg-white border border-slate-200 rounded-xl p-2 space-y-1.5">
-            <div class="flex items-center justify-between px-0.5">
-              <span class="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Select Dining Table</span>
-              <div class="flex items-center gap-2 text-[10px] font-bold">
-                <span class="flex items-center gap-1 text-slate-500"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Free</span>
-                <span class="flex items-center gap-1 text-rose-700"><span class="w-2 h-2 rounded-full bg-rose-600"></span>Occupied (Unsettled)</span>
-              </div>
-            </div>
-            <div class="grid grid-cols-7 gap-1">
-              ${tables.map(t => {
-                const num = t.replace('Table ', 'T');
-                const isSelected = uiState.diningRef === t;
-                const isOccupied = Boolean(occupiedMap[t]) || (isSelected && isCurrentActive);
-                let btnClass = '';
-                if (isOccupied) {
-                  btnClass = isSelected
-                    ? 'bg-rose-600 text-white border-2 border-rose-900 shadow-sm font-extrabold'
-                    : 'bg-rose-600 hover:bg-rose-700 text-white border border-rose-700 font-extrabold';
-                } else {
-                  btnClass = isSelected
-                    ? 'bg-emerald-600 text-white border-2 border-emerald-900 shadow-sm font-extrabold'
-                    : 'bg-slate-50 hover:bg-emerald-50 text-slate-700 border border-slate-200 font-bold';
-                }
-                return `
-                  <button type="button" onclick="selectDiningTable('${t}')" title="${t} — ${isOccupied ? 'Occupied (Bill Unsettled)' : 'Available'}" class="py-1.5 rounded-lg text-[11px] tabular-nums transition cursor-pointer ${btnClass}">
-                    ${num}
-                  </button>
-                `;
-              }).join('')}
-            </div>
-            <div class="flex items-center justify-between px-1 pt-0.5 text-[11px]">
-              <span class="font-bold text-slate-700">Selected: <strong class="${isCurrentOccupied || isCurrentActive ? 'text-rose-700' : 'text-emerald-700'}">${uiState.diningRef}</strong></span>
-              <span class="font-extrabold uppercase tracking-wider text-[10px] px-2 py-0.5 rounded ${
-                isCurrentOccupied || isCurrentActive
-                  ? 'bg-rose-100 text-rose-800 border border-rose-300'
-                  : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-              }">
-                ${isCurrentOccupied ? 'Occupied • Awaiting Settlement' : isCurrentActive ? 'Occupied • Billing Now' : 'Available'}
-              </span>
-            </div>
+          <div class="flex items-center justify-between bg-white border border-slate-200 rounded-xl px-3 py-1.5">
+            <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Dining Table</span>
+            <select id="dining-ref-select" class="text-xs font-extrabold text-amber-900 bg-transparent focus:outline-none cursor-pointer">
+              ${tables.map(t => `<option value="${t}" ${uiState.diningRef === t ? 'selected' : ''}>${t}</option>`).join('')}
+            </select>
           </div>
         `;
       } else if (uiState.diningMode === 'Parcel') {
@@ -2605,9 +2544,6 @@
       document.getElementById('btn-print-kot').disabled = isClosed || uiState.cart.length === 0;
 
       renderPendingBillsSidebar();
-      if (uiState.diningMode === 'Dine-In') {
-        renderDiningSubSelector();
-      }
       lucide.createIcons();
     }
 
@@ -2633,7 +2569,7 @@
         const itemsSummary = pb.items.map(i => `${i.qty}× ${i.name}`).join(', ');
         if (pb.isVoided) {
           return `
-            <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-2.5 flex items-center justify-between gap-2 opacity-80">
+            <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-2.5 flex items-center justify-between gap-2 opacity-85">
               <div class="min-w-0 flex-1 line-through text-rose-800/80">
                 <div class="flex items-center gap-1.5">
                   <span class="text-xs font-extrabold tabular-nums">${pb.id}</span>
@@ -2645,6 +2581,11 @@
               <div class="flex items-center gap-1.5 shrink-0">
                 <span class="text-xs font-bold text-rose-700 line-through tabular-nums">${formatINR(pb.total)}</span>
                 <span class="px-2 py-0.5 rounded-md bg-rose-600 text-white text-[10px] font-extrabold uppercase tracking-wider">VOIDED</span>
+                ${uiState.isAdminLoggedIn ? `
+                  <button type="button" onclick="permanentlyDeleteVoidedPendingBill('${pb.id}')" class="p-1 rounded-lg bg-rose-100 hover:bg-rose-700 text-rose-700 hover:text-white transition cursor-pointer" title="Admin: Permanently Delete Voided Bill">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                ` : ''}
               </div>
             </div>
           `;
@@ -3411,7 +3352,12 @@
                 <button type="button" onclick="openBillReceipt('${bill.id}')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-bold text-amber-800 cursor-pointer">
                   Print / View
                 </button>
-                ${isVoid ? '' : `
+                ${isVoid ? (uiState.isAdminLoggedIn ? `
+                  <button type="button" onclick="permanentlyDeleteVoidedBill('${bill.id}')" class="px-2 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold inline-flex items-center gap-1 transition cursor-pointer" title="Admin: Permanently Delete Voided Bill">
+                    <i data-lucide="trash-2" class="w-3 h-3"></i>
+                    <span>Delete</span>
+                  </button>
+                ` : '') : `
                   <button type="button" onclick="voidDeleteBill('${bill.id}')" class="p-1 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white transition cursor-pointer" title="Void / Strike Mistaken Bill">
                     <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                   </button>
@@ -3495,6 +3441,48 @@
       );
     };
 
+    window.permanentlyDeleteVoidedBill = function(billId) {
+      if (!uiState.isAdminLoggedIn) {
+        showToast('Admin Only', 'Only logged-in Admin can permanently delete voided bills.', 'error');
+        return;
+      }
+      const bill = DB.bills.find(b => b.id === billId && b.isVoided);
+      if (!bill) return;
+
+      openConfirmModal(
+        'Permanently Delete Voided Bill (Admin)',
+        `Permanently remove voided bill ${bill.id} (${formatINR(bill.total)}) from Bill History? This action cannot be undone.`,
+        'Delete Permanently',
+        () => {
+          DB.bills = DB.bills.filter(b => b.id !== billId);
+          saveToStorage();
+          refreshAll();
+          showToast('Voided Bill Deleted', `Voided bill ${bill.id} permanently removed by Admin.`, 'warning');
+        }
+      );
+    };
+
+    window.permanentlyDeleteVoidedPendingBill = function(pendingId) {
+      if (!uiState.isAdminLoggedIn) {
+        showToast('Admin Only', 'Only logged-in Admin can permanently delete voided bills.', 'error');
+        return;
+      }
+      const pb = (DB.pendingBills || []).find(p => p.id === pendingId && p.isVoided);
+      if (!pb) return;
+
+      openConfirmModal(
+        'Permanently Delete Voided Unpaid Bill (Admin)',
+        `Permanently remove voided bill ${pb.id} (${formatINR(pb.total)}) from the list?`,
+        'Delete Permanently',
+        () => {
+          DB.pendingBills = (DB.pendingBills || []).filter(p => p.id !== pendingId);
+          saveToStorage();
+          refreshAll();
+          showToast('Voided Bill Deleted', `Voided bill ${pb.id} permanently removed by Admin.`, 'warning');
+        }
+      );
+    };
+
     // -------------------------------------------------------------------------
     // 11. POS CART INTERACTIONS & BILL SETTLEMENT
     // -------------------------------------------------------------------------
@@ -3570,9 +3558,6 @@
         const partner = document.getElementById('delivery-partner-select')?.value || 'Swiggy';
         const ordId = document.getElementById('delivery-order-id')?.value || '#ORD-101';
         return `${partner} ${ordId}`;
-      }
-      if (uiState.diningMode === 'Dine-In') {
-        return uiState.diningRef || 'Table 1';
       }
       const refEl = document.getElementById('dining-ref-select');
       return refEl ? refEl.value : uiState.diningRef;
@@ -4186,9 +4171,9 @@
     // -------------------------------------------------------------------------
     function switchTab(tabName) {
       if (['menu', 'staff', 'audit'].includes(tabName) && !uiState.isAdminLoggedIn) {
-        showToast('Admin Access Required', 'Please log in with Owner Admin ID to access this section.', 'warning');
+        showToast('Admin Access Required', 'Please enter Admin Password to access this section.', 'warning');
         document.getElementById('admin-login-modal').classList.remove('hidden');
-        document.getElementById('admin-email-input').focus();
+        document.getElementById('admin-pass-input').focus();
         return;
       }
       uiState.activeTab = tabName;
@@ -4373,7 +4358,7 @@
         } else {
           document.getElementById('admin-login-error').classList.add('hidden');
           adminModal.classList.remove('hidden');
-          document.getElementById('admin-email-input').focus();
+          document.getElementById('admin-pass-input').focus();
         }
       });
 
@@ -4382,10 +4367,9 @@
 
       document.getElementById('admin-login-form').addEventListener('submit', (e) => {
         e.preventDefault();
-        const emailVal = document.getElementById('admin-email-input').value.trim().toLowerCase();
         const passVal = document.getElementById('admin-pass-input').value.trim();
 
-        if (emailVal === ADMIN_CREDENTIALS.email.toLowerCase() && passVal === ADMIN_CREDENTIALS.password) {
+        if (passVal === ADMIN_PASSWORD) {
           uiState.isAdminLoggedIn = true;
           sessionStorage.setItem('skm_admin_unlocked', 'true');
           closeAdminModal();
