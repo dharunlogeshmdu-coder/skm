@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SKM A/C Restaurant — POS & Shift Treasury (Ganguvarpatti)</title>
+  <title>SKM A/C Restaurant — POS & Cashier Treasury (Ganguvarpatti)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & Playfair Display -->
@@ -115,7 +115,7 @@
           <div class="flex items-center gap-2">
             <h1 class="font-serif text-base sm:text-lg font-bold tracking-wide text-white">SKM A/C RESTAURANT</h1>
             <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30">
-              POS & Shift Treasury
+              POS & Cashier Treasury
             </span>
           </div>
           <p class="text-[11px] text-slate-400 flex flex-wrap items-center gap-1.5">
@@ -129,16 +129,6 @@
       <!-- Active Shift, Cashier Switcher & Data Tools -->
       <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
         
-        <!-- Active Shift Selector -->
-        <div class="bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-1 flex items-center gap-2">
-          <i data-lucide="clock" class="w-4 h-4 text-amber-400 shrink-0"></i>
-          <div class="flex flex-col">
-            <label for="active-shift-select" class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold">Active Shift</label>
-            <select id="active-shift-select" class="bg-transparent text-xs font-semibold text-white focus:outline-none cursor-pointer pr-1">
-              <!-- Populated dynamically from shifts -->
-            </select>
-          </div>
-        </div>
 
         <!-- Active Cashier Selector -->
         <div class="bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-1 flex items-center gap-2">
@@ -174,7 +164,7 @@
         <!-- End Shift & Handover CTA -->
         <button id="btn-open-reconcile" class="bg-amber-600 hover:bg-amber-500 active:bg-amber-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm transition flex items-center gap-2 cursor-pointer">
           <i data-lucide="vault" class="w-4 h-4"></i>
-          <span>End Shift & Count Cash</span>
+          <span>Close Counter & Count Cash</span>
         </button>
 
       </div>
@@ -190,7 +180,7 @@
           </button>
           <button data-tab="collections" class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer">
             <i data-lucide="indian-rupee" class="w-3.5 h-3.5"></i>
-            <span>2. Shift Collection & Handover</span>
+            <span>2. Cashier Collection & Handover</span>
           </button>
           <button data-tab="menu" class="nav-tab admin-only-tab hidden flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer">
             <i data-lucide="utensils" class="w-3.5 h-3.5"></i>
@@ -199,7 +189,7 @@
           </button>
           <button data-tab="staff" class="nav-tab admin-only-tab hidden flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer">
             <i data-lucide="users" class="w-3.5 h-3.5"></i>
-            <span>4. Manage Staff & Shifts</span>
+            <span>4. Manage Cashiers & Staff</span>
             <span id="badge-staff-count" class="px-1.5 py-0.5 text-[10px] rounded-full bg-slate-700 text-amber-300 tabular-nums">0</span>
           </button>
           <button data-tab="audit" class="nav-tab admin-only-tab hidden flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer">
@@ -240,7 +230,7 @@
               <i data-lucide="lock" class="w-4 h-4"></i>
             </div>
             <div>
-              <h3 class="text-xs font-bold text-amber-900">Cashier Shift Closed</h3>
+              <h3 class="text-xs font-bold text-amber-900">Cashier Counter Closed</h3>
               <p class="text-[11px] text-amber-800">Switch cashier or reopen counter.</p>
             </div>
           </div>
@@ -456,10 +446,10 @@
       <div class="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-sm flex flex-col xl:flex-row xl:items-center justify-between gap-4">
         <div>
           <div class="flex flex-wrap items-center gap-2">
-            <h2 class="text-lg font-bold text-slate-900">Individual Staff Shift Collection & Handover</h2>
+            <h2 class="text-lg font-bold text-slate-900">Individual Cashier Collection & Handover</h2>
             <span id="collection-date-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">Today</span>
           </div>
-          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Filter collections by specific date and shift to audit each cashier's Cash, UPI, Card, and Drawer Handover.</p>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Filter collections by specific date to audit each cashier's Cash, UPI, Card, and Drawer Handover.</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
@@ -471,13 +461,10 @@
 
           <input id="filter-collection-date" type="date" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:border-amber-500" />
 
-          <select id="filter-collection-shift" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none">
-            <option value="All">All Shifts Combined</option>
-          </select>
 
           <button id="btn-export-shift-csv" type="button" class="bg-[#0F172A] hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition flex items-center gap-2 cursor-pointer">
             <i data-lucide="download" class="w-4 h-4 text-amber-400"></i>
-            <span>Export Shift CSV</span>
+            <span>Export Collection CSV</span>
           </button>
         </div>
       </div>
@@ -486,13 +473,13 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div class="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-sm">
           <div class="flex items-center justify-between text-slate-500 mb-2">
-            <span class="text-xs font-semibold uppercase tracking-wider">Total Shift Revenue</span>
+            <span class="text-xs font-semibold uppercase tracking-wider">Total Collection Revenue</span>
             <div class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-slate-700">
               <i data-lucide="indian-rupee" class="w-4 h-4"></i>
             </div>
           </div>
           <div id="kpi-total-revenue" class="text-2xl font-extrabold text-slate-900 tabular-nums">₹0.00</div>
-          <div id="kpi-revenue-sub" class="text-[11px] text-slate-500 mt-1">Today • All Shifts</div>
+          <div id="kpi-revenue-sub" class="text-[11px] text-slate-500 mt-1">Today • All Cashiers</div>
         </div>
 
         <div class="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-sm">
@@ -533,8 +520,8 @@
       <div class="bg-white border border-slate-200/90 rounded-2xl shadow-sm overflow-hidden">
         <div class="p-4 sm:p-5 border-b border-slate-200 flex items-center justify-between">
           <div>
-            <h3 class="text-base font-bold text-slate-900">Employee-Wise Shift Collection & Cash Drawer Accountability</h3>
-            <p class="text-xs text-slate-500">Click "Close Shift & Count Cash" to enter physical denomination notes and print Z-Report.</p>
+            <h3 class="text-base font-bold text-slate-900">Cashier-Wise Collection & Cash Drawer Accountability</h3>
+            <p class="text-xs text-slate-500">Click "Close Counter & Count Cash" to enter physical denomination notes and print Z-Report.</p>
           </div>
         </div>
         <div class="overflow-x-auto">
@@ -542,7 +529,6 @@
             <thead>
               <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                 <th class="py-3 px-4">Employee / Cashier</th>
-                <th class="py-3 px-3">Shift</th>
                 <th class="py-3 px-3 text-right">Opening Float</th>
                 <th class="py-3 px-3 text-center">Bills</th>
                 <th class="py-3 px-3 text-right">Cash Sales</th>
@@ -723,12 +709,12 @@
                   <option value="Tiffin Counter">Tiffin Counter</option>
                   <option value="Parcel & Online">Parcel & Online</option>
                   <option value="Floor Captain">Floor Captain</option>
-                  <option value="Shift Manager">Shift Manager</option>
+                  <option value="Counter Manager">Counter Manager</option>
                 </select>
               </div>
               <div>
-                <label for="staff-shift-input" class="block text-xs font-bold text-slate-700 mb-1">Assigned Shift *</label>
-                <select id="staff-shift-input" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold focus:outline-none"></select>
+                <label for="staff-password-input" class="block text-xs font-bold text-slate-700 mb-1">Cashier Password *</label>
+                <input id="staff-password-input" type="text" required value="2323" placeholder="Default: 2323" class="w-full px-3 py-2 bg-amber-50/60 border border-amber-300 rounded-xl text-xs sm:text-sm font-mono font-bold text-slate-900 focus:outline-none focus:border-amber-500" />
               </div>
             </div>
 
@@ -750,20 +736,14 @@
           </form>
         </div>
 
-        <div class="bg-white border border-slate-200/90 rounded-2xl shadow-sm p-5 space-y-3">
-          <div class="flex items-center gap-2">
-            <i data-lucide="clock" class="w-4 h-4 text-amber-600"></i>
-            <h3 class="text-sm font-bold text-slate-900">Shift Names & Timings</h3>
-          </div>
-          <div id="shift-config-list" class="space-y-2.5"></div>
-        </div>
+
       </div>
 
       <div class="lg:col-span-8 bg-white border border-slate-200/90 rounded-2xl shadow-sm overflow-hidden">
         <div class="p-5 border-b border-slate-200 flex items-center justify-between">
           <div>
             <h3 class="text-base font-bold text-slate-900">Restaurant Cashiers & Staff Directory</h3>
-            <p class="text-xs text-slate-500">Reassign employee shifts inline, edit details, or delete staff accounts safely.</p>
+            <p class="text-xs text-slate-500">Edit cashier details, opening float, or manage staff accounts safely.</p>
           </div>
           <span id="staff-directory-count" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">0 Employees</span>
         </div>
@@ -774,7 +754,7 @@
               <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                 <th class="py-3 px-4">Employee</th>
                 <th class="py-3 px-3">Role</th>
-                <th class="py-3 px-3">Assigned Shift</th>
+                <th class="py-3 px-3">Password</th>
                 <th class="py-3 px-3 text-right">Opening Float</th>
                 <th class="py-3 px-3 text-right">All-Time Sales</th>
                 <th class="py-3 px-4 text-right">Actions</th>
@@ -816,7 +796,7 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-2.5 pt-2 border-t border-slate-100">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5 pt-2 border-t border-slate-100">
           <div>
             <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Select Month</label>
             <select id="audit-filter-month" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-800"></select>
@@ -828,12 +808,6 @@
           <div>
             <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">To Date</label>
             <input id="audit-date-to" type="date" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-800" />
-          </div>
-          <div>
-            <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Shift</label>
-            <select id="audit-filter-shift" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-800">
-              <option value="All">All Shifts</option>
-            </select>
           </div>
           <div>
             <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Cashier / Staff</label>
@@ -1015,8 +989,8 @@
           <div class="flex items-center gap-2">
             <i data-lucide="trophy" class="w-4 h-4 text-amber-400"></i>
             <div>
-              <h3 class="text-xs sm:text-sm font-bold">Weekly Top 5 Best-Selling Dishes — Morning, Evening & Night</h3>
-              <p id="weekly-top5-window-label" class="text-[11px] text-slate-400">Auto-resets every Sunday night at 12:00 AM midnight • Showing this week's shift leaders</p>
+              <h3 class="text-xs sm:text-sm font-bold">Weekly Top 5 Best-Selling Dishes (By Time of Day)</h3>
+              <p id="weekly-top5-window-label" class="text-[11px] text-slate-400">Auto-resets every Sunday night at 12:00 AM midnight • Grouped by bill time</p>
             </div>
           </div>
           <div class="flex items-center gap-2">
@@ -1071,7 +1045,7 @@
             <thead>
               <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                 <th class="py-3 px-4">Bill # & Date</th>
-                <th class="py-3 px-3">Time & Shift</th>
+                <th class="py-3 px-3">Time</th>
                 <th class="py-3 px-3">Customer & Order</th>
                 <th class="py-3 px-3">Items Summary</th>
                 <th class="py-3 px-3">Cashier / Staff</th>
@@ -1142,8 +1116,8 @@
             <i data-lucide="vault" class="w-5 h-5"></i>
           </div>
           <div>
-            <h3 class="text-base font-bold">Cash Drawer Denomination Counter & Shift Z-Report</h3>
-            <p class="text-xs text-slate-400">Verify physical notes & coins and lock staff shift handover</p>
+            <h3 class="text-base font-bold">Cash Drawer Denomination Counter & Cashier Z-Report</h3>
+            <p class="text-xs text-slate-400">Verify physical notes & coins and lock cashier drawer handover</p>
           </div>
         </div>
         <button id="btn-close-reconcile" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer">
@@ -1158,7 +1132,7 @@
             <div id="rec-staff-name" class="font-bold text-slate-900 mt-0.5">—</div>
           </div>
           <div>
-            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Shift & Date</div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Role & Date</div>
             <div id="rec-shift-role" class="font-semibold text-slate-800 mt-0.5">—</div>
           </div>
           <div>
@@ -1258,7 +1232,7 @@
           </button>
           <button id="btn-confirm-close-shift" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm flex items-center gap-2 transition cursor-pointer">
             <i data-lucide="lock" class="w-4 h-4"></i>
-            <span>Close Shift & Lock Handover</span>
+            <span>Close Counter & Lock Handover</span>
           </button>
         </div>
       </div>
@@ -1409,6 +1383,50 @@
   </div>
 
   <!-- ======================================================================= -->
+  <!-- MODAL 5B: CASHIER SWITCH / REGISTRATION PASSWORD DIALOG                 -->
+  <!-- ======================================================================= -->
+  <div id="cashier-login-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-[#0F172A] text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-400">
+            <i data-lucide="key-round" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold">Cashier Login Verification</h3>
+            <p id="cashier-login-subtitle" class="text-[11px] text-slate-400">Enter password for selected cashier</p>
+          </div>
+        </div>
+        <button id="btn-close-cashier-login" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="cashier-login-form" class="p-5 space-y-4 text-xs sm:text-sm">
+        <input type="hidden" id="cashier-target-id" value="" />
+        <div>
+          <label for="cashier-pass-input" class="block text-xs font-bold text-slate-700 mb-1">Cashier Password *</label>
+          <input id="cashier-pass-input" type="password" required autocomplete="off" placeholder="Enter cashier password (default: 2323)" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:border-amber-500" />
+        </div>
+
+        <div id="cashier-login-error" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
+          Incorrect Cashier Password.
+        </div>
+
+        <div class="pt-1 flex items-center justify-end gap-2">
+          <button id="btn-cancel-cashier-login" type="button" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold shadow-sm flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="log-in" class="w-4 h-4"></i>
+            <span>Switch Cashier</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
   <!-- MODAL 6: ONE-TIME DEFAULT PRINTER & PAPER SIZE SETUP                    -->
   <!-- ======================================================================= -->
   <div id="printer-setup-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
@@ -1509,6 +1527,7 @@
     const STORAGE_KEY = 'skm_ac_restaurant_pos_v3';
 
     const ADMIN_PASSWORD = '2525';
+    const DEFAULT_CASHIER_PASSWORD = '2323';
 
     const HOTEL_INFO = {
       name: 'SKM A/C RESTAURANT',
@@ -1593,10 +1612,10 @@
           { id: 'Night', label: 'Night Dinner', timing: '08:00 PM - 01:00 AM' }
         ],
         staff: [
-          { id: 'STF-01', name: 'Murugan S.', role: 'Tiffin Counter', shift: 'Morning', openingFloat: 3000, phone: '98421-11021', status: 'Handed Over', actualCashCounted: 5400, handoverNotes: 'Morning tiffin settled.', closedAt: '02:05 PM' },
-          { id: 'STF-02', name: 'Karthik R.', role: 'Main Cashier', shift: 'Afternoon', openingFloat: 4000, phone: '98421-22045', status: 'Active', actualCashCounted: null, handoverNotes: '', closedAt: null },
-          { id: 'STF-03', name: 'Priya D.', role: 'Parcel & Online', shift: 'Afternoon', openingFloat: 2000, phone: '98421-33089', status: 'Active', actualCashCounted: null, handoverNotes: '', closedAt: null },
-          { id: 'STF-04', name: 'Selvam K.', role: 'Main Cashier', shift: 'Night', openingFloat: 3500, phone: '98421-44012', status: 'Active', actualCashCounted: null, handoverNotes: '', closedAt: null }
+          { id: 'STF-01', name: 'Murugan S.', role: 'Tiffin Counter', shift: 'Morning', openingFloat: 3000, password: '2323', phone: '98421-11021', status: 'Handed Over', actualCashCounted: 5400, handoverNotes: 'Morning tiffin settled.', closedAt: '02:05 PM' },
+          { id: 'STF-02', name: 'Karthik R.', role: 'Main Cashier', shift: 'Afternoon', openingFloat: 4000, password: '2323', phone: '98421-22045', status: 'Active', actualCashCounted: null, handoverNotes: '', closedAt: null },
+          { id: 'STF-03', name: 'Priya D.', role: 'Parcel & Online', shift: 'Afternoon', openingFloat: 2000, password: '2323', phone: '98421-33089', status: 'Active', actualCashCounted: null, handoverNotes: '', closedAt: null },
+          { id: 'STF-04', name: 'Selvam K.', role: 'Main Cashier', shift: 'Night', openingFloat: 3500, password: '2323', phone: '98421-44012', status: 'Active', actualCashCounted: null, handoverNotes: '', closedAt: null }
         ],
         menu: [
           { id: 'FD-101', code: 'GRD-01', name: 'Ghee Roast Dosa', category: 'Tiffin & Dosa', costPrice: 40, regularPrice: 80, guestPrice: 95, tag: 'Veg', inStock: true, desc: 'Crispy golden roast drizzled with pure cow ghee' },
@@ -1681,6 +1700,7 @@
             })) : getDefaultData().shifts;
             parsed.staff = parsed.staff.map(st => ({
               ...st,
+              password: st.password ? String(st.password) : DEFAULT_CASHIER_PASSWORD,
               closedAt: st.closedAt ? formatTimeAMPM(st.closedAt) : null
             }));
             parsed.bills = parsed.bills.map(b => {
@@ -1860,7 +1880,7 @@
         showToast(
           isMondayStart ? 'New Day & New Week Started (12:00 AM)' : 'New Day Started (12:00 AM)',
           isMondayStart
-            ? 'Daily sold items and weekly Top 5 shift records have automatically reset at Sunday 12:00 AM.'
+            ? 'Daily sold items and weekly Top 5 records have automatically reset at Sunday 12:00 AM.'
             : 'Today’s Item-Wise Sold Quantity Report has automatically reset at 12:00 AM midnight.',
           'success'
         );
@@ -1947,16 +1967,7 @@
     // 5. TOP BAR, MENU GRID, CART & 2-STEP BILLING QUEUE RENDERING
     // -------------------------------------------------------------------------
     function renderTopBar() {
-      const shiftSelect = document.getElementById('active-shift-select');
       const staffSelect = document.getElementById('active-staff-select');
-
-      shiftSelect.innerHTML = DB.shifts.map(sh =>
-        `<option value="${sh.id}" class="bg-slate-900 text-white">${sh.label} (${sh.timing})</option>`
-      ).join('');
-      if (!DB.shifts.some(sh => sh.id === DB.activeShift) && DB.shifts.length > 0) {
-        DB.activeShift = DB.shifts[0].id;
-      }
-      shiftSelect.value = DB.activeShift;
 
       if (!DB.staff.some(s => s.id === DB.activeStaffId) && DB.staff.length > 0) {
         DB.activeStaffId = DB.staff[0].id;
@@ -1964,17 +1975,17 @@
 
       const todayIso = getLocalISODate(0);
       staffSelect.innerHTML = DB.staff.map(s => {
-        const m = getStaffMetrics(s.id, DB.activeShift, todayIso);
+        const m = getStaffMetrics(s.id, 'All', todayIso);
         return `<option value="${s.id}" class="bg-slate-900 text-white">${s.name} (${s.role}) — ${formatINR(m.totalSales)}</option>`;
       }).join('');
       staffSelect.value = DB.activeStaffId;
 
       const activeStaff = DB.staff.find(s => s.id === DB.activeStaffId);
-      const activeMetrics = getStaffMetrics(DB.activeStaffId, DB.activeShift, todayIso);
+      const activeMetrics = getStaffMetrics(DB.activeStaffId, 'All', todayIso);
 
       document.getElementById('active-staff-avatar').textContent = getInitials(activeStaff.name);
-      document.getElementById('cart-staff-name').textContent = `${activeStaff.name} • ${DB.activeShift} Shift`;
-      document.getElementById('nav-active-staff-label').textContent = `${activeStaff.name} (Today ${DB.activeShift}):`;
+      document.getElementById('cart-staff-name').textContent = `${activeStaff.name}`;
+      document.getElementById('nav-active-staff-label').textContent = `${activeStaff.name} (Today Total):`;
       document.getElementById('nav-active-staff-total').textContent = formatINR(activeMetrics.totalSales);
 
       const paperLabel = uiState.paperSize === '58mm' ? '58mm Mini' : uiState.paperSize === 'a4' ? 'A4 Sheet' : '80mm Thermal';
@@ -2424,7 +2435,7 @@
     window.addToCart = function(itemId) {
       const activeStaff = DB.staff.find(s => s.id === DB.activeStaffId);
       if (activeStaff && activeStaff.status === 'Handed Over') {
-        showToast('Counter Closed', `${activeStaff.name}'s shift is closed. Reopen counter or switch cashier.`, 'warning');
+        showToast('Counter Closed', `${activeStaff.name}'s counter is closed. Reopen counter or switch cashier.`, 'warning');
         return;
       }
       const menuItem = DB.menu.find(m => m.id === itemId);
@@ -2618,7 +2629,7 @@
     function printAndParkPendingBill() {
       const activeStaff = DB.staff.find(s => s.id === DB.activeStaffId);
       if (activeStaff && activeStaff.status === 'Handed Over') {
-        showToast('Counter Closed', 'Cannot print bills on a closed shift.', 'error');
+        showToast('Counter Closed', 'Cannot print bills on a closed counter.', 'error');
         return;
       }
       if (uiState.cart.length === 0) return;
@@ -2820,7 +2831,7 @@
     function settleAndPrintBill() {
       const activeStaff = DB.staff.find(s => s.id === DB.activeStaffId);
       if (activeStaff && activeStaff.status === 'Handed Over') {
-        showToast('Counter Closed', 'Cannot settle bills on a closed shift.', 'error');
+        showToast('Counter Closed', 'Cannot settle bills on a closed counter.', 'error');
         return;
       }
       if (uiState.cart.length === 0) return;
@@ -2887,13 +2898,6 @@
     // 7. TAB 2: INDIVIDUAL STAFF SHIFT COLLECTION RENDER
     // -------------------------------------------------------------------------
     function renderCollectionsTab() {
-      const shiftFilterEl = document.getElementById('filter-collection-shift');
-      const currentVal = shiftFilterEl.value || 'All';
-      shiftFilterEl.innerHTML = `<option value="All">All Shifts Combined</option>` +
-        DB.shifts.map(sh => `<option value="${sh.id}">${sh.label} (${sh.timing})</option>`).join('');
-      shiftFilterEl.value = currentVal;
-
-      const selectedShift = shiftFilterEl.value;
       const dateInput = document.getElementById('filter-collection-date');
       dateInput.value = uiState.collectionDateFilter || '';
 
@@ -2921,7 +2925,7 @@
 
       const tbody = document.getElementById('staff-collection-tbody');
       tbody.innerHTML = DB.staff.map(staff => {
-        const m = getStaffMetrics(staff.id, selectedShift, uiState.collectionDateFilter);
+        const m = getStaffMetrics(staff.id, 'All', uiState.collectionDateFilter);
         sumFloat += staff.openingFloat;
         sumBills += m.billsCount;
         sumCash += m.cashSales;
@@ -2931,7 +2935,6 @@
         sumDrawer += m.expectedCashInDrawer;
 
         const isCurrent = staff.id === DB.activeStaffId;
-        const shiftObj = DB.shifts.find(sh => sh.id === staff.shift);
 
         let statusHtml = '';
         if (staff.status === 'Active') {
@@ -2962,7 +2965,6 @@
                 </div>
               </div>
             </td>
-            <td class="py-3.5 px-3"><span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-800 border border-slate-200">${shiftObj ? shiftObj.label : staff.shift}</span></td>
             <td class="py-3.5 px-3 text-right font-medium text-slate-600 tabular-nums">${formatINR(staff.openingFloat)}</td>
             <td class="py-3.5 px-3 text-center font-bold text-slate-800 tabular-nums">${m.billsCount}</td>
             <td class="py-3.5 px-3 text-right font-semibold text-slate-800 tabular-nums">${formatINR(m.cashSales)}</td>
@@ -2974,7 +2976,7 @@
             <td class="py-3.5 px-4 text-right">
               <button type="button" onclick="openReconcileModal('${staff.id}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition inline-flex items-center gap-1.5 cursor-pointer ${staff.status === 'Active' ? 'bg-amber-600 hover:bg-amber-700 text-white shadow-sm' : 'bg-slate-800 hover:bg-slate-900 text-white'}">
                 <i data-lucide="${staff.status === 'Active' ? 'calculator' : 'eye'}" class="w-3.5 h-3.5"></i>
-                <span>${staff.status === 'Active' ? 'Close Shift & Count Cash' : 'View Denom & Z-Report'}</span>
+                <span>${staff.status === 'Active' ? 'Close Counter & Count Cash' : 'View Denom & Z-Report'}</span>
               </button>
             </td>
           </tr>
@@ -2983,7 +2985,7 @@
 
       document.getElementById('staff-collection-tfoot').innerHTML = `
         <tr>
-          <td colspan="2" class="py-3.5 px-4 text-left uppercase tracking-wider text-xs text-amber-400">Totals (${DB.staff.length} Employees)</td>
+          <td class="py-3.5 px-4 text-left uppercase tracking-wider text-xs text-amber-400">Totals (${DB.staff.length} Cashiers)</td>
           <td class="py-3.5 px-3 text-right text-slate-300">${formatINR(sumFloat)}</td>
           <td class="py-3.5 px-3 text-center text-white">${sumBills}</td>
           <td class="py-3.5 px-3 text-right text-white">${formatINR(sumCash)}</td>
@@ -2996,7 +2998,7 @@
       `;
 
       document.getElementById('kpi-total-revenue').textContent = formatINR(sumSales);
-      document.getElementById('kpi-revenue-sub').textContent = `${dateBadge.textContent} • ${selectedShift === 'All' ? 'All Shifts' : selectedShift}`;
+      document.getElementById('kpi-revenue-sub').textContent = `${dateBadge.textContent} • All Cashiers`;
       document.getElementById('kpi-cash-collected').textContent = formatINR(sumCash);
       document.getElementById('kpi-drawer-total-sub').textContent = `Expected Drawer: ${formatINR(sumDrawer)} (incl. float)`;
       document.getElementById('kpi-digital-total').textContent = formatINR(sumUpi + sumCard);
@@ -3258,23 +3260,7 @@
     // 9. TAB 4: MANAGE STAFF / EMPLOYEES & SHIFTS
     // -------------------------------------------------------------------------
     function renderManageStaffTab() {
-      const shiftSelect = document.getElementById('staff-shift-input');
-      shiftSelect.innerHTML = DB.shifts.map(sh => `<option value="${sh.id}">${sh.label} (${sh.timing})</option>`).join('');
-      document.getElementById('staff-directory-count').textContent = `${DB.staff.length} Employees`;
-
-      const shiftList = document.getElementById('shift-config-list');
-      shiftList.innerHTML = DB.shifts.map((sh, idx) => `
-        <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl grid grid-cols-12 gap-2 items-center">
-          <div class="col-span-5">
-            <label class="block text-[10px] font-bold text-slate-400 uppercase">Shift Name</label>
-            <input type="text" value="${sh.label}" onchange="updateShiftConfig(${idx}, 'label', this.value)" class="w-full mt-0.5 px-2 py-1 bg-white border border-slate-300 rounded-lg font-bold text-slate-800 text-xs" />
-          </div>
-          <div class="col-span-7">
-            <label class="block text-[10px] font-bold text-slate-400 uppercase">Shift Timing</label>
-            <input type="text" value="${sh.timing}" onchange="updateShiftConfig(${idx}, 'timing', this.value)" class="w-full mt-0.5 px-2 py-1 bg-white border border-slate-300 rounded-lg font-semibold text-slate-700 text-xs" />
-          </div>
-        </div>
-      `).join('');
+      document.getElementById('staff-directory-count').textContent = `${DB.staff.length} Cashiers`;
 
       const tbody = document.getElementById('manage-staff-tbody');
       tbody.innerHTML = DB.staff.map(staff => {
@@ -3292,9 +3278,7 @@
             </td>
             <td class="py-3 px-3 text-xs font-semibold text-slate-700">${staff.role}</td>
             <td class="py-3 px-3">
-              <select onchange="reassignEmployeeShift('${staff.id}', this.value)" class="px-2.5 py-1 bg-slate-100 border border-slate-300 rounded-lg text-xs font-semibold text-slate-800 cursor-pointer">
-                ${DB.shifts.map(sh => `<option value="${sh.id}" ${staff.shift === sh.id ? 'selected' : ''}>${sh.label}</option>`).join('')}
-              </select>
+              <span class="px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200 font-mono text-xs font-bold text-amber-900">${staff.password || DEFAULT_CASHIER_PASSWORD}</span>
             </td>
             <td class="py-3 px-3 text-right font-bold text-slate-700 tabular-nums">${formatINR(staff.openingFloat)}</td>
             <td class="py-3 px-3 text-right font-extrabold text-emerald-700 tabular-nums">${formatINR(m.totalSales)}</td>
@@ -3340,7 +3324,7 @@
       document.getElementById('staff-edit-id').value = staff.id;
       document.getElementById('staff-name-input').value = staff.name;
       document.getElementById('staff-role-input').value = staff.role;
-      document.getElementById('staff-shift-input').value = staff.shift;
+      document.getElementById('staff-password-input').value = staff.password || DEFAULT_CASHIER_PASSWORD;
       document.getElementById('staff-float-input').value = staff.openingFloat;
       document.getElementById('staff-phone-input').value = staff.phone || '';
       document.getElementById('btn-save-staff').innerHTML = `<i data-lucide="check" class="w-4 h-4"></i><span>Update Employee</span>`;
@@ -3352,6 +3336,7 @@
       document.getElementById('btn-cancel-edit-staff').classList.add('hidden');
       document.getElementById('staff-edit-id').value = '';
       document.getElementById('staff-member-form').reset();
+      document.getElementById('staff-password-input').value = DEFAULT_CASHIER_PASSWORD;
       document.getElementById('staff-float-input').value = 3000;
       document.getElementById('btn-save-staff').innerHTML = `<i data-lucide="user-check" class="w-4 h-4"></i><span>Save Employee & Activate</span>`;
       lucide.createIcons();
@@ -3381,9 +3366,8 @@
     // 10. TAB 5: BILL HISTORY & MONTHLY RECORDS ARCHIVE
     // -------------------------------------------------------------------------
     function getFilteredAuditBills() {
-      const shiftSelect = document.getElementById('audit-filter-shift');
       const staffSelect = document.getElementById('audit-filter-staff');
-      const curShift = shiftSelect.value || 'All';
+      const curShift = 'All';
       const curStaff = staffSelect.value || 'All';
 
       const search = document.getElementById('audit-search').value.toLowerCase().trim();
@@ -3452,15 +3436,11 @@
         periodBadge.textContent = 'All Months Archive';
       }
 
-      const shiftSelect = document.getElementById('audit-filter-shift');
       const staffSelect = document.getElementById('audit-filter-staff');
-      const curShift = shiftSelect.value || 'All';
+      const curShift = 'All';
       const curStaff = staffSelect.value || 'All';
 
-      shiftSelect.innerHTML = `<option value="All">All Shifts</option>` + DB.shifts.map(sh => `<option value="${sh.id}">${sh.label}</option>`).join('');
-      shiftSelect.value = curShift;
-
-      staffSelect.innerHTML = `<option value="All">All Employees</option>` + DB.staff.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+      staffSelect.innerHTML = `<option value="All">All Cashiers</option>` + DB.staff.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
       staffSelect.value = curStaff;
 
       const filtered = getFilteredAuditBills();
@@ -3635,7 +3615,6 @@
             </td>
             <td class="py-3 px-3 text-slate-600 tabular-nums ${strikeCls}">
               <span class="font-semibold">${bill.time}</span>
-              <span class="ml-1.5 px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-medium">${bill.shift}</span>
             </td>
             <td class="py-3 px-3 ${strikeCls}">
               <div class="flex items-center gap-1.5">
@@ -3718,10 +3697,24 @@
       // 2. Weekly Top 5 per Shift (Morning, Afternoon/Evening, Night) & Overall Week
       const weekBills = DB.bills.filter(b => !b.isVoided && (b.date || todayIso) >= weekStartIso);
 
-      const buildTop5 = (shiftFilter) => {
+      const getHour24FromTimeStr = (tStr) => {
+        if (!tStr) return 12;
+        const m = tStr.match(/(\d{1,2}):(\d{2})\s*(AM|PM)?/i);
+        if (!m) return 12;
+        let h = parseInt(m[1], 10);
+        const mer = (m[3] || '').toUpperCase();
+        if (mer === 'PM' && h < 12) h += 12;
+        if (mer === 'AM' && h === 12) h = 0;
+        return h;
+      };
+
+      const buildTop5 = (slotFilter) => {
         const map = {};
         weekBills.forEach(b => {
-          if (shiftFilter !== 'ALL' && b.shift !== shiftFilter) return;
+          const hr = getHour24FromTimeStr(b.time);
+          if (slotFilter === 'SLOT_1' && !(hr >= 5 && hr < 14)) return;
+          if (slotFilter === 'SLOT_2' && !(hr >= 14 && hr < 20)) return;
+          if (slotFilter === 'SLOT_3' && !(hr >= 20 || hr < 5)) return;
           (b.items || []).forEach(it => {
             if (!map[it.name]) map[it.name] = { name: it.name, qty: 0, sales: 0 };
             map[it.name].qty += (Number(it.qty) || 0);
@@ -3732,10 +3725,10 @@
       };
 
       const buckets = [
-        { title: 'Morning Top 5', sub: '06:00 AM - 02:00 PM Tiffin', badgeCls: 'bg-amber-100 text-amber-900 border-amber-300', items: buildTop5('Morning') },
-        { title: 'Evening / Afternoon Top 5', sub: '02:00 PM - 08:00 PM Meals & Snacks', badgeCls: 'bg-orange-100 text-orange-900 border-orange-300', items: buildTop5('Afternoon') },
-        { title: 'Night Top 5', sub: '08:00 PM - 01:00 AM Dinner', badgeCls: 'bg-indigo-100 text-indigo-900 border-indigo-300', items: buildTop5('Night') },
-        { title: 'Overall Week Max Top 5', sub: 'All Shifts Combined', badgeCls: 'bg-emerald-100 text-emerald-900 border-emerald-300', items: buildTop5('ALL') }
+        { title: '06:00 AM – 02:00 PM Top 5', sub: 'By Bill Time', badgeCls: 'bg-amber-100 text-amber-900 border-amber-300', items: buildTop5('SLOT_1') },
+        { title: '02:00 PM – 08:00 PM Top 5', sub: 'By Bill Time', badgeCls: 'bg-orange-100 text-orange-900 border-orange-300', items: buildTop5('SLOT_2') },
+        { title: '08:00 PM – 01:00 AM Top 5', sub: 'By Bill Time', badgeCls: 'bg-indigo-100 text-indigo-900 border-indigo-300', items: buildTop5('SLOT_3') },
+        { title: 'Overall Week Max Top 5', sub: 'All Times Combined', badgeCls: 'bg-emerald-100 text-emerald-900 border-emerald-300', items: buildTop5('ALL') }
       ];
 
       const gridEl = document.getElementById('weekly-top5-grid');
@@ -3953,7 +3946,7 @@
               <span class="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase ${s.restocked ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-600 text-white'}">${s.restocked ? 'Restocked' : 'Shortage'}</span>
             </div>
             <div class="text-[11px] text-slate-600 mt-0.5">
-              By <strong>${s.recordedBy}</strong> (${s.shift}) • ${s.time}
+              By <strong>${s.recordedBy}</strong> • ${s.time}
             </div>
           </div>
           ${!s.restocked ? `
@@ -4121,12 +4114,12 @@
         <div style="text-align:center; border-bottom:1.5px dashed #000; padding-bottom:6px; margin-bottom:6px;">
           <div style="font-size:15px; font-weight:900;">${HOTEL_INFO.name}</div>
           <div style="font-size:10.5px;">${HOTEL_INFO.address}</div>
-          <div style="font-size:11px; font-weight:800; margin-top:4px;">STAFF SHIFT Z-REPORT & CASH HANDOVER</div>
+          <div style="font-size:11px; font-weight:800; margin-top:4px;">CASHIER Z-REPORT & CASH HANDOVER</div>
         </div>
         <div style="font-size:11px; border-bottom:1px dashed #000; padding-bottom:6px; margin-bottom:6px;">
           <div>Date: <strong>${formatDisplayDate(targetDate)}</strong></div>
           <div>Employee: <strong>${staff.name} (${staff.id})</strong></div>
-          <div>Role & Shift: <strong>${staff.role} • ${staff.shift}</strong></div>
+          <div>Role: <strong>${staff.role}</strong></div>
           <div>Bills Settled: <strong>${m.billsCount}</strong></div>
         </div>
         <div style="font-size:11.5px; border-bottom:1px dashed #000; padding-bottom:6px; margin-bottom:6px;">
@@ -4171,7 +4164,7 @@
         return;
       }
 
-      const headers = ['Bill No', 'Date', 'Month', 'Time', 'Shift', 'Cashier', 'Customer Tier', 'Dining Mode', 'Table/Ref', 'Items', 'Subtotal', 'Discount', 'Packing', 'SGST', 'CGST', 'Grand Total', 'Payment Mode', 'Status'];
+      const headers = ['Bill No', 'Date', 'Month', 'Time', 'Cashier', 'Customer Tier', 'Dining Mode', 'Table/Ref', 'Items', 'Subtotal', 'Discount', 'Packing', 'SGST', 'CGST', 'Grand Total', 'Payment Mode', 'Status'];
       const rows = filtered.map(b => {
         const staff = DB.staff.find(s => s.id === b.staffId);
         const staffName = staff ? staff.name : (b.staffNameSnapshot || b.staffId);
@@ -4181,7 +4174,6 @@
           b.date || '',
           b.month || '',
           b.time,
-          b.shift,
           `"${staffName}"`,
           b.customerTier || 'Regular',
           `"${b.diningMode}"`,
@@ -4382,7 +4374,7 @@
       const isClosed = staff.status === 'Handed Over';
 
       document.getElementById('rec-staff-name').textContent = `${staff.name} (${staff.id})`;
-      document.getElementById('rec-shift-role').textContent = `${staff.shift} • ${formatDisplayDate(targetDate)}`;
+      document.getElementById('rec-shift-role').textContent = `${staff.role} • ${formatDisplayDate(targetDate)}`;
       document.getElementById('rec-opening-float').textContent = formatINR(staff.openingFloat);
       document.getElementById('rec-expected-cash').textContent = formatINR(m.expectedCashInDrawer);
 
@@ -4447,7 +4439,7 @@
     function exportShiftCSV() {
       const targetDate = uiState.collectionDateFilter;
       const dateLabel = targetDate || 'All_Dates';
-      const headers = ['Date', 'Employee ID', 'Name', 'Role', 'Shift', 'Opening Float', 'Bills', 'Cash Sales', 'UPI Sales', 'Card Sales', 'Total Sales', 'Expected Drawer Cash', 'Status', 'Variance'];
+      const headers = ['Date', 'Cashier ID', 'Cashier Name', 'Role', 'Opening Float', 'Bills', 'Cash Sales', 'UPI Sales', 'Card Sales', 'Total Sales', 'Expected Drawer Cash', 'Status', 'Variance'];
       const rows = DB.staff.map(s => {
         const m = getStaffMetrics(s.id, 'All', targetDate);
         return [
@@ -4455,7 +4447,6 @@
           s.id,
           `"${s.name}"`,
           `"${s.role}"`,
-          s.shift,
           s.openingFloat.toFixed(2),
           m.billsCount,
           m.cashSales.toFixed(2),
@@ -4537,22 +4528,54 @@
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
 
-      // Active Shift & Cashier Switchers
-      document.getElementById('active-shift-select').addEventListener('change', (e) => {
-        DB.activeShift = e.target.value;
-        const staffInShift = DB.staff.find(s => s.shift === DB.activeShift);
-        if (staffInShift) DB.activeStaffId = staffInShift.id;
-        saveToStorage();
-        refreshAll();
-      });
+      // Active Cashier Switcher with Individual Cashier Password Check
+      const cashierModal = document.getElementById('cashier-login-modal');
+      const closeCashierModal = () => {
+        cashierModal.classList.add('hidden');
+        document.getElementById('cashier-login-error').classList.add('hidden');
+        document.getElementById('cashier-login-form').reset();
+        document.getElementById('active-staff-select').value = DB.activeStaffId;
+      };
+
+      document.getElementById('btn-close-cashier-login').addEventListener('click', closeCashierModal);
+      document.getElementById('btn-cancel-cashier-login').addEventListener('click', closeCashierModal);
 
       document.getElementById('active-staff-select').addEventListener('change', (e) => {
-        DB.activeStaffId = e.target.value;
-        const staff = DB.staff.find(s => s.id === DB.activeStaffId);
-        if (staff) DB.activeShift = staff.shift;
-        saveToStorage();
-        refreshAll();
-        showToast('Cashier Switched', `Active billing under ${staff.name} (${staff.shift} Shift).`, 'success');
+        const targetId = e.target.value;
+        if (targetId === DB.activeStaffId) return;
+        const staff = DB.staff.find(s => s.id === targetId);
+        if (!staff) return;
+
+        // Revert dropdown visually until password is verified
+        e.target.value = DB.activeStaffId;
+
+        document.getElementById('cashier-target-id').value = staff.id;
+        document.getElementById('cashier-login-subtitle').textContent = `Enter password for ${staff.name} (${staff.role})`;
+        document.getElementById('cashier-login-error').classList.add('hidden');
+        document.getElementById('cashier-pass-input').value = '';
+        cashierModal.classList.remove('hidden');
+        document.getElementById('cashier-pass-input').focus();
+      });
+
+      document.getElementById('cashier-login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const targetId = document.getElementById('cashier-target-id').value;
+        const enteredPass = document.getElementById('cashier-pass-input').value.trim();
+        const staff = DB.staff.find(s => s.id === targetId);
+        if (!staff) return;
+
+        const expectedPass = String(staff.password || DEFAULT_CASHIER_PASSWORD);
+        if (enteredPass === expectedPass) {
+          DB.activeStaffId = staff.id;
+          saveToStorage();
+          cashierModal.classList.add('hidden');
+          document.getElementById('cashier-login-form').reset();
+          refreshAll();
+          showToast('Cashier Switched', `Active billing under ${staff.name}.`, 'success');
+        } else {
+          document.getElementById('cashier-login-error').classList.remove('hidden');
+          document.getElementById('cashier-pass-input').select();
+        }
       });
 
       // Backup JSON
@@ -4881,7 +4904,7 @@
           activeStaff.closedAt = null;
           saveToStorage();
           refreshAll();
-          showToast('Counter Reopened', `${activeStaff.name}'s shift is now active for billing.`, 'success');
+          showToast('Counter Reopened', `${activeStaff.name}'s counter is now active for billing.`, 'success');
         }
       });
 
@@ -4976,7 +4999,6 @@
         renderCollectionsTab();
       });
 
-      document.getElementById('filter-collection-shift').addEventListener('change', renderCollectionsTab);
       document.getElementById('btn-export-shift-csv').addEventListener('click', exportShiftCSV);
 
       // Tab 3: Manage Menu Form & Filters
@@ -5075,12 +5097,12 @@
         const editId = document.getElementById('staff-edit-id').value;
         const name = document.getElementById('staff-name-input').value.trim();
         const role = document.getElementById('staff-role-input').value;
-        const shift = document.getElementById('staff-shift-input').value;
+        const password = document.getElementById('staff-password-input').value.trim() || DEFAULT_CASHIER_PASSWORD;
         const openingFloat = parseFloat(document.getElementById('staff-float-input').value) || 0;
         const phone = document.getElementById('staff-phone-input').value.trim();
 
         if (!name) {
-          showToast('Name Required', 'Please enter the employee full name.', 'warning');
+          showToast('Name Required', 'Please enter the cashier full name.', 'warning');
           return;
         }
 
@@ -5089,10 +5111,10 @@
           if (staff) {
             staff.name = name;
             staff.role = role;
-            staff.shift = shift;
+            staff.password = password;
             staff.openingFloat = openingFloat;
             staff.phone = phone;
-            showToast('Employee Updated', `${name}'s details have been updated.`, 'success');
+            showToast('Cashier Updated', `${name}'s details & password updated.`, 'success');
           }
         } else {
           const newStaffId = `STF-${String(DB.staff.length + 1).padStart(2, '0')}-${Date.now().toString().slice(-2)}`;
@@ -5100,7 +5122,8 @@
             id: newStaffId,
             name,
             role,
-            shift,
+            password,
+            shift: 'General',
             openingFloat,
             phone,
             status: 'Active',
@@ -5109,8 +5132,7 @@
             closedAt: null
           });
           DB.activeStaffId = newStaffId;
-          DB.activeShift = shift;
-          showToast('Employee Added', `${name} added and activated on ${shift} shift.`, 'success');
+          showToast('Cashier Registered', `${name} added (Password: ${password}) and activated.`, 'success');
         }
 
         saveToStorage();
@@ -5211,7 +5233,7 @@
             DB.weeklyResetDate = getLocalISODate(0);
             saveToStorage();
             renderWeeklyTop5Section();
-            showToast('Weekly Ranking Reset', 'Weekly Top 5 shift counters reset starting from today.', 'success');
+            showToast('Weekly Ranking Reset', 'Weekly Top 5 counters reset starting from today.', 'success');
           }
         );
       });
@@ -5219,7 +5241,6 @@
       document.getElementById('btn-export-monthly-csv').addEventListener('click', exportFilteredBillsCSV);
 
       document.getElementById('audit-search').addEventListener('input', renderAuditLogTab);
-      document.getElementById('audit-filter-shift').addEventListener('change', renderAuditLogTab);
       document.getElementById('audit-filter-staff').addEventListener('change', renderAuditLogTab);
       document.getElementById('audit-filter-ctier').addEventListener('change', renderAuditLogTab);
       document.getElementById('audit-filter-pmode').addEventListener('change', renderAuditLogTab);
@@ -5290,7 +5311,7 @@
         saveToStorage();
         closeReconcile();
         refreshAll();
-        showToast('Shift Closed & Handed Over', `${staff.name}'s shift Z-Report & denominations locked and saved.`, 'success');
+        showToast('Counter Closed & Handed Over', `${staff.name}'s Z-Report & denominations locked and saved.`, 'success');
       });
 
       document.getElementById('btn-print-zreport').addEventListener('click', printShiftZReport);
