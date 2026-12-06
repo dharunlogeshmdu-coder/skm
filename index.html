@@ -228,55 +228,47 @@
     <!-- ===================================================================== -->
     <!-- TAB 1: FAST COUNTER POS BILLING TERMINAL                              -->
     <!-- ===================================================================== -->
-    <section id="tab-pos" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+    <section id="tab-pos" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
       
-      <!-- Left Column: Fast Search, Categories & Name+Price Dish Tiles (7 cols) -->
-      <div class="lg:col-span-7 flex flex-col gap-3.5">
+      <!-- Column 1 (Left): Fast Search, Categories & Horizontal Row Dish List (4 cols) -->
+      <div class="lg:col-span-4 flex flex-col gap-3">
         
         <!-- Closed Shift Warning Banner -->
-        <div id="shift-locked-banner" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-3.5 flex items-center justify-between gap-4 shadow-sm">
-          <div class="flex items-center gap-3">
+        <div id="shift-locked-banner" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-3 flex items-center justify-between gap-3 shadow-sm">
+          <div class="flex items-center gap-2.5">
             <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
               <i data-lucide="lock" class="w-4 h-4"></i>
             </div>
             <div>
-              <h3 class="text-xs sm:text-sm font-bold text-amber-900">Cashier Shift Closed & Handed Over</h3>
-              <p class="text-[11px] text-amber-800">Switch active cashier/shift at top or reopen this counter to punch new bills.</p>
+              <h3 class="text-xs font-bold text-amber-900">Cashier Shift Closed</h3>
+              <p class="text-[11px] text-amber-800">Switch cashier or reopen counter.</p>
             </div>
           </div>
-          <button id="btn-reopen-shift" type="button" class="px-3 py-1.5 bg-amber-700 hover:bg-amber-800 text-white text-xs font-semibold rounded-lg shrink-0 transition cursor-pointer">
-            Reopen Counter
+          <button id="btn-reopen-shift" type="button" class="px-2.5 py-1.5 bg-amber-700 hover:bg-amber-800 text-white text-xs font-semibold rounded-lg shrink-0 transition cursor-pointer">
+            Reopen
           </button>
         </div>
 
         <!-- Fast Search & Category Filter Bar -->
-        <div class="bg-white border border-slate-200/90 rounded-2xl p-3.5 shadow-sm flex flex-col gap-3">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div class="relative flex-1">
-              <i data-lucide="search" class="w-4 h-4 text-amber-600 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-              <input id="catalog-search" type="text" placeholder="Fast Search dish name or code & press Enter to add [F2]..." class="w-full pl-10 pr-9 py-2.5 bg-slate-50 border-2 border-slate-200 focus:border-amber-500 rounded-xl text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none transition" />
-              <button id="btn-clear-search" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1 cursor-pointer">
-                <i data-lucide="x" class="w-3.5 h-3.5"></i>
-              </button>
-            </div>
-            <div class="hidden sm:flex items-center gap-1.5 text-[11px] text-slate-500 font-medium shrink-0">
-              <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-[10px] font-bold">F2</kbd> Search
-              <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-[10px] font-bold ml-1">F8</kbd> Print Bill
-            </div>
+        <div class="bg-white border border-slate-200/90 rounded-2xl p-3 shadow-sm flex flex-col gap-2.5">
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-amber-600 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="catalog-search" type="text" placeholder="Search dish name / code [F2] & press Enter..." class="w-full pl-9 pr-8 py-2 bg-slate-50 border-2 border-slate-200 focus:border-amber-500 rounded-xl text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none transition" />
+            <button id="btn-clear-search" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1 cursor-pointer">
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            </button>
           </div>
 
           <!-- Dynamic Food Category Pills -->
           <div id="category-filters" class="flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
         </div>
 
-        <!-- Compact Name + Price Food Tiles Grid -->
-        <div id="catalog-grid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5"></div>
+        <!-- Dish List Arranged as Horizontal Rows -->
+        <div id="catalog-grid" class="bg-white border border-slate-200/90 rounded-2xl shadow-sm divide-y divide-slate-100 max-h-[calc(100vh-235px)] overflow-y-auto"></div>
       </div>
 
-      <!-- Right Column: Spacious Current Order & 2-Step Billing Queue (5 cols) -->
-      <div class="lg:col-span-5 flex flex-col gap-4 sticky top-24">
-        
-        <!-- Active Order Ticket Card -->
+      <!-- Column 2 (Middle - Right of Search): Current Order / Bill Box (5 cols) -->
+      <div class="lg:col-span-5 flex flex-col sticky top-24">
         <div class="bg-white border border-slate-200/90 rounded-2xl shadow-sm flex flex-col overflow-hidden">
           
           <!-- Ticket Header -->
@@ -348,7 +340,7 @@
           <!-- Spacious Selected Items List -->
           <div id="cart-items-container" class="px-4 py-1 flex-1 min-h-[210px] max-h-[340px] overflow-y-auto divide-y divide-slate-100"></div>
 
-          <!-- Billing Summary, Extras & 2-Step Action Buttons -->
+          <!-- Billing Summary, Extras & Step 1 Print Button -->
           <div class="p-3.5 bg-slate-50 border-t border-slate-200 space-y-2.5">
             
             <!-- Collapsible Discount / Packing / GST Bar -->
@@ -426,20 +418,22 @@
             </div>
           </div>
         </div>
-
-        <!-- STEP 2 QUEUE: Printed Bills Awaiting Customer Payment -->
-        <div class="bg-amber-50/80 border border-amber-200/90 rounded-2xl p-3.5 shadow-sm space-y-2.5">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
-              <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-950">2. Printed Bills — Awaiting Payment</h4>
-            </div>
-            <span id="pending-bills-count-badge" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-200/80 text-amber-950 tabular-nums">0 Unpaid</span>
-          </div>
-          <div id="pending-bills-list" class="space-y-2 max-h-56 overflow-y-auto"></div>
-        </div>
-
       </div>
+
+      <!-- Column 3 (Right - Right of Current Bill): Payment Awaiting Queue Box (3 cols) -->
+      <div class="lg:col-span-3 flex flex-col sticky top-24">
+        <div class="bg-amber-50/90 border border-amber-300/90 rounded-2xl shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-amber-950 text-white px-3.5 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-100">2. Payment Awaiting</h4>
+            </div>
+            <span id="pending-bills-count-badge" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-500/25 text-amber-300 border border-amber-400/30 tabular-nums">0 Unpaid</span>
+          </div>
+          <div id="pending-bills-list" class="p-3 space-y-2.5 max-h-[calc(100vh-180px)] overflow-y-auto"></div>
+        </div>
+      </div>
+
     </section>
 
     <!-- ===================================================================== -->
@@ -580,20 +574,28 @@
 
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2.5">
             <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Customer Rate Tiers (₹)</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Cost & Customer Rate Tiers (₹)</span>
               <button type="button" id="btn-auto-guest-price" class="text-[11px] font-bold text-amber-700 hover:text-amber-900 underline cursor-pointer">
                 Auto +15% Guest
               </button>
             </div>
-            <div class="grid grid-cols-2 gap-2.5">
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label for="menu-cost-price-input" class="block text-[11px] font-bold text-rose-800 mb-1">Real Expense (₹)</label>
+                <input id="menu-cost-price-input" type="number" min="0" step="0.5" placeholder="2" class="w-full px-2.5 py-2 bg-white border border-rose-300 rounded-xl text-xs sm:text-sm font-extrabold text-rose-950 tabular-nums focus:outline-none focus:border-rose-600" />
+              </div>
               <div>
                 <label for="menu-regular-price-input" class="block text-[11px] font-bold text-emerald-800 mb-1">Regular Price (₹) *</label>
-                <input id="menu-regular-price-input" type="number" min="1" step="0.5" required placeholder="120" class="w-full px-3 py-2 bg-white border border-emerald-300 rounded-xl text-xs sm:text-sm font-extrabold text-emerald-950 tabular-nums focus:outline-none focus:border-emerald-600" />
+                <input id="menu-regular-price-input" type="number" min="1" step="0.5" required placeholder="3" class="w-full px-2.5 py-2 bg-white border border-emerald-300 rounded-xl text-xs sm:text-sm font-extrabold text-emerald-950 tabular-nums focus:outline-none focus:border-emerald-600" />
               </div>
               <div>
-                <label for="menu-guest-price-input" class="block text-[11px] font-bold text-amber-800 mb-1">Guest / New Price (₹) *</label>
-                <input id="menu-guest-price-input" type="number" min="1" step="0.5" required placeholder="140" class="w-full px-3 py-2 bg-white border border-amber-300 rounded-xl text-xs sm:text-sm font-extrabold text-amber-950 tabular-nums focus:outline-none focus:border-amber-600" />
+                <label for="menu-guest-price-input" class="block text-[11px] font-bold text-amber-800 mb-1">Guest Price (₹) *</label>
+                <input id="menu-guest-price-input" type="number" min="1" step="0.5" required placeholder="4" class="w-full px-2.5 py-2 bg-white border border-amber-300 rounded-xl text-xs sm:text-sm font-extrabold text-amber-950 tabular-nums focus:outline-none focus:border-amber-600" />
               </div>
+            </div>
+            <div id="menu-form-profit-preview" class="bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-[11px] font-bold text-slate-700 flex items-center justify-between">
+              <span>Per-Item Profit:</span>
+              <span class="text-emerald-700 tabular-nums">Reg: ₹0.00 • Guest: ₹0.00</span>
             </div>
           </div>
 
@@ -663,9 +665,10 @@
               <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
                 <th class="py-3 px-4">Dish Name & Code</th>
                 <th class="py-3 px-3">Category</th>
-                <th class="py-3 px-3">Type</th>
+                <th class="py-3 px-3 text-right text-rose-800">Real Expense</th>
                 <th class="py-3 px-3 text-right text-emerald-800">Regular Rate</th>
                 <th class="py-3 px-3 text-right text-amber-800">Guest Rate</th>
+                <th class="py-3 px-3 text-right text-indigo-800">Unit Profit</th>
                 <th class="py-3 px-3 text-center">Stock</th>
                 <th class="py-3 px-4 text-right">Actions</th>
               </tr>
@@ -871,6 +874,90 @@
           <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Customer Breakdown</span>
           <div id="audit-kpi-tier-counts" class="text-xl font-extrabold text-amber-800 tabular-nums mt-1">0 Regular • 0 Guest</div>
           <div id="audit-kpi-avg-bill" class="text-[11px] text-slate-500 mt-0.5">Avg Bill: ₹0.00</div>
+        </div>
+      </div>
+
+      <!-- Admin Daily Real Expense & Net Profit Calculation Box (Admin Login Only) -->
+      <div class="bg-white border-2 border-emerald-500/40 rounded-2xl shadow-sm overflow-hidden">
+        <div class="px-4 py-3 bg-gradient-to-r from-emerald-950 to-slate-900 text-white flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <i data-lucide="calculator" class="w-4 h-4 text-emerald-400"></i>
+            <div>
+              <h3 class="text-xs sm:text-sm font-bold">Admin Daily & Monthly Real Expense & Net Profit Calculator</h3>
+              <p id="daily-profit-subtitle" class="text-[11px] text-emerald-200/80">Calculates Regular & Guest sales minus Real Making Expense for every dish sold</p>
+            </div>
+          </div>
+          <span id="daily-profit-margin-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 tabular-nums">
+            Profit Margin: 0%
+          </span>
+        </div>
+
+        <div class="p-4 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Daily Food Sales (Reg + Guest)</span>
+              <div id="profit-box-sales" class="text-xl font-extrabold text-slate-900 tabular-nums mt-0.5">₹0.00</div>
+              <div id="profit-box-sales-sub" class="text-[11px] text-slate-500 mt-0.5">0 Regular + 0 Guest items sold</div>
+            </div>
+            <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-3">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-rose-700">Daily Real Making Expense</span>
+              <div id="profit-box-expense" class="text-xl font-extrabold text-rose-700 tabular-nums mt-0.5">₹0.00</div>
+              <div class="text-[11px] text-rose-600/80 mt-0.5">Based on menu dish making cost</div>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-300 rounded-xl p-3">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800">Daily Net Profit (Sales − Expense)</span>
+              <div id="profit-box-net" class="text-2xl font-extrabold text-emerald-700 tabular-nums mt-0.5">₹0.00</div>
+              <div id="profit-box-net-sub" class="text-[11px] text-emerald-700 font-semibold mt-0.5">Pure daily profit earned</div>
+            </div>
+            <div class="bg-indigo-50 border border-indigo-300 rounded-xl p-3">
+              <span id="profit-box-month-title" class="text-[10px] font-bold uppercase tracking-wider text-indigo-800">Monthly Net Profit</span>
+              <div id="profit-box-month-net" class="text-2xl font-extrabold text-indigo-700 tabular-nums mt-0.5">₹0.00</div>
+              <div id="profit-box-month-sub" class="text-[11px] text-indigo-700 font-semibold mt-0.5">Sales: ₹0.00 • Exp: ₹0.00</div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto max-h-64 overflow-y-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                  <th class="py-2 px-3">Dish Name</th>
+                  <th class="py-2 px-2.5 text-right text-rose-700">Cost / Unit</th>
+                  <th class="py-2 px-2.5 text-center">Reg Sold</th>
+                  <th class="py-2 px-2.5 text-center">Guest Sold</th>
+                  <th class="py-2 px-2.5 text-right">Total Sales</th>
+                  <th class="py-2 px-2.5 text-right text-rose-700">Total Expense</th>
+                  <th class="py-2 px-3 text-right text-emerald-800">Net Profit</th>
+                </tr>
+              </thead>
+              <tbody id="daily-profit-tbody" class="divide-y divide-slate-100 text-xs tabular-nums"></tbody>
+            </table>
+          </div>
+
+          <!-- Month-by-Month Profit Summary -->
+          <div class="border border-indigo-200 rounded-xl overflow-hidden">
+            <div class="px-3 py-2 bg-indigo-50/80 border-b border-indigo-200 flex items-center justify-between">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-950">Month-by-Month Net Profit Summary</span>
+              <span class="text-[11px] font-semibold text-indigo-700">All Recorded Months</span>
+            </div>
+            <div class="overflow-x-auto max-h-44 overflow-y-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                    <th class="py-2 px-3">Month</th>
+                    <th class="py-2 px-2.5 text-center">Items Sold</th>
+                    <th class="py-2 px-2.5 text-right">Monthly Sales</th>
+                    <th class="py-2 px-2.5 text-right text-rose-700">Monthly Expense</th>
+                    <th class="py-2 px-3 text-right text-indigo-800">Monthly Net Profit</th>
+                    <th class="py-2 px-3 text-right">Margin</th>
+                  </tr>
+                </thead>
+                <tbody id="monthly-profit-tbody" class="divide-y divide-slate-100 text-xs tabular-nums"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- Admin Dish-Wise Sold Quantity Breakdown (Auto-Resets Daily at 12:00 AM Midnight) -->
       <div class="bg-white border border-slate-200/90 rounded-2xl shadow-sm overflow-hidden">
         <div class="px-4 py-3 bg-amber-50/70 border-b border-amber-200/80 flex flex-wrap items-center justify-between gap-2">
@@ -1500,24 +1587,24 @@
           { id: 'STF-04', name: 'Selvam K.', role: 'Main Cashier', shift: 'Night', openingFloat: 3500, phone: '98421-44012', status: 'Active', actualCashCounted: null, handoverNotes: '', closedAt: null }
         ],
         menu: [
-          { id: 'FD-101', code: 'GRD-01', name: 'Ghee Roast Dosa', category: 'Tiffin & Dosa', regularPrice: 80, guestPrice: 95, tag: 'Veg', inStock: true, desc: 'Crispy golden roast drizzled with pure cow ghee' },
-          { id: 'FD-102', code: 'MKD-02', name: 'Madurai Kari Dosa', category: 'Tiffin & Dosa', regularPrice: 170, guestPrice: 195, tag: 'Non-Veg', inStock: true, desc: 'Thick kal dosa topped with spiced minced mutton & egg' },
-          { id: 'FD-103', code: 'BNP-03', name: 'Bun Parotta (2 Nos)', category: 'Tiffin & Dosa', regularPrice: 65, guestPrice: 75, tag: 'Veg', inStock: true, desc: 'Fluffy layered Madurai bun parotta with salna' },
-          { id: 'FD-104', code: 'IDL-04', name: 'Idli Sambar Set (3 Nos)', category: 'Tiffin & Dosa', regularPrice: 45, guestPrice: 55, tag: 'Veg', inStock: true, desc: 'Steamed idlis with sambar & chutney' },
-          { id: 'FD-105', code: 'GPU-05', name: 'Ghee Podi Uttapam', category: 'Tiffin & Dosa', regularPrice: 85, guestPrice: 100, tag: 'Veg', inStock: true, desc: 'Soft uttapam with homemade milagai podi' },
-          { id: 'FD-201', code: 'SIM-01', name: 'Full South Indian Meals', category: 'Meals & Biryani', regularPrice: 130, guestPrice: 150, tag: 'Veg', inStock: true, desc: 'Banana leaf full meals feast' },
-          { id: 'FD-202', code: 'CDB-02', name: 'Chicken Dum Biryani', category: 'Meals & Biryani', regularPrice: 200, guestPrice: 230, tag: 'Non-Veg', inStock: true, desc: 'Seeraga samba aromatic dum biryani' },
-          { id: 'FD-203', code: 'MMB-03', name: 'Madurai Mutton Biryani', category: 'Meals & Biryani', regularPrice: 250, guestPrice: 285, tag: 'Non-Veg', inStock: true, desc: 'Tender farm-fresh mutton seeraga samba biryani' },
-          { id: 'FD-204', code: 'CRD-04', name: 'Curd Rice & Pickle Bowl', category: 'Meals & Biryani', regularPrice: 70, guestPrice: 80, tag: 'Veg', inStock: true, desc: 'Creamy tempered curd rice' },
-          { id: 'FD-301', code: 'MSV-01', name: 'Mutton Sukka Varuval', category: 'Gravy & Starters', regularPrice: 240, guestPrice: 270, tag: 'Non-Veg', inStock: true, desc: 'Dry roasted boneless mutton cubes in pepper' },
-          { id: 'FD-302', code: 'CCG-02', name: 'Chettinad Chicken Gravy', category: 'Gravy & Starters', regularPrice: 195, guestPrice: 220, tag: 'Non-Veg', inStock: true, desc: 'Roasted coconut & black pepper masala curry' },
-          { id: 'FD-303', code: 'PBM-03', name: 'Paneer Butter Masala', category: 'Gravy & Starters', regularPrice: 165, guestPrice: 185, tag: 'Veg', inStock: true, desc: 'Cottage cheese cubes in tomato cashew gravy' },
-          { id: 'FD-304', code: 'KLK-04', name: 'Kalaki / Masala Omelette', category: 'Gravy & Starters', regularPrice: 40, guestPrice: 50, tag: 'Non-Veg', inStock: true, desc: 'Soft-center Madurai style kalaki' },
-          { id: 'FD-401', code: 'KFC-01', name: 'Kumbakonam Filter Coffee', category: 'Tea & Snacks', regularPrice: 30, guestPrice: 35, tag: 'Beverage', inStock: true, desc: 'Freshly brewed decoction coffee' },
-          { id: 'FD-402', code: 'SMT-02', name: 'Special Masala Tea', category: 'Tea & Snacks', regularPrice: 25, guestPrice: 30, tag: 'Beverage', inStock: true, desc: 'Cardamom & ginger Assam tea' },
-          { id: 'FD-403', code: 'MDV-03', name: 'Medhu Vada (2 Nos)', category: 'Tea & Snacks', regularPrice: 35, guestPrice: 45, tag: 'Veg', inStock: true, desc: 'Crispy urad dal vadas' },
-          { id: 'FD-501', code: 'JGT-01', name: 'Famous Madurai Jigarthanda', category: 'Juices & Desserts', regularPrice: 80, guestPrice: 95, tag: 'Beverage', inStock: true, desc: 'Chilled almond gum, thickened milk & malai' },
-          { id: 'FD-502', code: 'WMJ-02', name: 'Fresh Watermelon Juice', category: 'Juices & Desserts', regularPrice: 55, guestPrice: 65, tag: 'Beverage', inStock: true, desc: 'Cold-pressed refreshing watermelon juice' }
+          { id: 'FD-101', code: 'GRD-01', name: 'Ghee Roast Dosa', category: 'Tiffin & Dosa', costPrice: 40, regularPrice: 80, guestPrice: 95, tag: 'Veg', inStock: true, desc: 'Crispy golden roast drizzled with pure cow ghee' },
+          { id: 'FD-102', code: 'MKD-02', name: 'Madurai Kari Dosa', category: 'Tiffin & Dosa', costPrice: 95, regularPrice: 170, guestPrice: 195, tag: 'Non-Veg', inStock: true, desc: 'Thick kal dosa topped with spiced minced mutton & egg' },
+          { id: 'FD-103', code: 'BNP-03', name: 'Bun Parotta (2 Nos)', category: 'Tiffin & Dosa', costPrice: 30, regularPrice: 65, guestPrice: 75, tag: 'Veg', inStock: true, desc: 'Fluffy layered Madurai bun parotta with salna' },
+          { id: 'FD-104', code: 'IDL-04', name: 'Idli Sambar Set (3 Nos)', category: 'Tiffin & Dosa', costPrice: 20, regularPrice: 45, guestPrice: 55, tag: 'Veg', inStock: true, desc: 'Steamed idlis with sambar & chutney' },
+          { id: 'FD-105', code: 'GPU-05', name: 'Ghee Podi Uttapam', category: 'Tiffin & Dosa', costPrice: 42, regularPrice: 85, guestPrice: 100, tag: 'Veg', inStock: true, desc: 'Soft uttapam with homemade milagai podi' },
+          { id: 'FD-201', code: 'SIM-01', name: 'Full South Indian Meals', category: 'Meals & Biryani', costPrice: 65, regularPrice: 130, guestPrice: 150, tag: 'Veg', inStock: true, desc: 'Banana leaf full meals feast' },
+          { id: 'FD-202', code: 'CDB-02', name: 'Chicken Dum Biryani', category: 'Meals & Biryani', costPrice: 105, regularPrice: 200, guestPrice: 230, tag: 'Non-Veg', inStock: true, desc: 'Seeraga samba aromatic dum biryani' },
+          { id: 'FD-203', code: 'MMB-03', name: 'Madurai Mutton Biryani', category: 'Meals & Biryani', costPrice: 140, regularPrice: 250, guestPrice: 285, tag: 'Non-Veg', inStock: true, desc: 'Tender farm-fresh mutton seeraga samba biryani' },
+          { id: 'FD-204', code: 'CRD-04', name: 'Curd Rice & Pickle Bowl', category: 'Meals & Biryani', costPrice: 30, regularPrice: 70, guestPrice: 80, tag: 'Veg', inStock: true, desc: 'Creamy tempered curd rice' },
+          { id: 'FD-301', code: 'MSV-01', name: 'Mutton Sukka Varuval', category: 'Gravy & Starters', costPrice: 135, regularPrice: 240, guestPrice: 270, tag: 'Non-Veg', inStock: true, desc: 'Dry roasted boneless mutton cubes in pepper' },
+          { id: 'FD-302', code: 'CCG-02', name: 'Chettinad Chicken Gravy', category: 'Gravy & Starters', costPrice: 100, regularPrice: 195, guestPrice: 220, tag: 'Non-Veg', inStock: true, desc: 'Roasted coconut & black pepper masala curry' },
+          { id: 'FD-303', code: 'PBM-03', name: 'Paneer Butter Masala', category: 'Gravy & Starters', costPrice: 85, regularPrice: 165, guestPrice: 185, tag: 'Veg', inStock: true, desc: 'Cottage cheese cubes in tomato cashew gravy' },
+          { id: 'FD-304', code: 'KLK-04', name: 'Kalaki / Masala Omelette', category: 'Gravy & Starters', costPrice: 18, regularPrice: 40, guestPrice: 50, tag: 'Non-Veg', inStock: true, desc: 'Soft-center Madurai style kalaki' },
+          { id: 'FD-401', code: 'KFC-01', name: 'Kumbakonam Filter Coffee', category: 'Tea & Snacks', costPrice: 12, regularPrice: 30, guestPrice: 35, tag: 'Beverage', inStock: true, desc: 'Freshly brewed decoction coffee' },
+          { id: 'FD-402', code: 'SMT-02', name: 'Special Masala Tea', category: 'Tea & Snacks', costPrice: 10, regularPrice: 25, guestPrice: 30, tag: 'Beverage', inStock: true, desc: 'Cardamom & ginger Assam tea' },
+          { id: 'FD-403', code: 'MDV-03', name: 'Medhu Vada (2 Nos)', category: 'Tea & Snacks', costPrice: 15, regularPrice: 35, guestPrice: 45, tag: 'Veg', inStock: true, desc: 'Crispy urad dal vadas' },
+          { id: 'FD-501', code: 'JGT-01', name: 'Famous Madurai Jigarthanda', category: 'Juices & Desserts', costPrice: 38, regularPrice: 80, guestPrice: 95, tag: 'Beverage', inStock: true, desc: 'Chilled almond gum, thickened milk & malai' },
+          { id: 'FD-502', code: 'WMJ-02', name: 'Fresh Watermelon Juice', category: 'Juices & Desserts', costPrice: 22, regularPrice: 55, guestPrice: 65, tag: 'Beverage', inStock: true, desc: 'Cold-pressed refreshing watermelon juice' }
         ],
         pendingBills: [
           {
@@ -1573,7 +1660,8 @@
             parsed.menu = parsed.menu.map(item => {
               const reg = typeof item.regularPrice === 'number' ? item.regularPrice : (typeof item.price === 'number' ? item.price : 50);
               const gst = typeof item.guestPrice === 'number' ? item.guestPrice : Math.ceil((reg * 1.15) / 5) * 5;
-              return { ...item, regularPrice: reg, guestPrice: gst };
+              const cost = typeof item.costPrice === 'number' ? item.costPrice : Math.round(reg * 0.5);
+              return { ...item, costPrice: cost, regularPrice: reg, guestPrice: gst };
             });
             parsed.shifts = Array.isArray(parsed.shifts) ? parsed.shifts.map(sh => ({
               ...sh,
@@ -1997,7 +2085,7 @@
       const filtered = getFilteredPosMenu();
       const grid = document.getElementById('catalog-grid');
       if (filtered.length === 0) {
-        grid.innerHTML = `<div class="col-span-full bg-white border border-slate-200 rounded-2xl p-8 text-center text-slate-500 text-xs">No dishes found matching "${uiState.searchQuery}".</div>`;
+        grid.innerHTML = `<div class="p-8 text-center text-slate-500 text-xs">No dishes found matching "${uiState.searchQuery}".</div>`;
         return;
       }
 
@@ -2009,22 +2097,22 @@
         const borderDot = item.tag === 'Veg' ? 'border-emerald-600' : item.tag === 'Non-Veg' ? 'border-rose-600' : 'border-amber-500';
 
         return `
-          <div onclick="${outOfStock ? '' : `addToCart('${item.id}')`}" class="group relative bg-white border ${inCart ? 'border-amber-500 ring-1 ring-amber-400/50 bg-amber-50/20' : 'border-slate-200/90 hover:border-amber-500'} rounded-2xl p-3.5 shadow-2xs hover:shadow-md transition flex flex-col justify-between min-h-[104px] ${outOfStock ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer active:scale-[0.98]'}">
-            ${inCart ? `<span class="absolute -top-2 -right-2 px-2 py-0.5 rounded-full bg-amber-600 text-white text-[11px] font-extrabold shadow-sm tabular-nums">${inCart.qty}×</span>` : ''}
-            <div class="flex items-start gap-2">
-              <span class="w-3.5 h-3.5 rounded-xs border ${borderDot} flex items-center justify-center shrink-0 mt-0.5">
+          <div onclick="${outOfStock ? '' : `addToCart('${item.id}')`}" class="group px-3.5 py-2.5 flex items-center justify-between gap-2.5 transition ${inCart ? 'bg-amber-50/70' : 'hover:bg-slate-50'} ${outOfStock ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer active:bg-amber-100/60'}">
+            <div class="flex items-center gap-2.5 min-w-0 flex-1">
+              <span class="w-3.5 h-3.5 rounded-xs border ${borderDot} flex items-center justify-center shrink-0">
                 <span class="w-1.5 h-1.5 rounded-full ${dotColor}"></span>
               </span>
-              <h3 class="font-bold text-slate-900 text-xs sm:text-sm leading-snug group-hover:text-amber-800 transition line-clamp-2">${item.name}</h3>
+              <span class="font-bold text-slate-900 text-xs sm:text-sm truncate group-hover:text-amber-800 transition" title="${item.name}">${item.name}</span>
+              ${inCart ? `<span class="px-1.5 py-0.5 rounded-full bg-amber-600 text-white text-[10px] font-extrabold shrink-0 tabular-nums">${inCart.qty}×</span>` : ''}
             </div>
 
-            <div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between">
-              <span class="text-sm sm:text-base font-extrabold ${uiState.customerTier === 'Guest' ? 'text-amber-800' : 'text-emerald-700'} tabular-nums">
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-xs sm:text-sm font-extrabold ${uiState.customerTier === 'Guest' ? 'text-amber-800' : 'text-emerald-700'} tabular-nums">
                 ${formatINR(activePrice)}
               </span>
               ${outOfStock
-                ? `<span class="text-[10px] font-bold text-rose-600">Out</span>`
-                : `<span class="px-2 py-0.5 rounded-lg bg-amber-50 group-hover:bg-amber-600 text-amber-800 group-hover:text-white text-[11px] font-bold transition">+ Add</span>`
+                ? `<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-700 text-[10px] font-bold">Out</span>`
+                : `<span class="px-2 py-1 rounded-lg bg-amber-50 group-hover:bg-amber-600 text-amber-800 group-hover:text-white text-[11px] font-bold transition">+ Add</span>`
               }
             </div>
           </div>
@@ -2737,11 +2825,14 @@
 
       const tbody = document.getElementById('manage-menu-tbody');
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400 text-xs">No menu items match your filter.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400 text-xs">No menu items match your filter.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = filtered.map(item => {
+        const costVal = typeof item.costPrice === 'number' ? item.costPrice : 0;
+        const regProfit = Number((item.regularPrice - costVal).toFixed(2));
+        const guestProfit = Number((item.guestPrice - costVal).toFixed(2));
         const tagBadge = item.tag === 'Veg'
           ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
           : item.tag === 'Non-Veg'
@@ -2751,22 +2842,34 @@
         return `
           <tr class="hover:bg-slate-50 transition">
             <td class="py-3 px-4">
-              <div class="font-bold text-slate-900">${item.name}</div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-bold text-slate-900">${item.name}</span>
+                <span class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold border ${tagBadge}">${item.tag}</span>
+              </div>
               <div class="text-[11px] text-slate-500">${item.code ? `<span class="font-mono font-semibold text-slate-600">[${item.code}]</span> ` : ''}${item.desc || ''}</div>
             </td>
             <td class="py-3 px-3 text-xs font-semibold text-slate-700">${item.category}</td>
-            <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border ${tagBadge}">${item.tag}</span></td>
+            <td class="py-3 px-3 text-right">
+              <div class="inline-flex items-center gap-1 bg-rose-50/70 border border-rose-300 rounded-lg px-2 py-1">
+                <span class="text-xs font-bold text-rose-700">₹</span>
+                <input type="number" min="0" step="0.5" value="${costVal}" onchange="inlineUpdateMenuPrice('${item.id}', 'costPrice', this.value)" class="w-14 text-right text-xs sm:text-sm font-extrabold text-rose-950 bg-transparent tabular-nums focus:outline-none" title="Real Making Expense per Unit" />
+              </div>
+            </td>
             <td class="py-3 px-3 text-right">
               <div class="inline-flex items-center gap-1 bg-emerald-50/60 border border-emerald-300 rounded-lg px-2 py-1">
                 <span class="text-xs font-bold text-emerald-700">₹</span>
-                <input type="number" min="1" step="0.5" value="${item.regularPrice}" onchange="inlineUpdateMenuPrice('${item.id}', 'regularPrice', this.value)" class="w-16 text-right text-xs sm:text-sm font-extrabold text-emerald-950 bg-transparent tabular-nums focus:outline-none" />
+                <input type="number" min="1" step="0.5" value="${item.regularPrice}" onchange="inlineUpdateMenuPrice('${item.id}', 'regularPrice', this.value)" class="w-14 text-right text-xs sm:text-sm font-extrabold text-emerald-950 bg-transparent tabular-nums focus:outline-none" />
               </div>
             </td>
             <td class="py-3 px-3 text-right">
               <div class="inline-flex items-center gap-1 bg-amber-50/60 border border-amber-300 rounded-lg px-2 py-1">
                 <span class="text-xs font-bold text-amber-700">₹</span>
-                <input type="number" min="1" step="0.5" value="${item.guestPrice}" onchange="inlineUpdateMenuPrice('${item.id}', 'guestPrice', this.value)" class="w-16 text-right text-xs sm:text-sm font-extrabold text-amber-950 bg-transparent tabular-nums focus:outline-none" />
+                <input type="number" min="1" step="0.5" value="${item.guestPrice}" onchange="inlineUpdateMenuPrice('${item.id}', 'guestPrice', this.value)" class="w-14 text-right text-xs sm:text-sm font-extrabold text-amber-950 bg-transparent tabular-nums focus:outline-none" />
               </div>
+            </td>
+            <td class="py-3 px-3 text-right tabular-nums">
+              <div class="text-[11px] font-extrabold ${regProfit >= 0 ? 'text-emerald-700' : 'text-rose-600'}">Reg: +₹${regProfit}</div>
+              <div class="text-[11px] font-extrabold ${guestProfit >= 0 ? 'text-indigo-700' : 'text-rose-600'}">Gst: +₹${guestProfit}</div>
             </td>
             <td class="py-3 px-3 text-center">
               <button type="button" onclick="toggleMenuItemStock('${item.id}')" class="px-2.5 py-1 rounded-full text-[11px] font-bold border transition cursor-pointer ${item.inStock !== false ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100' : 'bg-rose-50 text-rose-700 border-rose-200 hover:bg-rose-100'}">
@@ -2787,6 +2890,86 @@
         `;
       }).join('');
 
+      lucide.createIcons();
+    }
+
+    window.inlineUpdateMenuPrice = function(itemId, priceField, newPriceVal) {
+      const price = parseFloat(newPriceVal);
+      const minAllowed = priceField === 'costPrice' ? 0 : 0.01;
+      if (isNaN(price) || price < minAllowed) {
+        showToast('Invalid Amount', priceField === 'costPrice' ? 'Expense cannot be negative.' : 'Price must be greater than ₹0.', 'warning');
+        renderManageMenuTab();
+        return;
+      }
+      const item = DB.menu.find(m => m.id === itemId);
+      if (item) {
+        item[priceField] = price;
+        saveToStorage();
+        renderManageMenuTab();
+        renderPosMenu();
+        renderOrderCart();
+        if (uiState.isAdminLoggedIn) renderAuditLogTab();
+        const label = priceField === 'costPrice' ? 'Real Expense' : priceField === 'guestPrice' ? 'Guest Rate' : 'Regular Rate';
+        showToast(`${label} Updated`, `${item.name} ${label} set to ${formatINR(price)}.`, 'success');
+      }
+    };
+
+    window.toggleMenuItemStock = function(itemId) {
+      const item = DB.menu.find(m => m.id === itemId);
+      if (item) {
+        item.inStock = item.inStock === false ? true : false;
+        saveToStorage();
+        renderManageMenuTab();
+        renderPosMenu();
+      }
+    };
+
+    function updateMenuFormProfitPreview() {
+      const cost = parseFloat(document.getElementById('menu-cost-price-input')?.value) || 0;
+      const reg = parseFloat(document.getElementById('menu-regular-price-input')?.value) || 0;
+      const gst = parseFloat(document.getElementById('menu-guest-price-input')?.value) || 0;
+      const previewEl = document.getElementById('menu-form-profit-preview');
+      if (!previewEl) return;
+      const regP = Number((reg - cost).toFixed(2));
+      const gstP = Number((gst - cost).toFixed(2));
+      previewEl.innerHTML = `
+        <span>Per-Item Profit:</span>
+        <span class="tabular-nums font-extrabold ${regP >= 0 ? 'text-emerald-700' : 'text-rose-600'}">
+          Reg: ${formatINR(regP)} • Guest: ${formatINR(gstP)}
+        </span>
+      `;
+    }
+
+    window.startEditMenuItem = function(itemId) {
+      const item = DB.menu.find(m => m.id === itemId);
+      if (!item) return;
+      document.getElementById('menu-form-title').textContent = `Edit: ${item.name}`;
+      document.getElementById('btn-cancel-edit-menu').classList.remove('hidden');
+      document.getElementById('menu-edit-id').value = item.id;
+      document.getElementById('menu-name-input').value = item.name;
+      document.getElementById('menu-cost-price-input').value = typeof item.costPrice === 'number' ? item.costPrice : 0;
+      document.getElementById('menu-regular-price-input').value = item.regularPrice;
+      document.getElementById('menu-guest-price-input').value = item.guestPrice;
+      document.getElementById('menu-type-input').value = item.tag || 'Veg';
+      document.getElementById('menu-category-select').value = item.category;
+      document.getElementById('custom-category-box').classList.add('hidden');
+      document.getElementById('menu-code-input').value = item.code || '';
+      document.getElementById('menu-desc-input').value = item.desc || '';
+      document.getElementById('menu-instock-input').checked = item.inStock !== false;
+      document.getElementById('btn-save-menu-item').innerHTML = `<i data-lucide="check" class="w-4 h-4"></i><span>Update Food Item</span>`;
+      updateMenuFormProfitPreview();
+      lucide.createIcons();
+    };
+
+    function resetMenuForm() {
+      document.getElementById('menu-form-title').textContent = 'Add New Food Item';
+      document.getElementById('btn-cancel-edit-menu').classList.add('hidden');
+      document.getElementById('menu-edit-id').value = '';
+      document.getElementById('menu-item-form').reset();
+      document.getElementById('menu-instock-input').checked = true;
+      document.getElementById('custom-category-box').classList.add('hidden');
+      document.getElementById('btn-save-menu-item').innerHTML = `<i data-lucide="save" class="w-4 h-4"></i><span>Save Food Item to POS</span>`;
+      updateMenuFormProfitPreview();
       lucide.createIcons();
     }
 
@@ -3144,6 +3327,9 @@
 
       // Render Daily Dish Shortage Report for Admin
       renderAdminShortageSection();
+
+      // Render Admin Daily Real Expense & Net Profit Calculator Box
+      renderDailyProfitCalculatorSection(itemSoldTargetDate, curShift, curStaff);
 
       // Render Item-Wise Sold Quantity Cards
       const soldItemsArr = Object.values(itemSoldMap).sort((a, b) => b.qty - a.qty);
@@ -3568,65 +3754,215 @@
       `).join('');
     }
 
+    function renderDailyProfitCalculatorSection(targetDate, shiftFilter = 'All', staffFilter = 'All') {
+      const todayIso = getLocalISODate(0);
+      const targetMonth = (uiState.auditMonthFilter && uiState.auditMonthFilter !== 'All')
+        ? uiState.auditMonthFilter
+        : targetDate.slice(0, 7);
+
+      const subEl = document.getElementById('daily-profit-subtitle');
+      if (subEl) {
+        subEl.textContent = `Daily: ${formatDisplayDate(targetDate)}${targetDate === todayIso ? ' (Today)' : ''} • Monthly: ${formatMonthLabel(targetMonth)}`;
+      }
+
+      const dishProfitMap = {};
+      let totalFoodSales = 0;
+      let totalRealExpense = 0;
+      let totalRegQty = 0;
+      let totalGuestQty = 0;
+
+      const monthlyMap = {};
+
+      DB.bills.forEach(bill => {
+        if (bill.isVoided) return;
+        const bDate = bill.date || todayIso;
+        const bMonth = bill.month || bDate.slice(0, 7);
+        const matchShift = shiftFilter === 'All' || bill.shift === shiftFilter;
+        const matchStaff = staffFilter === 'All' || bill.staffId === staffFilter;
+        if (!matchShift || !matchStaff) return;
+
+        const isGuestTier = (bill.customerTier || 'Regular') === 'Guest';
+
+        if (!monthlyMap[bMonth]) {
+          monthlyMap[bMonth] = { month: bMonth, qty: 0, sales: 0, expense: 0, profit: 0 };
+        }
+
+        (bill.items || []).forEach(it => {
+          const qty = Number(it.qty) || 0;
+          const sellRate = Number(it.price) || 0;
+          const menuMatch = DB.menu.find(m => m.name === it.name);
+          const unitCost = menuMatch && typeof menuMatch.costPrice === 'number'
+            ? menuMatch.costPrice
+            : Math.round(sellRate * 0.5);
+
+          const lineSales = qty * sellRate;
+          const lineExpense = qty * unitCost;
+          const lineProfit = lineSales - lineExpense;
+
+          // Accumulate into Monthly Profit Map
+          monthlyMap[bMonth].qty += qty;
+          monthlyMap[bMonth].sales += lineSales;
+          monthlyMap[bMonth].expense += lineExpense;
+          monthlyMap[bMonth].profit += lineProfit;
+
+          // Accumulate into Selected Day Profit Breakdown
+          if (bDate === targetDate) {
+            totalFoodSales += lineSales;
+            totalRealExpense += lineExpense;
+            if (isGuestTier) totalGuestQty += qty;
+            else totalRegQty += qty;
+
+            if (!dishProfitMap[it.name]) {
+              dishProfitMap[it.name] = {
+                name: it.name,
+                unitCost,
+                regQty: 0,
+                guestQty: 0,
+                sales: 0,
+                expense: 0,
+                profit: 0
+              };
+            }
+            if (isGuestTier) dishProfitMap[it.name].guestQty += qty;
+            else dishProfitMap[it.name].regQty += qty;
+            dishProfitMap[it.name].sales += lineSales;
+            dishProfitMap[it.name].expense += lineExpense;
+            dishProfitMap[it.name].profit += lineProfit;
+          }
+        });
+      });
+
+      const netDailyProfit = totalFoodSales - totalRealExpense;
+      const marginPct = totalFoodSales > 0 ? Math.round((netDailyProfit / totalFoodSales) * 100) : 0;
+
+      document.getElementById('profit-box-sales').textContent = formatINR(totalFoodSales);
+      document.getElementById('profit-box-sales-sub').textContent = `${totalRegQty} Regular + ${totalGuestQty} Guest items sold`;
+      document.getElementById('profit-box-expense').textContent = formatINR(totalRealExpense);
+      document.getElementById('profit-box-net').textContent = formatINR(netDailyProfit);
+      document.getElementById('profit-box-net-sub').textContent = `${totalRegQty + totalGuestQty} total dishes • Daily profit`;
+      document.getElementById('daily-profit-margin-badge').textContent = `Daily Margin: ${marginPct}%`;
+
+      // Update Monthly Net Profit KPI Card
+      const activeMonthStats = monthlyMap[targetMonth] || { qty: 0, sales: 0, expense: 0, profit: 0 };
+      document.getElementById('profit-box-month-title').textContent = `Monthly Net Profit (${formatMonthLabel(targetMonth)})`;
+      document.getElementById('profit-box-month-net').textContent = formatINR(activeMonthStats.profit);
+      document.getElementById('profit-box-month-sub').textContent = `Sales: ${formatINR(activeMonthStats.sales)} • Exp: ${formatINR(activeMonthStats.expense)}`;
+
+      const tbody = document.getElementById('daily-profit-tbody');
+      const rows = Object.values(dishProfitMap).sort((a, b) => b.profit - a.profit);
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-5 text-center text-slate-400">No dish sales recorded for ${formatDisplayDate(targetDate)}.</td></tr>`;
+      } else {
+        tbody.innerHTML = rows.map(r => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2 px-3 font-bold text-slate-900">${r.name}</td>
+            <td class="py-2 px-2.5 text-right text-rose-700 font-semibold">${formatINR(r.unitCost)}</td>
+            <td class="py-2 px-2.5 text-center font-bold text-emerald-700">${r.regQty}</td>
+            <td class="py-2 px-2.5 text-center font-bold text-amber-700">${r.guestQty}</td>
+            <td class="py-2 px-2.5 text-right font-bold text-slate-800">${formatINR(r.sales)}</td>
+            <td class="py-2 px-2.5 text-right font-semibold text-rose-700">-${formatINR(r.expense)}</td>
+            <td class="py-2 px-3 text-right font-extrabold ${r.profit >= 0 ? 'text-emerald-700' : 'text-rose-600'}">${formatINR(r.profit)}</td>
+          </tr>
+        `).join('');
+      }
+
+      // Render Month-by-Month Profit Summary Table
+      const monthlyTbody = document.getElementById('monthly-profit-tbody');
+      const monthRows = Object.values(monthlyMap).sort((a, b) => b.month.localeCompare(a.month));
+      if (monthRows.length === 0) {
+        monthlyTbody.innerHTML = `<tr><td colspan="6" class="py-4 text-center text-slate-400">No monthly records available.</td></tr>`;
+      } else {
+        monthlyTbody.innerHTML = monthRows.map(m => {
+          const mMargin = m.sales > 0 ? Math.round((m.profit / m.sales) * 100) : 0;
+          const isCurrent = m.month === targetMonth;
+          return `
+            <tr class="${isCurrent ? 'bg-indigo-50/50' : 'hover:bg-slate-50'}">
+              <td class="py-2 px-3 font-bold text-slate-900">
+                ${formatMonthLabel(m.month)}
+                ${isCurrent ? '<span class="ml-1.5 px-1.5 py-0.5 rounded text-[9px] font-bold bg-indigo-100 text-indigo-800">Selected</span>' : ''}
+              </td>
+              <td class="py-2 px-2.5 text-center font-bold text-slate-700">${m.qty} Nos</td>
+              <td class="py-2 px-2.5 text-right font-bold text-slate-800">${formatINR(m.sales)}</td>
+              <td class="py-2 px-2.5 text-right font-semibold text-rose-700">-${formatINR(m.expense)}</td>
+              <td class="py-2 px-3 text-right font-extrabold ${m.profit >= 0 ? 'text-indigo-700' : 'text-rose-600'}">${formatINR(m.profit)}</td>
+              <td class="py-2 px-3 text-right font-bold text-emerald-700">${mMargin}%</td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    function printShiftZReport() {
+      if (!uiState.reconcileTargetStaffId) return;
+      const targetDate = uiState.collectionDateFilter || getLocalISODate(0);
+      const m = getStaffMetrics(uiState.reconcileTargetStaffId, 'All', targetDate);
+      const staff = m.staff;
+      const actualCash = parseFloat(document.getElementById('rec-actual-cash-input').value) || 0;
+      const variance = Number((actualCash - m.expectedCashInDrawer).toFixed(2));
+      const notes = document.getElementById('rec-handover-notes').value || 'None';
+
+      const zHtml = `
+        <div style="text-align:center; border-bottom:1.5px dashed #000; padding-bottom:6px; margin-bottom:6px;">
+          <div style="font-size:15px; font-weight:900;">${HOTEL_INFO.name}</div>
+          <div style="font-size:10.5px;">${HOTEL_INFO.address}</div>
+          <div style="font-size:11px; font-weight:800; margin-top:4px;">STAFF SHIFT Z-REPORT & CASH HANDOVER</div>
+        </div>
+        <div style="font-size:11px; border-bottom:1px dashed #000; padding-bottom:6px; margin-bottom:6px;">
+          <div>Date: <strong>${formatDisplayDate(targetDate)}</strong></div>
+          <div>Employee: <strong>${staff.name} (${staff.id})</strong></div>
+          <div>Role & Shift: <strong>${staff.role} • ${staff.shift}</strong></div>
+          <div>Bills Settled: <strong>${m.billsCount}</strong></div>
+        </div>
+        <div style="font-size:11.5px; border-bottom:1px dashed #000; padding-bottom:6px; margin-bottom:6px;">
+          <div style="display:flex; justify-content:space-between;"><span>Opening Cash Float:</span><strong>${formatINR(staff.openingFloat)}</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span>Cash Sales Collected:</span><strong>${formatINR(m.cashSales)}</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span>Expected Drawer Cash:</span><strong>${formatINR(m.expectedCashInDrawer)}</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span>Actual Physical Cash:</span><strong>${formatINR(actualCash)}</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span>Surplus / Shortage:</span><strong>${formatINR(variance)}</strong></div>
+        </div>
+        <div style="font-size:11.5px; border-bottom:1.5px dashed #000; padding-bottom:6px; margin-bottom:6px;">
+          <div style="display:flex; justify-content:space-between;"><span>UPI Collected:</span><span>${formatINR(m.upiSales)}</span></div>
+          <div style="display:flex; justify-content:space-between;"><span>Card Collected:</span><span>${formatINR(m.cardSales)}</span></div>
+          <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:900; margin-top:4px; border-top:1px solid #000; padding-top:4px;">
+            <span>TOTAL GROSS SALES:</span>
+            <span>${formatINR(m.totalSales)}</span>
+          </div>
+        </div>
+        <div style="font-size:11px; margin-bottom:18px;">
+          <strong>Remarks:</strong> ${notes}
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:10.5px; padding-top:14px;">
+          <span>_______________<br/>Cashier Sign</span>
+          <span>_______________<br/>Manager Sign</span>
+        </div>
+      `;
+      triggerCleanPrint(zHtml, `paper-${uiState.paperSize}`);
+    }
+
     window.filterAuditBySingleDate = function(isoDate) {
       uiState.auditMonthFilter = 'All';
       uiState.auditDateFrom = isoDate;
       uiState.auditDateTo = isoDate;
       renderAuditLogTab();
-    };
-
-    window.voidDeleteBill = function(billId) {
-      const bill = DB.bills.find(b => b.id === billId);
-      if (!bill || bill.isVoided) return;
-      openConfirmModal(
-        'Void / Strikethrough Settled Bill',
-        `Mark bill ${bill.id} (${formatINR(bill.total)}) as VOIDED? It will remain visible with a strikethrough line for safety and be excluded from sales totals.`,
-        'Mark as Voided',
-        () => {
-          bill.isVoided = true;
-          bill.voidedAt = getCurrentTimeAMPM(false);
-          saveToStorage();
-          refreshAll();
-          showToast('Bill Voided', `Bill ${bill.id} struck through and deducted from shift totals.`, 'warning');
-        }
-      );
-    };
-
-    window.permanentDeleteVoidedBill = function(billId) {
-      if (!uiState.isAdminLoggedIn) {
-        showToast('Admin Only', 'Only Admin can permanently delete voided bills.', 'error');
-        return;
-      }
-      const bill = DB.bills.find(b => b.id === billId);
-      if (!bill || !bill.isVoided) return;
-      openConfirmModal(
-        'Permanently Delete Voided Bill',
-        `Permanently remove voided bill ${bill.id} (${formatINR(bill.total)}) from Bill History?`,
-        'Delete Permanently',
-        () => {
-          DB.bills = DB.bills.filter(b => b.id !== billId);
-          saveToStorage();
-          refreshAll();
-          showToast('Voided Bill Deleted', `Bill ${bill.id} permanently deleted by Admin.`, 'warning');
-        }
-      );
+      showToast('Filtered by Date', `Showing bills for ${formatDisplayDate(isoDate)}.`, 'success');
     };
 
     function exportFilteredBillsCSV() {
       const filtered = getFilteredAuditBills();
       if (filtered.length === 0) {
-        showToast('No Records', 'No bills available to export.', 'warning');
+        showToast('No Records', 'No bills available in current filter to export.', 'warning');
         return;
       }
-      const headers = ['Bill No', 'Status', 'Date', 'Time', 'Shift', 'Cashier', 'Customer Tier', 'Dining Mode', 'Table/Ref', 'Items', 'Subtotal', 'Discount', 'Packing', 'SGST', 'CGST', 'Grand Total', 'Payment Mode'];
+
+      const headers = ['Bill No', 'Date', 'Month', 'Time', 'Shift', 'Cashier', 'Customer Tier', 'Dining Mode', 'Table/Ref', 'Items', 'Subtotal', 'Discount', 'Packing', 'SGST', 'CGST', 'Grand Total', 'Payment Mode', 'Status'];
       const rows = filtered.map(b => {
         const staff = DB.staff.find(s => s.id === b.staffId);
         const staffName = staff ? staff.name : (b.staffNameSnapshot || b.staffId);
         const itemsStr = b.items.map(i => `${i.qty}x ${i.name}`).join('; ');
         return [
           b.id,
-          b.isVoided ? 'VOIDED' : 'VALID',
           b.date || '',
+          b.month || '',
           b.time,
           b.shift,
           `"${staffName}"`,
@@ -3640,118 +3976,75 @@
           (b.sgst || 0).toFixed(2),
           (b.cgst || 0).toFixed(2),
           (b.total || 0).toFixed(2),
-          b.paymentMode
+          b.paymentMode,
+          b.isVoided ? 'VOIDED' : 'VALID'
         ].join(',');
       });
+
       const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows].join('\n');
       const link = document.createElement('a');
       link.setAttribute('href', encodeURI(csvContent));
-      link.setAttribute('download', `SKM_AC_Restaurant_Bills_${getLocalISODate(0)}.csv`);
+      link.setAttribute('download', `SKM_AC_Restaurant_Bills_${uiState.auditMonthFilter || 'Archive'}_${getLocalISODate(0)}.csv`);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      showToast('Bills CSV Exported', `${filtered.length} records exported.`, 'success');
+      showToast('Bills CSV Exported', `${filtered.length} bill records exported successfully.`, 'success');
     }
 
-    // -------------------------------------------------------------------------
-    // 12. THERMAL BILL RECEIPT & Z-REPORT HANDOVER MODALS (COMPACT SHORT RECEIPT)
-    // -------------------------------------------------------------------------
-    function buildReceiptHtml(bill, isPaid = true) {
-      const staff = DB.staff.find(s => s.id === bill.staffId);
-      const staffName = staff ? staff.name : (bill.staffNameSnapshot || bill.staffId);
-      const isVoid = Boolean(bill.isVoided);
+    window.voidDeleteBill = function(billId) {
+      const bill = DB.bills.find(b => b.id === billId);
+      if (!bill || bill.isVoided) return;
 
-      return `
-        <div style="text-align:center; border-bottom:1px dashed #000; padding-bottom:2px; margin-bottom:2px;">
-          <div style="font-size:12.5px; font-weight:900; color:#000; line-height:1.15;">${HOTEL_INFO.name}</div>
-          <div style="font-size:9px; color:#111; line-height:1.15;">Ganguvarpatti • ${HOTEL_INFO.phone}</div>
-          ${isVoid ? `<div style="margin-top:1px; border:1px solid #000; font-size:10px; font-weight:900;">VOIDED BILL</div>` : ''}
-        </div>
+      openConfirmModal(
+        'Void / Strikethrough Bill',
+        `Mark bill ${bill.id} (${formatINR(bill.total)}) as VOIDED? A strikethrough line will be placed on the record for safety and excluded from sales totals.`,
+        'Mark as Voided',
+        () => {
+          bill.isVoided = true;
+          bill.voidedAt = getCurrentTimeAMPM(false);
+          saveToStorage();
+          refreshAll();
+          showToast('Bill Marked Voided', `Bill ${bill.id} struck through and excluded from totals.`, 'warning');
+        }
+      );
+    };
 
-        <div style="font-size:9.5px; border-bottom:1px dashed #000; padding-bottom:2px; margin-bottom:2px; line-height:1.2; ${isVoid ? 'text-decoration:line-through;' : ''}">
-          <div style="display:flex; justify-content:space-between;">
-            <span><strong>${bill.id}</strong> | ${formatDisplayDate(bill.date || getLocalISODate(0))}</span>
-            <span>${bill.time || bill.printedAt}</span>
-          </div>
-          <div style="display:flex; justify-content:space-between;">
-            <span><strong>${bill.diningRef}</strong> (${bill.diningMode})</span>
-            <span>By: ${staffName}</span>
-          </div>
-        </div>
+    window.permanentDeleteVoidedBill = function(billId) {
+      if (!uiState.isAdminLoggedIn) {
+        showToast('Admin Only', 'Only Admin can permanently delete voided bills.', 'error');
+        return;
+      }
+      const bill = DB.bills.find(b => b.id === billId);
+      if (!bill || !bill.isVoided) return;
 
-        <div style="border-bottom:1px dashed #000; padding-bottom:2px; margin-bottom:2px; ${isVoid ? 'text-decoration:line-through;' : ''}">
-          <div style="display:flex; justify-content:space-between; font-size:9px; font-weight:800; border-bottom:1px solid #000; padding-bottom:1px; margin-bottom:1.5px;">
-            <span>ITEM</span>
-            <span>QTY×RATE = AMT</span>
-          </div>
-          ${bill.items.map(item => `
-            <div style="margin-bottom:1px; line-height:1.15;">
-              <div style="display:flex; justify-content:space-between; align-items:baseline; font-size:10px; color:#000;">
-                <span style="font-weight:700; padding-right:4px;">${item.name}</span>
-                <span style="white-space:nowrap; font-weight:800;">${item.qty}×${item.price}=${formatINR(item.qty * item.price)}</span>
-              </div>
-              ${item.note ? `<div style="font-size:8.5px; color:#222;">* ${item.note}</div>` : ''}
-            </div>
-          `).join('')}
-        </div>
-
-        <div style="font-size:9.5px; line-height:1.2;">
-          <div style="display:flex; justify-content:space-between; ${isVoid ? 'text-decoration:line-through;' : ''}">
-            <span>Subtotal</span>
-            <span>${formatINR(bill.subtotal)}</span>
-          </div>
-          ${bill.discount > 0 ? `
-            <div style="display:flex; justify-content:space-between; ${isVoid ? 'text-decoration:line-through;' : ''}">
-              <span>Discount</span>
-              <span>-${formatINR(bill.discount)}</span>
-            </div>
-          ` : ''}
-          ${bill.packingCharge > 0 ? `
-            <div style="display:flex; justify-content:space-between; ${isVoid ? 'text-decoration:line-through;' : ''}">
-              <span>Packing</span>
-              <span>${formatINR(bill.packingCharge)}</span>
-            </div>
-          ` : ''}
-          ${bill.gstApplied !== false ? `
-            <div style="display:flex; justify-content:space-between; ${isVoid ? 'text-decoration:line-through;' : ''}">
-              <span>GST (5%)</span>
-              <span>${formatINR((bill.sgst || 0) + (bill.cgst || 0))}</span>
-            </div>
-          ` : ''}
-          <div style="border-top:1px solid #000; border-bottom:1px solid #000; padding:2px 0; margin-top:2px; display:flex; justify-content:space-between; font-size:12px; font-weight:900; color:#000; ${isVoid ? 'text-decoration:line-through;' : ''}">
-            <span>TOTAL</span>
-            <span>${formatINR(bill.total)}</span>
-          </div>
-          ${isVoid ? `<div style="font-size:9.5px; font-weight:800; text-align:center; padding-top:1px;">VOIDED (${bill.voidedAt || ''})</div>` : ''}
-        </div>
-
-        <div style="text-align:center; font-size:9px; padding-top:2px; margin-top:2px;">
-          Thank You! Visit Again
-        </div>
-      `;
-    }
-
-    function printReceiptDirectly(bill, isPaid = true) {
-      const html = buildReceiptHtml(bill, isPaid);
-      triggerCleanPrint(html, `paper-${uiState.paperSize}`);
-    }
+      openConfirmModal(
+        'Permanently Delete Voided Bill',
+        `Permanently remove voided bill ${bill.id} (${formatINR(bill.total)}) from Bill History?`,
+        'Delete Permanently',
+        () => {
+          DB.bills = DB.bills.filter(b => b.id !== billId);
+          saveToStorage();
+          refreshAll();
+          showToast('Voided Bill Deleted', `${bill.id} permanently removed by Admin.`, 'warning');
+        }
+      );
+    };
 
     function applyReceiptPaperSize(size) {
       uiState.paperSize = size;
       try {
         localStorage.setItem('skm_pos_printer_settings', JSON.stringify({
           printerName: uiState.defaultPrinterName,
-          paperSize: uiState.paperSize
+          paperSize: size
         }));
       } catch (e) {}
+
       const bodyEl = document.getElementById('receipt-modal-body');
-      bodyEl.classList.remove('w-[58mm]', 'w-[80mm]', 'w-full', 'max-w-[440px]');
-      if (size === '58mm') {
-        bodyEl.classList.add('w-[58mm]');
-      } else if (size === 'a4') {
-        bodyEl.classList.add('w-full', 'max-w-[440px]');
-      } else {
-        bodyEl.classList.add('w-[80mm]');
+      if (bodyEl) {
+        bodyEl.classList.remove('w-[58mm]', 'w-[80mm]', 'w-full', 'max-w-[440px]');
+        if (size === '58mm') bodyEl.classList.add('w-[58mm]');
+        else if (size === 'a4') bodyEl.classList.add('w-full', 'max-w-[440px]');
+        else bodyEl.classList.add('w-[80mm]');
       }
 
       document.querySelectorAll('.paper-size-btn').forEach(btn => {
@@ -3761,10 +4054,14 @@
           btn.className = 'paper-size-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer';
         }
       });
-      renderTopBar();
+
+      const badgeLabel = document.getElementById('nav-printer-badge-label');
+      if (badgeLabel) {
+        badgeLabel.textContent = size === '58mm' ? '58mm Mini' : size === 'a4' ? 'A4 Sheet' : '80mm Thermal';
+      }
     }
 
-    function triggerCleanPrint(htmlContent, paperClass = `paper-${uiState.paperSize}`) {
+    function triggerCleanPrint(htmlContent, paperClass = 'paper-80mm') {
       const printArea = document.getElementById('printArea');
       printArea.className = paperClass;
       printArea.innerHTML = htmlContent;
@@ -3773,25 +4070,91 @@
       }, 60);
     }
 
-    window.openBillReceipt = function(billId) {
-      const bill = DB.bills.find(b => b.id === billId);
-      if (!bill) return;
-      openReceiptObjectPreview(bill, true);
-    };
+    function buildCompactReceiptHtml(billObj) {
+      const staff = DB.staff.find(s => s.id === billObj.staffId);
+      const staffName = staff ? staff.name : (billObj.staffNameSnapshot || billObj.staffId);
+      const timeVal = billObj.time || billObj.printedAt || getCurrentTimeAMPM(false);
 
-    function openReceiptObjectPreview(bill, isPaid = true) {
-      const isVoid = Boolean(bill.isVoided);
-      const receiptHtml = buildReceiptHtml(bill, isPaid);
+      return `
+        <div style="text-align:center; border-bottom:1px dashed #000; padding-bottom:3px; margin-bottom:4px;">
+          <div style="font-size:13px; font-weight:900; color:#000;">${HOTEL_INFO.name}</div>
+          <div style="font-size:9.5px; color:#111;">${HOTEL_INFO.address}</div>
+          <div style="font-size:9.5px; color:#222;">Ph: ${HOTEL_INFO.phone}</div>
+        </div>
 
-      document.getElementById('receipt-modal-title').textContent = isVoid
-        ? `VOIDED Bill Record — ${bill.id}`
-        : isPaid
-        ? `Settled Receipt — ${bill.id}`
-        : `Customer Bill (Unpaid) — ${bill.id}`;
+        <div style="font-size:10px; border-bottom:1px dashed #000; padding-bottom:3px; margin-bottom:4px;">
+          <div style="display:flex; justify-content:space-between;">
+            <span>Bill: <strong>${billObj.id}</strong></span>
+            <span>${formatDisplayDate(billObj.date || getLocalISODate(0))} ${timeVal}</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-top:1px;">
+            <span><strong>${billObj.diningMode}</strong> (${billObj.diningRef})</span>
+            <span>Staff: ${staffName}</span>
+          </div>
+        </div>
+
+        <div style="border-bottom:1px dashed #000; padding-bottom:3px; margin-bottom:4px;">
+          ${billObj.items.map(item => `
+            <div style="display:flex; justify-content:space-between; font-size:10.5px; font-weight:700; margin-bottom:2px; color:#000;">
+              <span>${item.qty} x ${item.name}</span>
+              <span>${formatINR(item.qty * item.price)}</span>
+            </div>
+          `).join('')}
+        </div>
+
+        <div style="font-size:10.5px;">
+          <div style="display:flex; justify-content:space-between;">
+            <span>Subtotal</span>
+            <span>${formatINR(billObj.subtotal)}</span>
+          </div>
+          ${billObj.discount > 0 ? `
+            <div style="display:flex; justify-content:space-between;">
+              <span>Discount</span>
+              <span>-${formatINR(billObj.discount)}</span>
+            </div>
+          ` : ''}
+          ${billObj.packingCharge > 0 ? `
+            <div style="display:flex; justify-content:space-between;">
+              <span>Packing</span>
+              <span>${formatINR(billObj.packingCharge)}</span>
+            </div>
+          ` : ''}
+          ${billObj.gstApplied !== false ? `
+            <div style="display:flex; justify-content:space-between; font-size:9.5px;">
+              <span>GST (5%)</span>
+              <span>${formatINR((billObj.sgst || 0) + (billObj.cgst || 0))}</span>
+            </div>
+          ` : ''}
+          <div style="border-top:1.5px solid #000; border-bottom:1.5px solid #000; padding:3px 0; margin:3px 0; display:flex; justify-content:space-between; font-size:13px; font-weight:900; color:#000;">
+            <span>TOTAL</span>
+            <span>${formatINR(billObj.total)}</span>
+          </div>
+        </div>
+
+        <div style="text-align:center; font-size:9.5px; padding-top:2px;">
+          Thank You! Visit Again
+        </div>
+      `;
+    }
+
+    function printReceiptDirectly(billObj) {
+      const receiptHtml = buildCompactReceiptHtml(billObj);
+      triggerCleanPrint(receiptHtml, `paper-${uiState.paperSize}`);
+    }
+
+    function openReceiptObjectPreview(billObj) {
+      const receiptHtml = buildCompactReceiptHtml(billObj);
+      document.getElementById('receipt-modal-title').textContent = `Bill Receipt — ${billObj.id}`;
       document.getElementById('receipt-modal-body').innerHTML = receiptHtml;
       applyReceiptPaperSize(uiState.paperSize);
       document.getElementById('receipt-modal').classList.remove('hidden');
     }
+
+    window.openBillReceipt = function(billId) {
+      const bill = DB.bills.find(b => b.id === billId);
+      if (!bill) return;
+      openReceiptObjectPreview(bill);
+    };
 
     window.openReconcileModal = function(staffId) {
       const targetId = staffId || DB.activeStaffId;
@@ -3844,53 +4207,6 @@
         display.textContent = `${formatINR(diff)} (Cash Shortage)`;
         display.className = 'text-base sm:text-lg font-extrabold tabular-nums mt-0.5 text-rose-600';
       }
-    }
-
-    function printShiftZReport() {
-      if (!uiState.reconcileTargetStaffId) return;
-      const targetDate = uiState.collectionDateFilter || getLocalISODate(0);
-      const m = getStaffMetrics(uiState.reconcileTargetStaffId, 'All', targetDate);
-      const staff = m.staff;
-      const actualCash = parseFloat(document.getElementById('rec-actual-cash-input').value) || 0;
-      const variance = Number((actualCash - m.expectedCashInDrawer).toFixed(2));
-      const notes = document.getElementById('rec-handover-notes').value || 'None';
-
-      const zHtml = `
-        <div style="text-align:center; border-bottom:1.5px dashed #000; padding-bottom:6px; margin-bottom:6px;">
-          <div style="font-size:15px; font-weight:900;">${HOTEL_INFO.name}</div>
-          <div style="font-size:10.5px;">${HOTEL_INFO.address}</div>
-          <div style="font-size:11px; font-weight:800; margin-top:4px;">STAFF SHIFT Z-REPORT & CASH HANDOVER</div>
-        </div>
-        <div style="font-size:11px; border-bottom:1px dashed #000; padding-bottom:6px; margin-bottom:6px;">
-          <div>Date: <strong>${formatDisplayDate(targetDate)}</strong></div>
-          <div>Employee: <strong>${staff.name} (${staff.id})</strong></div>
-          <div>Role & Shift: <strong>${staff.role} • ${staff.shift}</strong></div>
-          <div>Bills Settled: <strong>${m.billsCount}</strong></div>
-        </div>
-        <div style="font-size:11.5px; border-bottom:1px dashed #000; padding-bottom:6px; margin-bottom:6px;">
-          <div style="display:flex; justify-content:space-between;"><span>Opening Cash Float:</span><strong>${formatINR(staff.openingFloat)}</strong></div>
-          <div style="display:flex; justify-content:space-between;"><span>Cash Sales Collected:</span><strong>${formatINR(m.cashSales)}</strong></div>
-          <div style="display:flex; justify-content:space-between;"><span>Expected Drawer Cash:</span><strong>${formatINR(m.expectedCashInDrawer)}</strong></div>
-          <div style="display:flex; justify-content:space-between;"><span>Actual Physical Cash:</span><strong>${formatINR(actualCash)}</strong></div>
-          <div style="display:flex; justify-content:space-between;"><span>Surplus / Shortage:</span><strong>${formatINR(variance)}</strong></div>
-        </div>
-        <div style="font-size:11.5px; border-bottom:1.5px dashed #000; padding-bottom:6px; margin-bottom:6px;">
-          <div style="display:flex; justify-content:space-between;"><span>UPI Collected:</span><span>${formatINR(m.upiSales)}</span></div>
-          <div style="display:flex; justify-content:space-between;"><span>Card Collected:</span><span>${formatINR(m.cardSales)}</span></div>
-          <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:900; margin-top:4px; border-top:1px solid #000; padding-top:4px;">
-            <span>TOTAL GROSS SALES:</span>
-            <span>${formatINR(m.totalSales)}</span>
-          </div>
-        </div>
-        <div style="font-size:11px; margin-bottom:18px;">
-          <strong>Remarks:</strong> ${notes}
-        </div>
-        <div style="display:flex; justify-content:space-between; font-size:10.5px; padding-top:14px;">
-          <span>_______________<br/>Cashier Sign</span>
-          <span>_______________<br/>Manager Sign</span>
-        </div>
-      `;
-      triggerCleanPrint(zHtml, `paper-${uiState.paperSize}`);
     }
 
     function exportShiftCSV() {
@@ -4441,6 +4757,10 @@
 
       document.getElementById('btn-cancel-edit-menu').addEventListener('click', resetMenuForm);
 
+      ['menu-cost-price-input', 'menu-regular-price-input', 'menu-guest-price-input'].forEach(id => {
+        document.getElementById(id)?.addEventListener('input', updateMenuFormProfitPreview);
+      });
+
       document.getElementById('btn-auto-guest-price').addEventListener('click', () => {
         const regVal = parseFloat(document.getElementById('menu-regular-price-input').value);
         if (isNaN(regVal) || regVal <= 0) {
@@ -4449,12 +4769,14 @@
         }
         const suggestedGuest = Math.ceil((regVal * 1.15) / 5) * 5;
         document.getElementById('menu-guest-price-input').value = suggestedGuest;
+        updateMenuFormProfitPreview();
       });
 
       document.getElementById('menu-item-form').addEventListener('submit', (e) => {
         e.preventDefault();
         const editId = document.getElementById('menu-edit-id').value;
         const name = document.getElementById('menu-name-input').value.trim();
+        const costPrice = parseFloat(document.getElementById('menu-cost-price-input').value) || 0;
         const regularPrice = parseFloat(document.getElementById('menu-regular-price-input').value);
         const guestPrice = parseFloat(document.getElementById('menu-guest-price-input').value);
         const tag = document.getElementById('menu-type-input').value;
@@ -4475,6 +4797,7 @@
           const existing = DB.menu.find(m => m.id === editId);
           if (existing) {
             existing.name = name;
+            existing.costPrice = costPrice;
             existing.regularPrice = regularPrice;
             existing.guestPrice = guestPrice;
             existing.tag = tag;
@@ -4482,7 +4805,7 @@
             existing.code = code;
             existing.desc = desc;
             existing.inStock = inStock;
-            showToast('Food Item Updated', `${name} (Reg: ${formatINR(regularPrice)} | Guest: ${formatINR(guestPrice)}) updated.`, 'success');
+            showToast('Food Item Updated', `${name} (Cost: ${formatINR(costPrice)} | Reg: ${formatINR(regularPrice)} | Guest: ${formatINR(guestPrice)}) updated.`, 'success');
           }
         } else {
           const newId = `FD-${Date.now().toString().slice(-5)}`;
@@ -4491,6 +4814,7 @@
             code,
             name,
             category,
+            costPrice,
             regularPrice,
             guestPrice,
             tag,
