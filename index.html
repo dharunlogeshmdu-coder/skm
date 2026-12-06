@@ -104,21 +104,21 @@
   <!-- TOP NAVIGATION & ACTIVE SHIFT / CASHIER BAR                             -->
   <!-- ======================================================================= -->
   <header class="bg-[#0F172A] text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
-    <div class="max-w-[1640px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="max-w-[1640px] mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
       
       <!-- Brand Identity -->
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-inner border border-amber-400/30 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-inner border border-amber-400/30 shrink-0">
           <i data-lucide="utensils-crossed" class="w-5 h-5 text-white"></i>
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="font-serif text-base sm:text-xl font-bold tracking-wide text-white">SKM A/C RESTAURANT</h1>
+            <h1 class="font-serif text-base sm:text-lg font-bold tracking-wide text-white">SKM A/C RESTAURANT</h1>
             <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/30">
               POS & Shift Treasury
             </span>
           </div>
-          <p class="text-xs text-slate-400 flex flex-wrap items-center gap-1.5">
+          <p class="text-[11px] text-slate-400 flex flex-wrap items-center gap-1.5">
             <span>Kodaikanal Main Rd, Ganguvarpatti 625203</span>
             <span>•</span>
             <span id="live-clock" class="tabular-nums text-slate-300 font-medium"></span>
@@ -130,43 +130,37 @@
       <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
         
         <!-- Active Shift Selector -->
-        <div class="bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-1.5 flex items-center gap-2">
+        <div class="bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-1 flex items-center gap-2">
           <i data-lucide="clock" class="w-4 h-4 text-amber-400 shrink-0"></i>
           <div class="flex flex-col">
-            <label for="active-shift-select" class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Active Shift</label>
-            <select id="active-shift-select" class="bg-transparent text-xs sm:text-sm font-semibold text-white focus:outline-none cursor-pointer pr-1">
+            <label for="active-shift-select" class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold">Active Shift</label>
+            <select id="active-shift-select" class="bg-transparent text-xs font-semibold text-white focus:outline-none cursor-pointer pr-1">
               <!-- Populated dynamically from shifts -->
             </select>
           </div>
         </div>
 
         <!-- Active Cashier Selector -->
-        <div class="bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-1.5 flex items-center gap-2.5">
-          <div id="active-staff-avatar" class="w-7 h-7 rounded-full bg-amber-600 text-white text-xs font-bold flex items-center justify-center shrink-0">
+        <div class="bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-1 flex items-center gap-2">
+          <div id="active-staff-avatar" class="w-6 h-6 rounded-full bg-amber-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0">
             KR
           </div>
           <div class="flex flex-col">
-            <label for="active-staff-select" class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Active Cashier / Staff</label>
-            <select id="active-staff-select" class="bg-transparent text-xs sm:text-sm font-semibold text-white focus:outline-none cursor-pointer pr-1">
+            <label for="active-staff-select" class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold">Active Cashier / Staff</label>
+            <select id="active-staff-select" class="bg-transparent text-xs font-semibold text-white focus:outline-none cursor-pointer pr-1">
               <!-- Populated dynamically from employees -->
             </select>
           </div>
         </div>
 
         <!-- Backup JSON -->
-        <button id="btn-export-json" title="Backup All POS Data to JSON" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold px-3 py-2.5 rounded-xl transition flex items-center gap-1.5 cursor-pointer">
+        <button id="btn-export-json" title="Backup All POS Data to JSON" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold px-3 py-2 rounded-xl transition flex items-center gap-1.5 cursor-pointer">
           <i data-lucide="download" class="w-3.5 h-3.5 text-amber-400"></i>
           <span class="hidden xl:inline">Backup JSON</span>
         </button>
 
-        <!-- Reset Demo Data -->
-        <button id="btn-reset-demo" title="Reset Demo Data" class="bg-slate-800 hover:bg-rose-950 border border-slate-700 hover:border-rose-700 text-slate-300 hover:text-rose-200 text-xs font-semibold px-3 py-2.5 rounded-xl transition flex items-center gap-1.5 cursor-pointer">
-          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-rose-400"></i>
-          <span class="hidden xl:inline">Reset Demo</span>
-        </button>
-
         <!-- End Shift & Handover CTA -->
-        <button id="btn-open-reconcile" class="bg-amber-600 hover:bg-amber-500 active:bg-amber-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl shadow-sm transition flex items-center gap-2 cursor-pointer">
+        <button id="btn-open-reconcile" class="bg-amber-600 hover:bg-amber-500 active:bg-amber-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm transition flex items-center gap-2 cursor-pointer">
           <i data-lucide="vault" class="w-4 h-4"></i>
           <span>End Shift & Count Cash</span>
         </button>
@@ -177,36 +171,36 @@
     <!-- 5 Navigation Tabs & Live Active Cashier Collection Ticker -->
     <div class="bg-slate-900/95 border-t border-slate-800/80">
       <div class="max-w-[1640px] mx-auto px-4 sm:px-6 flex items-center justify-between overflow-x-auto gap-4">
-        <nav class="flex space-x-1 sm:space-x-1.5 py-1.5" aria-label="Main Navigation">
-          <button data-tab="pos" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-amber-600 text-white shadow-sm cursor-pointer">
-            <i data-lucide="calculator" class="w-4 h-4"></i>
+        <nav class="flex space-x-1 sm:space-x-1.5 py-1" aria-label="Main Navigation">
+          <button data-tab="pos" class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-amber-600 text-white shadow-sm cursor-pointer">
+            <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
             <span>1. POS Billing</span>
           </button>
-          <button data-tab="collections" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer">
-            <i data-lucide="indian-rupee" class="w-4 h-4"></i>
+          <button data-tab="collections" class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer">
+            <i data-lucide="indian-rupee" class="w-3.5 h-3.5"></i>
             <span>2. Shift Collection & Handover</span>
           </button>
-          <button data-tab="menu" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer">
-            <i data-lucide="utensils" class="w-4 h-4"></i>
+          <button data-tab="menu" class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer">
+            <i data-lucide="utensils" class="w-3.5 h-3.5"></i>
             <span>3. Manage Menu & Prices</span>
             <span id="badge-menu-count" class="px-1.5 py-0.5 text-[10px] rounded-full bg-slate-700 text-amber-300 tabular-nums">0</span>
           </button>
-          <button data-tab="staff" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer">
-            <i data-lucide="users" class="w-4 h-4"></i>
+          <button data-tab="staff" class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer">
+            <i data-lucide="users" class="w-3.5 h-3.5"></i>
             <span>4. Manage Staff & Shifts</span>
             <span id="badge-staff-count" class="px-1.5 py-0.5 text-[10px] rounded-full bg-slate-700 text-amber-300 tabular-nums">0</span>
           </button>
-          <button data-tab="audit" class="nav-tab flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer">
-            <i data-lucide="receipt" class="w-4 h-4"></i>
+          <button data-tab="audit" class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer">
+            <i data-lucide="receipt" class="w-3.5 h-3.5"></i>
             <span>5. Bill History & Monthly Records</span>
             <span id="badge-tx-count" class="px-1.5 py-0.5 text-[10px] rounded-full bg-slate-700 text-slate-200 tabular-nums">0</span>
           </button>
         </nav>
 
         <!-- Real-time Active Cashier Shift Collection -->
-        <div class="hidden lg:flex items-center gap-2 text-xs py-1.5 shrink-0">
+        <div class="hidden lg:flex items-center gap-2 text-xs py-1 shrink-0">
           <span id="nav-active-staff-label" class="text-slate-400">Cashier Today Total:</span>
-          <span id="nav-active-staff-total" class="font-bold text-emerald-400 tabular-nums text-sm bg-emerald-950/70 border border-emerald-800/70 px-3 py-0.5 rounded-md">
+          <span id="nav-active-staff-total" class="font-bold text-emerald-400 tabular-nums text-xs bg-emerald-950/70 border border-emerald-800/70 px-2.5 py-0.5 rounded-md">
             ₹0.00
           </span>
         </div>
@@ -217,25 +211,25 @@
   <!-- ======================================================================= -->
   <!-- MAIN WORKSPACE                                                          -->
   <!-- ======================================================================= -->
-  <main class="flex-1 max-w-[1640px] w-full mx-auto px-4 sm:px-6 py-5">
+  <main class="flex-1 max-w-[1640px] w-full mx-auto px-4 sm:px-6 py-4">
 
     <!-- ===================================================================== -->
-    <!-- TAB 1: POS BILLING TERMINAL                                           -->
+    <!-- TAB 1: EASY FAST POS BILLING TERMINAL                                 -->
     <!-- ===================================================================== -->
-    <section id="tab-pos" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+    <section id="tab-pos" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
       
-      <!-- Left Column: Food Categories, Search & Dish Grid (7-8 cols) -->
-      <div class="lg:col-span-7 xl:col-span-8 flex flex-col gap-4">
+      <!-- Left Column: Quick-Code Search, Category Pills & Name+Price Dish Grid (7 cols) -->
+      <div class="lg:col-span-7 flex flex-col gap-3">
         
         <!-- Closed Shift Warning Banner -->
-        <div id="shift-locked-banner" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-4 flex items-center justify-between gap-4 shadow-sm">
+        <div id="shift-locked-banner" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-3.5 flex items-center justify-between gap-4 shadow-sm">
           <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
-              <i data-lucide="lock" class="w-5 h-5"></i>
+            <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+              <i data-lucide="lock" class="w-4 h-4"></i>
             </div>
             <div>
-              <h3 class="text-sm font-bold text-amber-900">Cashier Shift Closed & Handed Over</h3>
-              <p class="text-xs text-amber-800">Switch active cashier/shift at the top bar or reopen this counter to punch new bills.</p>
+              <h3 class="text-xs sm:text-sm font-bold text-amber-900">Cashier Shift Closed & Handed Over</h3>
+              <p class="text-[11px] text-amber-800">Switch active cashier/shift at the top bar or reopen this counter to punch new bills.</p>
             </div>
           </div>
           <button id="btn-reopen-shift" class="px-3 py-1.5 bg-amber-700 hover:bg-amber-800 text-white text-xs font-semibold rounded-lg shrink-0 transition cursor-pointer">
@@ -243,134 +237,142 @@
           </button>
         </div>
 
-        <!-- Category Tabs & Search Box -->
-        <div class="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-sm flex flex-col gap-3">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h2 class="text-base font-bold text-slate-900">Food Menu & Instant Billing</h2>
-              <p class="text-xs text-slate-500">Tap dish to add to order • Click pencil icon on any dish to quick-edit price or name</p>
+        <!-- Fast Search / Code Entry Bar & Category Pills -->
+        <div class="bg-white border border-slate-200/90 rounded-2xl p-3 shadow-sm flex flex-col gap-2.5">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+            <div class="relative flex-1">
+              <i data-lucide="zap" class="w-4 h-4 text-amber-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="catalog-search" type="text" autocomplete="off" placeholder="Type dish name or code (e.g. GRD-01) & press ENTER to add... [F2]" class="w-full pl-10 pr-20 py-2.5 bg-slate-50 border-2 border-slate-200 focus:border-amber-500 focus:bg-white rounded-xl text-sm font-semibold text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:outline-none transition" />
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[10px] font-extrabold uppercase tracking-wider absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">
+                Enter ↵
+              </span>
             </div>
-            <div class="relative w-full sm:w-64">
-              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-              <input id="catalog-search" type="text" placeholder="Search dosa, biryani, coffee..." class="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition" />
-            </div>
+            <button type="button" id="btn-clear-search" class="hidden px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
+              Clear
+            </button>
           </div>
 
           <!-- Dynamic Food Category Pills -->
-          <div id="category-filters" class="flex items-center gap-2 overflow-x-auto pb-1">
+          <div id="category-filters" class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
             <!-- Populated dynamically -->
           </div>
         </div>
 
-        <!-- Food Menu Grid -->
-        <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5">
+        <!-- Ultra-Clean Fast Billing Menu Grid (ONLY Name & Price + Live Qty Badge) -->
+        <div id="catalog-grid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
           <!-- Populated dynamically -->
         </div>
       </div>
 
-      <!-- Right Column: Order Cart & Billing Panel (4-5 cols) -->
-      <div class="lg:col-span-5 xl:col-span-4 bg-white border border-slate-200/90 rounded-2xl shadow-sm flex flex-col sticky top-28 overflow-hidden">
+      <!-- Right Column: High-Visibility Current Order & 1-Tap Fast Checkout (5 cols) -->
+      <div class="lg:col-span-5 bg-white border border-slate-200/90 rounded-2xl shadow-lg flex flex-col sticky lg:top-20 overflow-hidden">
         
-        <!-- Order Ticket Header -->
-        <div class="bg-[#0F172A] text-white px-5 py-3.5 flex items-center justify-between">
-          <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-400">
-              <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+        <!-- Order Ticket Header with Live Selected Items & Qty Counter -->
+        <div class="bg-[#0F172A] text-white px-4 py-2.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0">
+              <i data-lucide="shopping-bag" class="w-4 h-4"></i>
             </div>
-            <div>
-              <h3 class="text-sm font-bold tracking-wide">Current Order / KOT</h3>
-              <p class="text-[11px] text-slate-400">Cashier: <span id="cart-staff-name" class="text-amber-300 font-medium">—</span></p>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <h3 class="text-sm font-bold tracking-wide">Current Order</h3>
+                <span id="cart-items-count-badge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-400 text-slate-950 tabular-nums shadow-2xs">
+                  0 Items
+                </span>
+              </div>
+              <p class="text-[11px] text-slate-400 truncate">Cashier: <span id="cart-staff-name" class="text-amber-300 font-medium">—</span></p>
             </div>
           </div>
-          <button id="btn-clear-cart" class="text-xs text-slate-400 hover:text-rose-400 transition flex items-center gap-1 px-2 py-1 rounded-lg hover:bg-slate-800 cursor-pointer">
+          <button id="btn-clear-cart" class="text-xs text-slate-300 hover:text-rose-400 transition flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 cursor-pointer shrink-0">
             <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
             <span>Clear</span>
           </button>
         </div>
 
-        <!-- Dining Mode & Table/Platform Selector -->
-        <div class="p-3.5 bg-slate-50 border-b border-slate-200/80 space-y-2.5">
-          <!-- Customer Tier Toggle: Regular Customer vs Guest / New Customer -->
-          <div class="bg-white border border-slate-200/90 rounded-xl p-1.5 shadow-2xs">
-            <div class="flex items-center justify-between px-1 mb-1">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Customer Rate Tier</span>
-              <span id="customer-tier-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                Regular Rate Active
-              </span>
-            </div>
-            <div class="grid grid-cols-2 gap-1.5" id="customer-tier-buttons">
-              <button type="button" data-ctier="Regular" class="ctier-btn active flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow-sm transition cursor-pointer">
+        <!-- Single-Bar Compact Customer Tier + Dining Mode + Table Selector -->
+        <div class="px-3.5 py-2 bg-slate-50 border-b border-slate-200/80 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <!-- Customer Tier Toggle -->
+            <div class="grid grid-cols-2 gap-1 bg-white border border-slate-200 rounded-xl p-0.5 flex-1" id="customer-tier-buttons">
+              <button type="button" data-ctier="Regular" class="ctier-btn active flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow-2xs transition cursor-pointer">
                 <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
-                <span>Regular Customer</span>
+                <span>Regular</span>
               </button>
-              <button type="button" data-ctier="Guest" class="ctier-btn flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-amber-50 hover:text-amber-900 transition cursor-pointer">
+              <button type="button" data-ctier="Guest" class="ctier-btn flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-amber-50 hover:text-amber-900 transition cursor-pointer">
                 <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
-                <span>Guest / New</span>
+                <span>Guest</span>
+              </button>
+            </div>
+            <span id="customer-tier-badge" class="hidden">Regular Rate</span>
+
+            <!-- Dining Mode Pills -->
+            <div class="grid grid-cols-3 gap-1 bg-white border border-slate-200 rounded-xl p-0.5 flex-[1.35]" id="dining-mode-buttons">
+              <button type="button" data-dmode="Dine-In" class="dmode-btn active py-1.5 px-1.5 rounded-lg text-xs font-bold bg-amber-600 text-white shadow-2xs transition cursor-pointer">
+                Dine-In
+              </button>
+              <button type="button" data-dmode="Parcel" class="dmode-btn py-1.5 px-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+                Parcel
+              </button>
+              <button type="button" data-dmode="Online Order" class="dmode-btn py-1.5 px-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+                Online
               </button>
             </div>
           </div>
 
-          <div class="grid grid-cols-3 gap-1.5" id="dining-mode-buttons">
-            <button type="button" data-dmode="Dine-In" class="dmode-btn active py-1.5 px-2 rounded-lg text-xs font-bold bg-amber-600 text-white shadow-sm transition cursor-pointer">
-              Dine-In
-            </button>
-            <button type="button" data-dmode="Parcel" class="dmode-btn py-1.5 px-2 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition cursor-pointer">
-              Parcel / Takeaway
-            </button>
-            <button type="button" data-dmode="Online Order" class="dmode-btn py-1.5 px-2 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition cursor-pointer">
-              Online Order
-            </button>
-          </div>
+          <!-- Table / Parcel / Online Ref -->
           <div id="dining-sub-selector"></div>
         </div>
 
-        <!-- Order Items Container -->
-        <div id="cart-items-container" class="p-4 flex-1 max-h-[280px] overflow-y-auto divide-y divide-slate-100">
+        <!-- Roomy, High-Visibility Selected Items List -->
+        <div id="cart-items-container" class="px-4 py-1 flex-1 min-h-[290px] max-h-[450px] lg:max-h-[490px] overflow-y-auto divide-y divide-slate-200 bg-white">
           <!-- Populated dynamically -->
         </div>
 
-        <!-- Discounts, Packing Charges, Toggleable GST & Totals -->
-        <div class="p-4 bg-slate-50/90 border-t border-slate-200 space-y-3">
+        <!-- Streamlined 1-Tap Checkout Footer -->
+        <div class="p-3.5 bg-slate-50 border-t border-slate-200 space-y-2.5">
           
-          <!-- Discount & Packing Controls -->
-          <div class="grid grid-cols-2 gap-2">
-            <!-- Flexible Discount Input (₹ or %) -->
-            <div class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5">
+          <!-- Optional Extras Toggle Bar (Discount / Packing / GST) -->
+          <div class="flex items-center justify-between text-xs">
+            <button type="button" id="btn-toggle-bill-extras" class="inline-flex items-center gap-1.5 font-bold text-slate-600 hover:text-amber-800 transition cursor-pointer">
+              <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-amber-600"></i>
+              <span>Discount / Packing / GST</span>
+              <span id="bill-extras-summary-pill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">GST 5% ON</span>
+            </button>
+            <div class="text-xs text-slate-500 tabular-nums">
+              Sub: <strong id="summary-subtotal" class="text-slate-800">₹0.00</strong>
+            </div>
+          </div>
+
+          <!-- Collapsible Discount, Packing & GST Controls -->
+          <div id="bill-extras-drawer" class="hidden grid grid-cols-12 gap-2 pt-0.5">
+            <div class="col-span-4 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5">
               <div class="flex items-center justify-between">
-                <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Discount</label>
+                <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Disc</label>
                 <select id="discount-type-select" class="text-[10px] font-bold text-amber-700 bg-transparent focus:outline-none cursor-pointer">
-                  <option value="percent">% Off</option>
-                  <option value="flat">₹ Flat</option>
+                  <option value="percent">%</option>
+                  <option value="flat">₹</option>
                 </select>
               </div>
               <input id="discount-value-input" type="number" min="0" step="1" value="0" class="w-full text-xs font-bold text-slate-800 bg-transparent focus:outline-none tabular-nums mt-0.5" placeholder="0" />
             </div>
 
-            <!-- Parcel Packing Charge Input -->
-            <div class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5">
-              <label for="packing-value-input" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Packing Charge (₹)</label>
+            <div class="col-span-4 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5">
+              <label for="packing-value-input" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Packing (₹)</label>
               <input id="packing-value-input" type="number" min="0" step="5" value="0" class="w-full text-xs font-bold text-slate-800 bg-transparent focus:outline-none tabular-nums mt-0.5" placeholder="0" />
             </div>
+
+            <div class="col-span-4 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <label for="gst-toggle-checkbox" class="text-[10px] font-bold uppercase tracking-wider text-slate-500 cursor-pointer">GST 5%</label>
+                <input id="gst-toggle-checkbox" type="checkbox" checked class="w-3.5 h-3.5 accent-amber-600 rounded cursor-pointer" />
+              </div>
+              <span id="gst-status-badge" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-center">5% ON</span>
+            </div>
           </div>
 
-          <!-- Toggleable 5% GST Switch -->
-          <div class="flex items-center justify-between bg-white border border-slate-200 rounded-xl px-3 py-2">
-            <div class="flex items-center gap-2">
-              <input id="gst-toggle-checkbox" type="checkbox" checked class="w-4 h-4 accent-amber-600 rounded cursor-pointer" />
-              <label for="gst-toggle-checkbox" class="text-xs font-semibold text-slate-700 cursor-pointer">
-                Apply Restaurant GST (2.5% SGST + 2.5% CGST)
-              </label>
-            </div>
-            <span id="gst-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">5% ON</span>
-          </div>
-
-          <!-- Totals Breakdown -->
-          <div class="space-y-1 text-xs">
-            <div class="flex justify-between text-slate-600">
-              <span>Food Subtotal</span>
-              <span id="summary-subtotal" class="font-medium tabular-nums">₹0.00</span>
-            </div>
-            <div id="summary-discount-row" class="hidden flex justify-between text-emerald-700 font-medium">
+          <!-- Compact Active Adjustments Line -->
+          <div class="space-y-0.5 text-[11px] text-slate-500">
+            <div id="summary-discount-row" class="hidden flex justify-between text-emerald-700 font-semibold">
               <span id="summary-discount-label">Discount</span>
               <span id="summary-discount" class="tabular-nums">-₹0.00</span>
             </div>
@@ -378,43 +380,39 @@
               <span>Parcel Packing</span>
               <span id="summary-packing" class="font-medium tabular-nums">₹0.00</span>
             </div>
-            <div id="summary-gst-rows" class="space-y-1">
-              <div class="flex justify-between text-slate-500">
-                <span>SGST (2.5%)</span>
-                <span id="summary-sgst" class="tabular-nums">₹0.00</span>
-              </div>
-              <div class="flex justify-between text-slate-500">
-                <span>CGST (2.5%)</span>
-                <span id="summary-cgst" class="tabular-nums">₹0.00</span>
-              </div>
-            </div>
-            <div class="pt-2 border-t border-slate-200 flex justify-between items-baseline">
-              <span class="text-sm font-bold text-slate-900">Grand Total</span>
-              <span id="summary-total" class="text-xl font-extrabold text-emerald-700 tabular-nums">₹0.00</span>
+            <div id="summary-gst-rows" class="flex justify-between">
+              <span>GST (2.5% SGST + 2.5% CGST)</span>
+              <span class="tabular-nums"><span id="summary-sgst">₹0.00</span> + <span id="summary-cgst">₹0.00</span></span>
             </div>
           </div>
 
-          <!-- Payment Mode Selection -->
+          <!-- High-Contrast Grand Total Banner -->
+          <div class="bg-emerald-950 text-white rounded-xl px-4 py-2.5 flex items-center justify-between shadow-inner">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-300 block">Payable Grand Total</span>
+              <span id="total-qty-footer-label" class="text-[11px] text-emerald-200/80">0 items in bill</span>
+            </div>
+            <span id="summary-total" class="text-2xl font-extrabold text-emerald-300 tabular-nums tracking-tight">₹0.00</span>
+          </div>
+
+          <!-- 1-Tap Payment Mode Buttons -->
           <div>
-            <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
-              Payment Method
-            </label>
-            <div class="grid grid-cols-2 gap-1.5" id="payment-mode-grid">
-              <button type="button" data-mode="Cash" class="pay-mode-btn active flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl border-2 border-amber-600 bg-amber-50 text-amber-900 text-xs font-bold transition cursor-pointer">
+            <div class="grid grid-cols-4 gap-1.5" id="payment-mode-grid">
+              <button type="button" data-mode="Cash" class="pay-mode-btn active flex items-center justify-center gap-1 py-2 px-1.5 rounded-xl border-2 border-amber-600 bg-amber-50 text-amber-900 text-xs font-extrabold transition cursor-pointer">
                 <i data-lucide="banknote" class="w-3.5 h-3.5 text-amber-600"></i>
                 <span>Cash</span>
               </button>
-              <button type="button" data-mode="UPI" class="pay-mode-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-semibold transition cursor-pointer">
+              <button type="button" data-mode="UPI" class="pay-mode-btn flex items-center justify-center gap-1 py-2 px-1.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-bold transition cursor-pointer">
                 <i data-lucide="qr-code" class="w-3.5 h-3.5 text-slate-500"></i>
                 <span>UPI</span>
               </button>
-              <button type="button" data-mode="Card" class="pay-mode-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-semibold transition cursor-pointer">
+              <button type="button" data-mode="Card" class="pay-mode-btn flex items-center justify-center gap-1 py-2 px-1.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-bold transition cursor-pointer">
                 <i data-lucide="credit-card" class="w-3.5 h-3.5 text-slate-500"></i>
                 <span>Card</span>
               </button>
-              <button type="button" data-mode="Split" class="pay-mode-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-semibold transition cursor-pointer">
+              <button type="button" data-mode="Split" class="pay-mode-btn flex items-center justify-center gap-1 py-2 px-1.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-bold transition cursor-pointer">
                 <i data-lucide="split" class="w-3.5 h-3.5 text-slate-500"></i>
-                <span>Split (Cash + UPI)</span>
+                <span>Split</span>
               </button>
             </div>
 
@@ -434,16 +432,36 @@
             </div>
           </div>
 
-          <!-- KOT & Settle Bill Buttons -->
-          <div class="grid grid-cols-12 gap-2 pt-1">
-            <button id="btn-print-kot" type="button" class="col-span-5 py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-900 disabled:bg-slate-300 text-white font-semibold text-xs transition flex items-center justify-center gap-1.5 cursor-pointer">
+          <!-- Instant KOT & Settle Bill Buttons -->
+          <div class="grid grid-cols-12 gap-2">
+            <button id="btn-print-kot" type="button" class="col-span-3 py-3 px-2 rounded-xl bg-slate-800 hover:bg-slate-900 disabled:bg-slate-300 text-white font-bold text-xs transition flex items-center justify-center gap-1 cursor-pointer">
               <i data-lucide="flame" class="w-3.5 h-3.5 text-amber-400"></i>
-              <span>Print KOT</span>
+              <span>KOT</span>
             </button>
-            <button id="btn-complete-sale" type="button" class="col-span-7 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold text-xs shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-1.5 cursor-pointer">
+            <button id="btn-print-pending-bill" type="button" class="col-span-5 py-3 px-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 active:bg-amber-800 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-extrabold text-xs shadow-md shadow-amber-600/20 transition flex items-center justify-center gap-1.5 cursor-pointer" title="Step 1: Print Bill & Park in Unpaid Queue">
+              <i data-lucide="printer" class="w-4 h-4"></i>
+              <span>1. Print Bill [F8]</span>
+            </button>
+            <button id="btn-complete-sale" type="button" class="col-span-4 py-3 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-extrabold text-xs shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-1 cursor-pointer" title="Instant Cash/UPI Settle">
               <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-              <span>Settle & Print Bill</span>
+              <span>Settle [F9]</span>
             </button>
+          </div>
+        </div>
+
+        <!-- STEP 2 SIDEBAR QUEUE: PRINTED BILLS AWAITING CUSTOMER PAYMENT -->
+        <div id="pending-bills-panel" class="border-t-2 border-amber-300 bg-amber-50/60">
+          <div class="px-4 py-2.5 bg-amber-100/90 border-b border-amber-200 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-amber-600 animate-ping"></span>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-950">2. Printed Bills — Awaiting Payment</span>
+            </div>
+            <span id="pending-bills-count-badge" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-700 text-white tabular-nums">
+              0 Unpaid
+            </span>
+          </div>
+          <div id="pending-bills-list" class="p-2.5 max-h-[260px] overflow-y-auto space-y-2">
+            <!-- Populated dynamically with unpaid printed bills -->
           </div>
         </div>
       </div>
@@ -1180,6 +1198,84 @@
     </div>
   </div>
 
+  <!-- ======================================================================= -->
+  <!-- MODAL 4: STEP 2 SETTLE PRINTED BILL (WHEN CUSTOMER PAYS MONEY)          -->
+  <!-- ======================================================================= -->
+  <div id="settle-pending-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-[#0F172A] text-white px-5 py-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="badge-indian-rupee" class="w-4 h-4 text-emerald-400"></i>
+          <h3 class="text-sm font-bold">Step 2: Settle Customer Payment</h3>
+        </div>
+        <button id="btn-close-settle-pending" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4 text-xs sm:text-sm">
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 flex items-center justify-between">
+          <div>
+            <div id="sp-bill-id" class="text-sm font-extrabold text-slate-900">SKM-1050</div>
+            <div id="sp-bill-meta" class="text-xs font-semibold text-slate-600 mt-0.5">Dine-In • Table 4</div>
+          </div>
+          <div class="text-right">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-800 block">Amount Due</span>
+            <span id="sp-bill-total" class="text-xl font-extrabold text-emerald-700 tabular-nums">₹0.00</span>
+          </div>
+        </div>
+
+        <div id="sp-bill-items-preview" class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl p-2.5 max-h-24 overflow-y-auto"></div>
+
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Select Payment Received Method</label>
+          <div class="grid grid-cols-2 gap-2" id="sp-payment-mode-grid">
+            <button type="button" data-spmode="Cash" class="sp-mode-btn flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-950 text-xs font-extrabold cursor-pointer">
+              <i data-lucide="banknote" class="w-4 h-4 text-emerald-600"></i>
+              <span>Cash Received</span>
+            </button>
+            <button type="button" data-spmode="UPI" class="sp-mode-btn flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-bold cursor-pointer">
+              <i data-lucide="qr-code" class="w-4 h-4 text-slate-500"></i>
+              <span>UPI Received</span>
+            </button>
+            <button type="button" data-spmode="Card" class="sp-mode-btn flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-bold cursor-pointer">
+              <i data-lucide="credit-card" class="w-4 h-4 text-slate-500"></i>
+              <span>Card Swipe</span>
+            </button>
+            <button type="button" data-spmode="Split" class="sp-mode-btn flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-bold cursor-pointer">
+              <i data-lucide="split" class="w-4 h-4 text-slate-500"></i>
+              <span>Split (Cash + UPI)</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="sp-split-box" class="hidden p-3 bg-amber-50 border border-amber-200 rounded-xl space-y-1.5">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] font-bold text-amber-900 uppercase">Cash Part (₹)</label>
+              <input id="sp-split-cash" type="number" min="0" step="1" class="w-full mt-0.5 px-2.5 py-1.5 text-xs font-bold bg-white border border-amber-300 rounded-lg tabular-nums" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-amber-900 uppercase">UPI Part (₹)</label>
+              <input id="sp-split-upi" type="number" min="0" step="1" class="w-full mt-0.5 px-2.5 py-1.5 text-xs font-bold bg-white border border-amber-300 rounded-lg tabular-nums" />
+            </div>
+          </div>
+          <div id="sp-split-msg" class="text-[11px] font-semibold text-emerald-700">Split matches total</div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
+        <button id="btn-cancel-settle-pending" type="button" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer">
+          Cancel
+        </button>
+        <button id="btn-confirm-settle-pending" type="button" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm flex items-center gap-1.5 cursor-pointer">
+          <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+          <span>Confirm Payment & Settle</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Direct Body Child Print Area (Prevents Blank Print Preview in Chrome/Edge) -->
   <div id="printArea" class="hidden"></div>
 
@@ -1192,9 +1288,7 @@
     const HOTEL_INFO = {
       name: 'SKM A/C RESTAURANT',
       address: 'Kodaikanal Main Road, Ganguvarpatti, Tamil Nadu 625203',
-      gstin: '33AABCS8429K1Z5',
-      phone: '+91 98421 56203',
-      fssai: '12423024001982'
+      phone: '+91 98421 56203'
     };
 
     function getLocalISODate(offsetDays = 0) {
@@ -1756,7 +1850,8 @@
         activeShift: 'Afternoon',
         activeStaffId: 'STF-02',
         parcelCounter: 22,
-        billCounter: 1050
+        billCounter: 1050,
+        pendingBills: []
       };
     }
 
@@ -1786,6 +1881,9 @@
                 customerTier: b.customerTier || 'Regular'
               };
             });
+            if (!Array.isArray(parsed.pendingBills)) {
+              parsed.pendingBills = [];
+            }
             return parsed;
           }
         }
@@ -1831,7 +1929,10 @@
       auditDateFrom: '',
       auditDateTo: '',
       dailySummaryVisible: true,
+      expandedNoteIndices: {},
       reconcileTargetStaffId: null,
+      settleTargetPendingId: null,
+      settlePaymentMode: 'Cash',
       confirmCallback: null
     };
 
@@ -1929,6 +2030,7 @@
       if (!staff) return null;
 
       const relevantBills = DB.bills.filter(b => {
+        if (b.isVoided) return false;
         const matchStaff = b.staffId === staffId;
         const matchShift = shiftFilter === 'All' || b.shift === shiftFilter;
         const matchDate = !dateFilter || b.date === dateFilter;
@@ -2040,21 +2142,24 @@
       // Locked Shift State
       const lockedBanner = document.getElementById('shift-locked-banner');
       const completeBtn = document.getElementById('btn-complete-sale');
+      const printPendingBtn = document.getElementById('btn-print-pending-bill');
       const kotBtn = document.getElementById('btn-print-kot');
 
       if (activeStaff.status === 'Handed Over') {
         lockedBanner.classList.remove('hidden');
         completeBtn.disabled = true;
+        if (printPendingBtn) printPendingBtn.disabled = true;
         kotBtn.disabled = true;
       } else {
         lockedBanner.classList.add('hidden');
         completeBtn.disabled = uiState.cart.length === 0;
+        if (printPendingBtn) printPendingBtn.disabled = uiState.cart.length === 0;
         kotBtn.disabled = uiState.cart.length === 0;
       }
     }
 
     // -------------------------------------------------------------------------
-    // 6. TAB 1: POS MENU & CURRENT ORDER CART RENDERING
+    // 6. TAB 1: COMPACT POS MENU (ONLY NAME & PRICE) & SPACIOUS CURRENT ORDER
     // -------------------------------------------------------------------------
     function renderDiningSubSelector() {
       const container = document.getElementById('dining-sub-selector');
@@ -2064,8 +2169,8 @@
         const tables = Array.from({ length: 14 }, (_, i) => `Table ${i + 1}`);
         if (!tables.includes(uiState.diningRef)) uiState.diningRef = 'Table 1';
         container.innerHTML = `
-          <div class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl px-3 py-1.5">
-            <label for="dining-ref-select" class="text-[11px] font-bold text-slate-600">Select Table:</label>
+          <div class="flex items-center justify-between bg-white border border-slate-200 rounded-xl px-3 py-1.5">
+            <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Dining Table</span>
             <select id="dining-ref-select" class="text-xs font-extrabold text-amber-900 bg-transparent focus:outline-none cursor-pointer">
               ${tables.map(t => `<option value="${t}" ${uiState.diningRef === t ? 'selected' : ''}>${t}</option>`).join('')}
             </select>
@@ -2075,9 +2180,9 @@
         const token = `Parcel #P-${String(DB.parcelCounter).padStart(2, '0')}`;
         uiState.diningRef = token;
         container.innerHTML = `
-          <div class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl px-3 py-1.5">
-            <label for="dining-ref-select" class="text-[11px] font-bold text-slate-600">Parcel Token:</label>
-            <input id="dining-ref-select" type="text" value="${token}" class="text-right text-xs font-extrabold text-amber-900 bg-transparent focus:outline-none w-36" />
+          <div class="flex items-center justify-between bg-white border border-slate-200 rounded-xl px-3 py-1.5">
+            <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Parcel Token</span>
+            <input id="dining-ref-select" type="text" value="${token}" class="text-right text-xs font-extrabold text-amber-900 bg-transparent focus:outline-none w-32" />
           </div>
         `;
       } else {
@@ -2094,6 +2199,17 @@
       }
     }
 
+    function getFilteredPosMenu() {
+      const q = uiState.searchQuery.toLowerCase().trim();
+      return DB.menu.filter(item => {
+        const matchCat = uiState.selectedCategory === 'All' || item.category === uiState.selectedCategory;
+        const matchQ = !q ||
+          item.name.toLowerCase().includes(q) ||
+          (item.code && item.code.toLowerCase().includes(q));
+        return matchCat && matchQ;
+      });
+    }
+
     function renderPosMenu() {
       const categories = ['All', ...Array.from(new Set(DB.menu.map(m => m.category)))];
       if (!categories.includes(uiState.selectedCategory)) {
@@ -2104,21 +2220,18 @@
       catContainer.innerHTML = categories.map(cat => {
         const active = uiState.selectedCategory === cat;
         return `
-          <button type="button" onclick="selectPosCategory('${cat.replace(/'/g, "\\'")}')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer ${active ? 'bg-amber-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+          <button type="button" onclick="selectPosCategory('${cat.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer ${active ? 'bg-amber-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
             ${cat}
           </button>
         `;
       }).join('');
 
-      const q = uiState.searchQuery.toLowerCase().trim();
-      const filtered = DB.menu.filter(item => {
-        const matchCat = uiState.selectedCategory === 'All' || item.category === uiState.selectedCategory;
-        const matchQ = !q ||
-          item.name.toLowerCase().includes(q) ||
-          (item.code && item.code.toLowerCase().includes(q)) ||
-          item.category.toLowerCase().includes(q);
-        return matchCat && matchQ;
-      });
+      const clearSearchBtn = document.getElementById('btn-clear-search');
+      if (clearSearchBtn) {
+        clearSearchBtn.classList.toggle('hidden', !uiState.searchQuery.trim());
+      }
+
+      const filtered = getFilteredPosMenu();
 
       const grid = document.getElementById('catalog-grid');
       if (filtered.length === 0) {
@@ -2133,40 +2246,40 @@
       grid.innerHTML = filtered.map(item => {
         const activePrice = getItemTierPrice(item, uiState.customerTier);
         const outOfStock = item.inStock === false;
+        const inCartItem = uiState.cart.find(c => c.id === item.id);
+        const inCartQty = inCartItem ? inCartItem.qty : 0;
         const dotColor = item.tag === 'Veg' ? 'bg-emerald-600' : item.tag === 'Non-Veg' ? 'bg-rose-600' : 'bg-amber-500';
         const borderDot = item.tag === 'Veg' ? 'border-emerald-600' : item.tag === 'Non-Veg' ? 'border-rose-600' : 'border-amber-500';
 
         return `
-          <div onclick="${outOfStock ? '' : `addToCart('${item.id}')`}" class="group relative bg-white border border-slate-200/90 hover:border-amber-500 rounded-2xl p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between ${outOfStock ? 'opacity-55 cursor-not-allowed' : 'cursor-pointer active:scale-[0.99]'}">
-            <div>
-              <div class="flex items-start justify-between gap-2">
-                <div class="flex items-center gap-2">
-                  <span class="w-3.5 h-3.5 rounded-xs border ${borderDot} flex items-center justify-center shrink-0">
-                    <span class="w-1.5 h-1.5 rounded-full ${dotColor}"></span>
-                  </span>
-                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${item.category}</span>
-                </div>
-                <button type="button" onclick="event.stopPropagation(); jumpToEditMenuItem('${item.id}')" class="p-1.5 rounded-lg bg-slate-100 hover:bg-amber-100 text-slate-500 hover:text-amber-800 transition cursor-pointer" title="Quick Edit Price or Name">
-                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                </button>
+          <div onclick="${outOfStock ? '' : `addToCart('${item.id}')`}" class="group relative rounded-2xl p-3.5 transition flex flex-col justify-between gap-2.5 select-none ${
+            outOfStock
+              ? 'bg-white border border-slate-200 opacity-50 cursor-not-allowed'
+              : inCartQty > 0
+                ? 'bg-amber-50/70 border-2 border-amber-500 shadow-sm cursor-pointer active:scale-[0.98]'
+                : 'bg-white border border-slate-200/90 hover:border-amber-500 shadow-2xs hover:shadow-md cursor-pointer active:scale-[0.98]'
+          }">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-start gap-2 min-w-0">
+                <span class="w-3.5 h-3.5 mt-0.5 rounded-xs border ${borderDot} flex items-center justify-center shrink-0">
+                  <span class="w-1.5 h-1.5 rounded-full ${dotColor}"></span>
+                </span>
+                <h3 class="font-bold text-slate-900 text-sm leading-snug group-hover:text-amber-800 transition line-clamp-2">${item.name}</h3>
               </div>
-
-              <h3 class="font-bold text-slate-900 text-sm mt-2 group-hover:text-amber-800 transition">${item.name}</h3>
-              <p class="text-[11px] text-slate-500 line-clamp-2 mt-1">${item.desc || ''}</p>
+              ${inCartQty > 0 ? `
+                <span class="px-2 py-0.5 rounded-full bg-amber-600 text-white text-[11px] font-extrabold tabular-nums shrink-0 shadow-2xs">
+                  ${inCartQty}×
+                </span>
+              ` : ''}
             </div>
 
-            <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-end justify-between">
-              <div>
-                <div class="text-base font-extrabold ${uiState.customerTier === 'Guest' ? 'text-amber-800' : 'text-emerald-700'} tabular-nums">
-                  ${formatINR(activePrice)}
-                </div>
-                <div class="text-[10px] text-slate-400 tabular-nums">
-                  Reg ₹${item.regularPrice} • Guest ₹${item.guestPrice}
-                </div>
-              </div>
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-1.5">
+              <span class="text-base font-extrabold ${uiState.customerTier === 'Guest' ? 'text-amber-800' : 'text-emerald-700'} tabular-nums">
+                ${formatINR(activePrice)}
+              </span>
               ${outOfStock
-                ? `<span class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 text-[10px] font-bold border border-rose-200">Out of Stock</span>`
-                : `<span class="px-2.5 py-1 rounded-lg bg-amber-50 group-hover:bg-amber-600 text-amber-800 group-hover:text-white text-xs font-bold transition">+ Add</span>`
+                ? `<span class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 text-[10px] font-bold">Out</span>`
+                : `<span class="px-2.5 py-1 rounded-lg ${inCartQty > 0 ? 'bg-amber-600 text-white' : 'bg-amber-50 group-hover:bg-amber-600 text-amber-800 group-hover:text-white'} text-xs font-extrabold transition">+ Add</span>`
               }
             </div>
           </div>
@@ -2177,24 +2290,14 @@
     }
 
     function renderOrderCart() {
-      // Update Customer Rate Tier Toggle UI
-      const badgeEl = document.getElementById('customer-tier-badge');
-      if (uiState.customerTier === 'Guest') {
-        badgeEl.textContent = 'Guest / New Rate Active';
-        badgeEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300';
-      } else {
-        badgeEl.textContent = 'Regular Rate Active';
-        badgeEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
-      }
-
       document.querySelectorAll('.ctier-btn').forEach(btn => {
         const isSelected = btn.dataset.ctier === uiState.customerTier;
         if (isSelected) {
           btn.className = btn.dataset.ctier === 'Guest'
-            ? 'ctier-btn active flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-xs font-bold bg-amber-600 text-white shadow-sm transition cursor-pointer'
-            : 'ctier-btn active flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow-sm transition cursor-pointer';
+            ? 'ctier-btn active flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg text-xs font-bold bg-amber-600 text-white shadow-2xs transition cursor-pointer'
+            : 'ctier-btn active flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow-2xs transition cursor-pointer';
         } else {
-          btn.className = 'ctier-btn flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer';
+          btn.className = 'ctier-btn flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer';
         }
       });
 
@@ -2209,36 +2312,63 @@
         cItem.price = getItemTierPrice(cItem, uiState.customerTier);
       });
 
+      // Update Live Selected Items Count Badge & Footer Label
+      const totalQty = uiState.cart.reduce((sum, i) => sum + i.qty, 0);
+      const countBadge = document.getElementById('cart-items-count-badge');
+      if (countBadge) {
+        countBadge.textContent = uiState.cart.length === 0
+          ? '0 Items'
+          : `${uiState.cart.length} ${uiState.cart.length === 1 ? 'Item' : 'Items'} • ${totalQty} Qty`;
+      }
+      const footerQtyLabel = document.getElementById('total-qty-footer-label');
+      if (footerQtyLabel) {
+        footerQtyLabel.textContent = uiState.cart.length === 0
+          ? 'Ready for next order'
+          : `${uiState.cart.length} ${uiState.cart.length === 1 ? 'dish' : 'dishes'} (${totalQty} total qty)`;
+      }
+
       const container = document.getElementById('cart-items-container');
       if (uiState.cart.length === 0) {
         container.innerHTML = `
-          <div class="py-10 text-center text-slate-400 space-y-1.5">
-            <i data-lucide="shopping-bag" class="w-8 h-8 mx-auto text-slate-300"></i>
-            <div class="text-xs font-semibold text-slate-500">Order ticket is empty</div>
-            <div class="text-[11px]">Select dishes from the menu to start billing</div>
+          <div class="py-14 text-center text-slate-400 space-y-2">
+            <i data-lucide="shopping-bag" class="w-10 h-10 mx-auto text-slate-300"></i>
+            <div class="text-sm font-bold text-slate-600">No dishes selected yet</div>
+            <div class="text-xs text-slate-400">Tap any dish card or press Enter in search to add</div>
           </div>
         `;
       } else {
-        container.innerHTML = uiState.cart.map((item, idx) => `
-          <div class="py-2.5 space-y-1.5">
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex-1 min-w-0">
-                <div class="text-xs font-bold text-slate-900 truncate">${item.name}</div>
-                <div class="text-[11px] text-slate-500 tabular-nums">${formatINR(item.price)} × ${item.qty}</div>
+        container.innerHTML = uiState.cart.map((item, idx) => {
+          const hasNote = Boolean(item.note && item.note.trim());
+          const showNoteInput = hasNote || Boolean(uiState.expandedNoteIndices[idx]);
+          return `
+            <div class="py-3 px-0.5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex-1 min-w-0">
+                  <div class="text-sm sm:text-[15px] font-bold text-slate-900 leading-snug">${idx + 1}. ${item.name}</div>
+                  <div class="flex items-center gap-2 mt-0.5">
+                    <span class="text-xs font-semibold text-slate-500 tabular-nums">${formatINR(item.price)} each</span>
+                    <button type="button" onclick="toggleCartItemNote(${idx})" class="text-[11px] font-bold text-amber-700 hover:text-amber-900 underline cursor-pointer">
+                      ${showNoteInput ? 'Hide note' : '+ Note'}
+                    </button>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" onclick="updateCartQty(${idx}, -1)" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-900 font-extrabold text-base flex items-center justify-center cursor-pointer transition">-</button>
+                  <input type="number" min="1" value="${item.qty}" onchange="setCartQtyDirect(${idx}, this.value)" class="w-11 h-8 text-center text-sm font-extrabold text-slate-900 border-2 border-slate-200 rounded-xl tabular-nums focus:outline-none focus:border-amber-500" />
+                  <button type="button" onclick="updateCartQty(${idx}, 1)" class="w-8 h-8 rounded-xl bg-amber-100 hover:bg-amber-200 active:bg-amber-300 text-amber-950 font-extrabold text-base flex items-center justify-center cursor-pointer transition">+</button>
+                  <span class="w-20 text-right text-sm sm:text-[15px] font-extrabold text-slate-900 tabular-nums">${formatINR(item.price * item.qty)}</span>
+                  <button type="button" onclick="removeCartItem(${idx})" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer transition" title="Remove Item">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                  </button>
+                </div>
               </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" onclick="updateCartQty(${idx}, -1)" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center cursor-pointer">-</button>
-                <input type="number" min="1" value="${item.qty}" onchange="setCartQtyDirect(${idx}, this.value)" class="w-9 text-center text-xs font-extrabold text-slate-900 border border-slate-200 rounded-lg py-0.5 tabular-nums" />
-                <button type="button" onclick="updateCartQty(${idx}, 1)" class="w-6 h-6 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center cursor-pointer">+</button>
-                <span class="w-16 text-right text-xs font-extrabold text-slate-900 tabular-nums">${formatINR(item.price * item.qty)}</span>
-                <button type="button" onclick="removeCartItem(${idx})" class="p-1 text-slate-400 hover:text-rose-600 cursor-pointer" title="Remove">
-                  <i data-lucide="x" class="w-3.5 h-3.5"></i>
-                </button>
-              </div>
+              ${showNoteInput ? `
+                <input type="text" value="${item.note || ''}" oninput="updateCartNote(${idx}, this.value)" placeholder="Kitchen instruction (e.g. less spicy, extra chutney)..." class="w-full px-3 py-1.5 bg-amber-50/50 border border-amber-200 rounded-lg text-xs text-slate-800 focus:outline-none focus:border-amber-500" />
+              ` : ''}
             </div>
-            <input type="text" value="${item.note || ''}" oninput="updateCartNote(${idx}, this.value)" placeholder="Kitchen note (e.g., less spicy, extra chutney)..." class="w-full px-2.5 py-1 bg-slate-50 border border-slate-200 rounded-lg text-[11px] text-slate-700 focus:outline-none focus:border-amber-400" />
-          </div>
-        `).join('');
+          `;
+        }).join('');
       }
 
       const totals = calculateOrderTotals();
@@ -2263,14 +2393,23 @@
 
       const gstRows = document.getElementById('summary-gst-rows');
       const gstBadge = document.getElementById('gst-status-badge');
+      const extrasPill = document.getElementById('bill-extras-summary-pill');
       if (uiState.applyGst) {
         gstRows.classList.remove('hidden');
         gstBadge.textContent = '5% ON';
-        gstBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200';
+        gstBadge.className = 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-center';
       } else {
         gstRows.classList.add('hidden');
         gstBadge.textContent = 'OFF';
-        gstBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-500 border border-slate-200';
+        gstBadge.className = 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 border border-slate-200 text-center';
+      }
+
+      if (extrasPill) {
+        const parts = [];
+        if (totals.discount > 0) parts.push(`Disc -${formatINR(totals.discount)}`);
+        if (totals.packing > 0) parts.push(`Pack +₹${totals.packing}`);
+        parts.push(uiState.applyGst ? 'GST 5% ON' : 'No GST');
+        extrasPill.textContent = parts.join(' • ');
       }
 
       document.getElementById('summary-sgst').textContent = formatINR(totals.sgst);
@@ -2284,10 +2423,84 @@
       const activeStaff = DB.staff.find(s => s.id === DB.activeStaffId);
       const isClosed = activeStaff && activeStaff.status === 'Handed Over';
       document.getElementById('btn-complete-sale').disabled = isClosed || uiState.cart.length === 0;
+      const printPendingBtn = document.getElementById('btn-print-pending-bill');
+      if (printPendingBtn) printPendingBtn.disabled = isClosed || uiState.cart.length === 0;
       document.getElementById('btn-print-kot').disabled = isClosed || uiState.cart.length === 0;
 
+      renderPendingBillsSidebar();
       lucide.createIcons();
     }
+
+    function renderPendingBillsSidebar() {
+      const listEl = document.getElementById('pending-bills-list');
+      const badgeEl = document.getElementById('pending-bills-count-badge');
+      if (!listEl || !badgeEl) return;
+
+      const pending = DB.pendingBills || [];
+      const activeUnpaidCount = pending.filter(pb => !pb.isVoided).length;
+      badgeEl.textContent = `${activeUnpaidCount} Unpaid`;
+
+      if (pending.length === 0) {
+        listEl.innerHTML = `
+          <div class="py-3 px-2 text-center text-[11px] text-amber-900/70">
+            No unpaid printed bills. Click <strong>1. Print Bill [F8]</strong> to hand bill to customer & continue next order.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = pending.map(pb => {
+        const itemsSummary = pb.items.map(i => `${i.qty}× ${i.name}`).join(', ');
+        if (pb.isVoided) {
+          return `
+            <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-2.5 flex items-center justify-between gap-2 opacity-80">
+              <div class="min-w-0 flex-1 line-through text-rose-800/80">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-extrabold tabular-nums">${pb.id}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 text-[10px] font-bold">${pb.diningRef}</span>
+                  <span class="text-[10px] tabular-nums">${pb.printedAt}</span>
+                </div>
+                <div class="text-[11px] truncate mt-0.5" title="${itemsSummary}">${itemsSummary}</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="text-xs font-bold text-rose-700 line-through tabular-nums">${formatINR(pb.total)}</span>
+                <span class="px-2 py-0.5 rounded-md bg-rose-600 text-white text-[10px] font-extrabold uppercase tracking-wider">VOIDED</span>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="bg-white border border-amber-300 rounded-xl p-2.5 shadow-2xs flex items-center justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-extrabold text-slate-900 tabular-nums">${pb.id}</span>
+                <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold">${pb.diningRef}</span>
+                <span class="text-[10px] text-slate-400 tabular-nums">${pb.printedAt}</span>
+              </div>
+              <div class="text-[11px] text-slate-600 truncate mt-0.5" title="${itemsSummary}">${itemsSummary}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="text-xs sm:text-sm font-extrabold text-slate-900 tabular-nums mr-1">${formatINR(pb.total)}</span>
+              <button type="button" onclick="reprintPendingBill('${pb.id}')" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer" title="Reprint Customer Bill">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+              </button>
+              <button type="button" onclick="openSettlePendingModal('${pb.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-2xs cursor-pointer">
+                Settle
+              </button>
+              <button type="button" onclick="cancelPendingBill('${pb.id}')" class="p-1 rounded-lg text-slate-400 hover:text-rose-600 cursor-pointer" title="Void / Strike Unpaid Bill">
+                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.toggleCartItemNote = function(idx) {
+      uiState.expandedNoteIndices[idx] = !uiState.expandedNoteIndices[idx];
+      renderOrderCart();
+    };
 
     function syncSplitInputs(grandTotal) {
       const cash = parseFloat(document.getElementById('split-cash-input').value) || 0;
@@ -2331,7 +2544,6 @@
         dateBadge.textContent = formatDisplayDate(uiState.collectionDateFilter);
       }
 
-      // Highlight active preset button
       document.querySelectorAll('.col-date-preset-btn').forEach(btn => {
         const preset = btn.dataset.colDatePreset;
         const isActive =
@@ -2446,7 +2658,6 @@
         </tr>
       `;
 
-      // Update KPI Cards
       document.getElementById('kpi-total-revenue').textContent = formatINR(sumSales);
       document.getElementById('kpi-revenue-sub').textContent = `${dateBadge.textContent} • ${selectedShift === 'All' ? 'All Shifts' : selectedShift}`;
       document.getElementById('kpi-cash-collected').textContent = formatINR(sumCash);
@@ -2457,295 +2668,6 @@
       document.getElementById('kpi-avg-ticket').textContent = `Avg Bill Value: ${formatINR(sumBills > 0 ? sumSales / sumBills : 0)}`;
 
       lucide.createIcons();
-    }
-
-    // -------------------------------------------------------------------------
-    // 10. TAB 5: BILL HISTORY & MONTHLY RECORDS ARCHIVE
-    // -------------------------------------------------------------------------
-    function getFilteredAuditBills() {
-      const shiftSelect = document.getElementById('audit-filter-shift');
-      const staffSelect = document.getElementById('audit-filter-staff');
-      const curShift = shiftSelect.value || 'All';
-      const curStaff = staffSelect.value || 'All';
-
-      const search = document.getElementById('audit-search').value.toLowerCase().trim();
-      const ctierFilter = document.getElementById('audit-filter-ctier').value;
-      const pmodeFilter = document.getElementById('audit-filter-pmode').value;
-      const monthFilter = uiState.auditMonthFilter;
-      const dateFrom = uiState.auditDateFrom;
-      const dateTo = uiState.auditDateTo;
-
-      return DB.bills.filter(bill => {
-        const staff = DB.staff.find(s => s.id === bill.staffId);
-        const staffDisplay = staff ? staff.name : (bill.staffNameSnapshot || bill.staffId);
-        const itemsText = bill.items.map(i => i.name).join(', ').toLowerCase();
-        const billTier = bill.customerTier || 'Regular';
-        const billDate = bill.date || getLocalISODate(0);
-        const billMonth = bill.month || billDate.slice(0, 7);
-
-        const matchMonth = monthFilter === 'All' || billMonth === monthFilter;
-        const matchDateFrom = !dateFrom || billDate >= dateFrom;
-        const matchDateTo = !dateTo || billDate <= dateTo;
-        const matchShift = curShift === 'All' || bill.shift === curShift;
-        const matchStaff = curStaff === 'All' || bill.staffId === curStaff;
-        const matchCtier = ctierFilter === 'All' || billTier === ctierFilter;
-        const matchPmode = pmodeFilter === 'All' || bill.paymentMode === pmodeFilter;
-        const matchSearch = !search ||
-          bill.id.toLowerCase().includes(search) ||
-          billDate.includes(search) ||
-          bill.diningRef.toLowerCase().includes(search) ||
-          itemsText.includes(search) ||
-          staffDisplay.toLowerCase().includes(search);
-
-        return matchMonth && matchDateFrom && matchDateTo && matchShift && matchStaff && matchCtier && matchPmode && matchSearch;
-      });
-    }
-
-    function renderAuditLogTab() {
-      // Populate Month Dropdown dynamically from saved bills + current & previous month
-      const monthSelect = document.getElementById('audit-filter-month');
-      const todayIso = getLocalISODate(0);
-      const curMonth = todayIso.slice(0, 7);
-      const prevMonth = getMonthOffsetISO(1, 1).slice(0, 7);
-
-      const distinctMonths = Array.from(new Set([
-        curMonth,
-        prevMonth,
-        ...DB.bills.map(b => b.month || (b.date ? b.date.slice(0, 7) : curMonth))
-      ])).sort().reverse();
-
-      monthSelect.innerHTML = `<option value="All">All Months (Complete Archive)</option>` +
-        distinctMonths.map(ym => {
-          const suffix = ym === curMonth ? ' (Current Month)' : ym === prevMonth ? ' (Previous Month)' : '';
-          return `<option value="${ym}">${formatMonthLabel(ym)}${suffix}</option>`;
-        }).join('');
-      monthSelect.value = uiState.auditMonthFilter;
-
-      document.getElementById('audit-date-from').value = uiState.auditDateFrom || '';
-      document.getElementById('audit-date-to').value = uiState.auditDateTo || '';
-
-      // Update Period Badge
-      const periodBadge = document.getElementById('audit-period-badge');
-      if (uiState.auditDateFrom && uiState.auditDateTo && uiState.auditDateFrom === uiState.auditDateTo) {
-        periodBadge.textContent = `Date: ${formatDisplayDate(uiState.auditDateFrom)}`;
-      } else if (uiState.auditDateFrom || uiState.auditDateTo) {
-        periodBadge.textContent = `${uiState.auditDateFrom ? formatDisplayDate(uiState.auditDateFrom) : 'Start'} → ${uiState.auditDateTo ? formatDisplayDate(uiState.auditDateTo) : 'Today'}`;
-      } else if (uiState.auditMonthFilter !== 'All') {
-        periodBadge.textContent = formatMonthLabel(uiState.auditMonthFilter);
-      } else {
-        periodBadge.textContent = 'All Months Archive';
-      }
-
-      const shiftSelect = document.getElementById('audit-filter-shift');
-      const staffSelect = document.getElementById('audit-filter-staff');
-      const curShift = shiftSelect.value || 'All';
-      const curStaff = staffSelect.value || 'All';
-
-      shiftSelect.innerHTML = `<option value="All">All Shifts</option>` +
-        DB.shifts.map(sh => `<option value="${sh.id}">${sh.label}</option>`).join('');
-      shiftSelect.value = curShift;
-
-      staffSelect.innerHTML = `<option value="All">All Employees</option>` +
-        DB.staff.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
-      staffSelect.value = curStaff;
-
-      const filtered = getFilteredAuditBills();
-
-      // Calculate Period KPIs
-      let totalRev = 0;
-      let totalCash = 0;
-      let totalUpi = 0;
-      let totalCard = 0;
-      let regCount = 0;
-      let guestCount = 0;
-
-      const dailyMap = {};
-
-      filtered.forEach(bill => {
-        totalRev += bill.total;
-        if ((bill.customerTier || 'Regular') === 'Guest') guestCount++;
-        else regCount++;
-
-        let bCash = 0, bUpi = 0, bCard = 0;
-        if (bill.paymentMode === 'Cash') bCash = bill.total;
-        else if (bill.paymentMode === 'UPI') bUpi = bill.total;
-        else if (bill.paymentMode === 'Card') bCard = bill.total;
-        else if (bill.paymentMode === 'Split') {
-          bCash = bill.splitCash || 0;
-          bUpi = bill.splitUpi || 0;
-        }
-
-        totalCash += bCash;
-        totalUpi += bUpi;
-        totalCard += bCard;
-
-        const dKey = bill.date || todayIso;
-        if (!dailyMap[dKey]) {
-          dailyMap[dKey] = { date: dKey, count: 0, cash: 0, upi: 0, card: 0, total: 0 };
-        }
-        dailyMap[dKey].count += 1;
-        dailyMap[dKey].cash += bCash;
-        dailyMap[dKey].upi += bUpi;
-        dailyMap[dKey].card += bCard;
-        dailyMap[dKey].total += bill.total;
-      });
-
-      document.getElementById('audit-kpi-revenue').textContent = formatINR(totalRev);
-      document.getElementById('audit-kpi-bills-sub').textContent = `${filtered.length} settled bills`;
-      document.getElementById('audit-kpi-cash').textContent = formatINR(totalCash);
-      const cashPct = totalRev > 0 ? Math.round((totalCash / totalRev) * 100) : 0;
-      document.getElementById('audit-kpi-cash-share').textContent = `${cashPct}% of period sales`;
-      document.getElementById('audit-kpi-digital').textContent = formatINR(totalUpi + totalCard);
-      document.getElementById('audit-kpi-digital-sub').textContent = `UPI: ${formatINR(totalUpi)} • Card: ${formatINR(totalCard)}`;
-      document.getElementById('audit-kpi-tier-counts').textContent = `${regCount} Regular • ${guestCount} Guest`;
-      document.getElementById('audit-kpi-avg-bill').textContent = `Avg Bill: ${formatINR(filtered.length > 0 ? totalRev / filtered.length : 0)}`;
-
-      // Render Day-by-Day Summary Table
-      const dailyRows = Object.values(dailyMap).sort((a, b) => b.date.localeCompare(a.date));
-      const dailyTbody = document.getElementById('daily-summary-tbody');
-      if (dailyRows.length === 0) {
-        dailyTbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">No daily records for selected period.</td></tr>`;
-      } else {
-        dailyTbody.innerHTML = dailyRows.map(day => `
-          <tr onclick="filterAuditBySingleDate('${day.date}')" class="hover:bg-amber-50/70 transition cursor-pointer">
-            <td class="py-2.5 px-4 font-bold text-slate-900 tabular-nums">
-              ${formatDisplayDate(day.date)}
-              ${day.date === todayIso ? '<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">Today</span>' : ''}
-            </td>
-            <td class="py-2.5 px-3 text-center font-bold text-slate-700 tabular-nums">${day.count}</td>
-            <td class="py-2.5 px-3 text-right font-semibold text-emerald-700 tabular-nums">${formatINR(day.cash)}</td>
-            <td class="py-2.5 px-3 text-right font-semibold text-purple-700 tabular-nums">${formatINR(day.upi)}</td>
-            <td class="py-2.5 px-3 text-right font-semibold text-blue-700 tabular-nums">${formatINR(day.card)}</td>
-            <td class="py-2.5 px-3 text-right font-extrabold text-slate-900 tabular-nums">${formatINR(day.total)}</td>
-            <td class="py-2.5 px-4 text-right">
-              <span class="text-[11px] font-bold text-amber-700 underline">View Day</span>
-            </td>
-          </tr>
-        `).join('');
-      }
-
-      document.getElementById('audit-table-count-label').textContent = `Showing ${filtered.length} bills`;
-
-      const tbody = document.getElementById('audit-log-tbody');
-      if (filtered.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="8" class="py-10 text-center text-slate-500 text-xs">
-              No bills match the selected month, date range, or search criteria.
-            </td>
-          </tr>
-        `;
-        return;
-      }
-
-      tbody.innerHTML = filtered.slice().reverse().map(bill => {
-        const staff = DB.staff.find(s => s.id === bill.staffId);
-        const staffDisplay = staff ? staff.name : (bill.staffNameSnapshot || bill.staffId);
-        const itemsSummary = bill.items.map(i => `${i.qty}× ${i.name}`).join(', ');
-        const billTier = bill.customerTier || 'Regular';
-        const tierBadge = billTier === 'Guest'
-          ? `<span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300">Guest</span>`
-          : `<span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Regular</span>`;
-
-        const pmodeBadge =
-          bill.paymentMode === 'Cash' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
-          bill.paymentMode === 'UPI' ? 'bg-purple-50 text-purple-700 border-purple-200' :
-          bill.paymentMode === 'Card' ? 'bg-blue-50 text-blue-700 border-blue-200' :
-          'bg-amber-50 text-amber-800 border-amber-200';
-
-        const pmodeText = bill.paymentMode === 'Split'
-          ? `Split (₹${bill.splitCash} Cash + ₹${bill.splitUpi} UPI)`
-          : bill.paymentMode;
-
-        return `
-          <tr class="hover:bg-slate-50 transition">
-            <td class="py-3 px-4 tabular-nums">
-              <div class="font-extrabold text-slate-900">${bill.id}</div>
-              <div class="text-[11px] font-semibold text-slate-500">${formatDisplayDate(bill.date || todayIso)}</div>
-            </td>
-            <td class="py-3 px-3 text-slate-600 tabular-nums">
-              <span class="font-semibold text-slate-800">${bill.time}</span>
-              <span class="ml-1.5 px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-medium">${bill.shift}</span>
-            </td>
-            <td class="py-3 px-3">
-              <div class="flex items-center gap-1.5">
-                ${tierBadge}
-                <span class="font-bold text-slate-800">${bill.diningMode}</span>
-              </div>
-              <span class="block text-[11px] text-slate-500 mt-0.5">${bill.diningRef}</span>
-            </td>
-            <td class="py-3 px-3 text-slate-700 max-w-[240px] truncate" title="${itemsSummary}">${itemsSummary}</td>
-            <td class="py-3 px-3 font-semibold text-slate-800">${staffDisplay}</td>
-            <td class="py-3 px-3">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${pmodeBadge}">${pmodeText}</span>
-            </td>
-            <td class="py-3 px-3 text-right font-extrabold text-slate-900 tabular-nums">${formatINR(bill.total)}</td>
-            <td class="py-3 px-4 text-right">
-              <div class="inline-flex items-center gap-2">
-                <button type="button" onclick="openBillReceipt('${bill.id}')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-bold text-amber-800 cursor-pointer">
-                  Print / View
-                </button>
-                <button type="button" onclick="voidDeleteBill('${bill.id}')" class="p-1 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white transition cursor-pointer" title="Void / Delete Mistaken Bill">
-                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                </button>
-              </div>
-            </td>
-          </tr>
-        `;
-      }).join('');
-
-      lucide.createIcons();
-    }
-
-    window.filterAuditBySingleDate = function(isoDate) {
-      uiState.auditMonthFilter = 'All';
-      uiState.auditDateFrom = isoDate;
-      uiState.auditDateTo = isoDate;
-      renderAuditLogTab();
-      showToast('Filtered by Date', `Showing bills for ${formatDisplayDate(isoDate)}.`, 'success');
-    };
-
-    function exportFilteredBillsCSV() {
-      const filtered = getFilteredAuditBills();
-      if (filtered.length === 0) {
-        showToast('No Records', 'No bills available in current filter to export.', 'warning');
-        return;
-      }
-
-      const headers = ['Bill No', 'Date', 'Month', 'Time', 'Shift', 'Cashier', 'Customer Tier', 'Dining Mode', 'Table/Ref', 'Items', 'Subtotal', 'Discount', 'Packing', 'SGST', 'CGST', 'Grand Total', 'Payment Mode'];
-      const rows = filtered.map(b => {
-        const staff = DB.staff.find(s => s.id === b.staffId);
-        const staffName = staff ? staff.name : (b.staffNameSnapshot || b.staffId);
-        const itemsStr = b.items.map(i => `${i.qty}x ${i.name}`).join('; ');
-        return [
-          b.id,
-          b.date || '',
-          b.month || '',
-          b.time,
-          b.shift,
-          `"${staffName}"`,
-          b.customerTier || 'Regular',
-          `"${b.diningMode}"`,
-          `"${b.diningRef}"`,
-          `"${itemsStr}"`,
-          (b.subtotal || 0).toFixed(2),
-          (b.discount || 0).toFixed(2),
-          (b.packingCharge || 0).toFixed(2),
-          (b.sgst || 0).toFixed(2),
-          (b.cgst || 0).toFixed(2),
-          (b.total || 0).toFixed(2),
-          b.paymentMode
-        ].join(',');
-      });
-
-      const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows].join('\n');
-      const link = document.createElement('a');
-      link.setAttribute('href', encodeURI(csvContent));
-      link.setAttribute('download', `SKM_AC_Restaurant_Bills_${uiState.auditMonthFilter || 'Archive'}_${getLocalISODate(0)}.csv`);
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      showToast('Bills CSV Exported', `${filtered.length} bill records exported successfully.`, 'success');
     }
 
     // -------------------------------------------------------------------------
@@ -2945,7 +2867,6 @@
 
       document.getElementById('staff-directory-count').textContent = `${DB.staff.length} Employees`;
 
-      // Render Shift Timings Editor
       const shiftList = document.getElementById('shift-config-list');
       shiftList.innerHTML = DB.shifts.map((sh, idx) => `
         <div class="p-2.5 bg-slate-50 border border-slate-200 rounded-xl grid grid-cols-12 gap-2 items-center">
@@ -2960,10 +2881,9 @@
         </div>
       `).join('');
 
-      // Render Employees Table
       const tbody = document.getElementById('manage-staff-tbody');
       tbody.innerHTML = DB.staff.map(staff => {
-        const m = getStaffMetrics(staff.id, 'All');
+        const m = getStaffMetrics(staff.id, 'All', '');
         return `
           <tr class="hover:bg-slate-50 transition">
             <td class="py-3 px-4">
@@ -3079,21 +2999,318 @@
     };
 
     // -------------------------------------------------------------------------
-    // 10. TAB 5: BILL HISTORY & AUDIT LOG (VIEW / REPRINT / VOID BILL)
+    // 10. TAB 5: BILL HISTORY & MONTHLY RECORDS ARCHIVE
     // -------------------------------------------------------------------------
+    function getFilteredAuditBills() {
+      const shiftSelect = document.getElementById('audit-filter-shift');
+      const staffSelect = document.getElementById('audit-filter-staff');
+      const curShift = shiftSelect.value || 'All';
+      const curStaff = staffSelect.value || 'All';
+
+      const search = document.getElementById('audit-search').value.toLowerCase().trim();
+      const ctierFilter = document.getElementById('audit-filter-ctier').value;
+      const pmodeFilter = document.getElementById('audit-filter-pmode').value;
+      const monthFilter = uiState.auditMonthFilter;
+      const dateFrom = uiState.auditDateFrom;
+      const dateTo = uiState.auditDateTo;
+
+      return DB.bills.filter(bill => {
+        const staff = DB.staff.find(s => s.id === bill.staffId);
+        const staffDisplay = staff ? staff.name : (bill.staffNameSnapshot || bill.staffId);
+        const itemsText = bill.items.map(i => i.name).join(', ').toLowerCase();
+        const billTier = bill.customerTier || 'Regular';
+        const billDate = bill.date || getLocalISODate(0);
+        const billMonth = bill.month || billDate.slice(0, 7);
+
+        const matchMonth = monthFilter === 'All' || billMonth === monthFilter;
+        const matchDateFrom = !dateFrom || billDate >= dateFrom;
+        const matchDateTo = !dateTo || billDate <= dateTo;
+        const matchShift = curShift === 'All' || bill.shift === curShift;
+        const matchStaff = curStaff === 'All' || bill.staffId === curStaff;
+        const matchCtier = ctierFilter === 'All' || billTier === ctierFilter;
+        const matchPmode = pmodeFilter === 'All' || bill.paymentMode === pmodeFilter;
+        const matchSearch = !search ||
+          bill.id.toLowerCase().includes(search) ||
+          billDate.includes(search) ||
+          bill.diningRef.toLowerCase().includes(search) ||
+          itemsText.includes(search) ||
+          staffDisplay.toLowerCase().includes(search);
+
+        return matchMonth && matchDateFrom && matchDateTo && matchShift && matchStaff && matchCtier && matchPmode && matchSearch;
+      });
+    }
+
+    function renderAuditLogTab() {
+      const monthSelect = document.getElementById('audit-filter-month');
+      const todayIso = getLocalISODate(0);
+      const curMonth = todayIso.slice(0, 7);
+      const prevMonth = getMonthOffsetISO(1, 1).slice(0, 7);
+
+      const distinctMonths = Array.from(new Set([
+        curMonth,
+        prevMonth,
+        ...DB.bills.map(b => b.month || (b.date ? b.date.slice(0, 7) : curMonth))
+      ])).sort().reverse();
+
+      monthSelect.innerHTML = `<option value="All">All Months (Complete Archive)</option>` +
+        distinctMonths.map(ym => {
+          const suffix = ym === curMonth ? ' (Current Month)' : ym === prevMonth ? ' (Previous Month)' : '';
+          return `<option value="${ym}">${formatMonthLabel(ym)}${suffix}</option>`;
+        }).join('');
+      monthSelect.value = uiState.auditMonthFilter;
+
+      document.getElementById('audit-date-from').value = uiState.auditDateFrom || '';
+      document.getElementById('audit-date-to').value = uiState.auditDateTo || '';
+
+      const periodBadge = document.getElementById('audit-period-badge');
+      if (uiState.auditDateFrom && uiState.auditDateTo && uiState.auditDateFrom === uiState.auditDateTo) {
+        periodBadge.textContent = `Date: ${formatDisplayDate(uiState.auditDateFrom)}`;
+      } else if (uiState.auditDateFrom || uiState.auditDateTo) {
+        periodBadge.textContent = `${uiState.auditDateFrom ? formatDisplayDate(uiState.auditDateFrom) : 'Start'} → ${uiState.auditDateTo ? formatDisplayDate(uiState.auditDateTo) : 'Today'}`;
+      } else if (uiState.auditMonthFilter !== 'All') {
+        periodBadge.textContent = formatMonthLabel(uiState.auditMonthFilter);
+      } else {
+        periodBadge.textContent = 'All Months Archive';
+      }
+
+      const shiftSelect = document.getElementById('audit-filter-shift');
+      const staffSelect = document.getElementById('audit-filter-staff');
+      const curShift = shiftSelect.value || 'All';
+      const curStaff = staffSelect.value || 'All';
+
+      shiftSelect.innerHTML = `<option value="All">All Shifts</option>` +
+        DB.shifts.map(sh => `<option value="${sh.id}">${sh.label}</option>`).join('');
+      shiftSelect.value = curShift;
+
+      staffSelect.innerHTML = `<option value="All">All Employees</option>` +
+        DB.staff.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+      staffSelect.value = curStaff;
+
+      const filtered = getFilteredAuditBills();
+
+      let totalRev = 0;
+      let totalCash = 0;
+      let totalUpi = 0;
+      let totalCard = 0;
+      let regCount = 0;
+      let guestCount = 0;
+
+      const dailyMap = {};
+      let activeBillsCount = 0;
+
+      filtered.forEach(bill => {
+        if (bill.isVoided) return;
+        activeBillsCount++;
+        totalRev += bill.total;
+        if ((bill.customerTier || 'Regular') === 'Guest') guestCount++;
+        else regCount++;
+
+        let bCash = 0, bUpi = 0, bCard = 0;
+        if (bill.paymentMode === 'Cash') bCash = bill.total;
+        else if (bill.paymentMode === 'UPI') bUpi = bill.total;
+        else if (bill.paymentMode === 'Card') bCard = bill.total;
+        else if (bill.paymentMode === 'Split') {
+          bCash = bill.splitCash || 0;
+          bUpi = bill.splitUpi || 0;
+        }
+
+        totalCash += bCash;
+        totalUpi += bUpi;
+        totalCard += bCard;
+
+        const dKey = bill.date || todayIso;
+        if (!dailyMap[dKey]) {
+          dailyMap[dKey] = { date: dKey, count: 0, cash: 0, upi: 0, card: 0, total: 0 };
+        }
+        dailyMap[dKey].count += 1;
+        dailyMap[dKey].cash += bCash;
+        dailyMap[dKey].upi += bUpi;
+        dailyMap[dKey].card += bCard;
+        dailyMap[dKey].total += bill.total;
+      });
+
+      const voidedCount = filtered.length - activeBillsCount;
+      document.getElementById('audit-kpi-revenue').textContent = formatINR(totalRev);
+      document.getElementById('audit-kpi-bills-sub').textContent = `${activeBillsCount} settled bills${voidedCount > 0 ? ` (${voidedCount} voided)` : ''}`;
+      document.getElementById('audit-kpi-cash').textContent = formatINR(totalCash);
+      const cashPct = totalRev > 0 ? Math.round((totalCash / totalRev) * 100) : 0;
+      document.getElementById('audit-kpi-cash-share').textContent = `${cashPct}% of period sales`;
+      document.getElementById('audit-kpi-digital').textContent = formatINR(totalUpi + totalCard);
+      document.getElementById('audit-kpi-digital-sub').textContent = `UPI: ${formatINR(totalUpi)} • Card: ${formatINR(totalCard)}`;
+      document.getElementById('audit-kpi-tier-counts').textContent = `${regCount} Regular • ${guestCount} Guest`;
+      document.getElementById('audit-kpi-avg-bill').textContent = `Avg Bill: ${formatINR(activeBillsCount > 0 ? totalRev / activeBillsCount : 0)}`;
+
+      // Render Day-by-Day Summary Table
+      const dailyRows = Object.values(dailyMap).sort((a, b) => b.date.localeCompare(a.date));
+      const dailyTbody = document.getElementById('daily-summary-tbody');
+      if (dailyRows.length === 0) {
+        dailyTbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">No daily records for selected period.</td></tr>`;
+      } else {
+        dailyTbody.innerHTML = dailyRows.map(day => `
+          <tr onclick="filterAuditBySingleDate('${day.date}')" class="hover:bg-amber-50/70 transition cursor-pointer">
+            <td class="py-2.5 px-4 font-bold text-slate-900 tabular-nums">
+              ${formatDisplayDate(day.date)}
+              ${day.date === todayIso ? '<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">Today</span>' : ''}
+            </td>
+            <td class="py-2.5 px-3 text-center font-bold text-slate-700 tabular-nums">${day.count}</td>
+            <td class="py-2.5 px-3 text-right font-semibold text-emerald-700 tabular-nums">${formatINR(day.cash)}</td>
+            <td class="py-2.5 px-3 text-right font-semibold text-purple-700 tabular-nums">${formatINR(day.upi)}</td>
+            <td class="py-2.5 px-3 text-right font-semibold text-blue-700 tabular-nums">${formatINR(day.card)}</td>
+            <td class="py-2.5 px-3 text-right font-extrabold text-slate-900 tabular-nums">${formatINR(day.total)}</td>
+            <td class="py-2.5 px-4 text-right">
+              <span class="text-[11px] font-bold text-amber-700 underline">View Day</span>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      document.getElementById('audit-table-count-label').textContent = `Showing ${filtered.length} bills`;
+
+      const tbody = document.getElementById('audit-log-tbody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="py-10 text-center text-slate-500 text-xs">
+              No bills match the selected month, date range, or search criteria.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.slice().reverse().map(bill => {
+        const staff = DB.staff.find(s => s.id === bill.staffId);
+        const staffDisplay = staff ? staff.name : (bill.staffNameSnapshot || bill.staffId);
+        const itemsSummary = bill.items.map(i => `${i.qty}× ${i.name}`).join(', ');
+        const billTier = bill.customerTier || 'Regular';
+        const isVoid = Boolean(bill.isVoided);
+        const strikeClass = isVoid ? 'line-through text-rose-700/80' : '';
+
+        const tierBadge = billTier === 'Guest'
+          ? `<span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300">Guest</span>`
+          : `<span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Regular</span>`;
+
+        const pmodeBadge = isVoid
+          ? 'bg-rose-100 text-rose-800 border-rose-300'
+          : bill.paymentMode === 'Cash' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
+          bill.paymentMode === 'UPI' ? 'bg-purple-50 text-purple-700 border-purple-200' :
+          bill.paymentMode === 'Card' ? 'bg-blue-50 text-blue-700 border-blue-200' :
+          'bg-amber-50 text-amber-800 border-amber-200';
+
+        const pmodeText = isVoid
+          ? `VOIDED (${bill.voidedAt || 'Cancelled'})`
+          : bill.paymentMode === 'Split'
+          ? `Split (₹${bill.splitCash} Cash + ₹${bill.splitUpi} UPI)`
+          : bill.paymentMode;
+
+        return `
+          <tr class="${isVoid ? 'bg-rose-50/50 hover:bg-rose-50/80' : 'hover:bg-slate-50'} transition">
+            <td class="py-3 px-4 tabular-nums ${strikeClass}">
+              <div class="font-extrabold ${isVoid ? 'text-rose-800' : 'text-slate-900'}">${bill.id}</div>
+              <div class="text-[11px] font-semibold ${isVoid ? 'text-rose-600' : 'text-slate-500'}">${formatDisplayDate(bill.date || todayIso)}</div>
+            </td>
+            <td class="py-3 px-3 text-slate-600 tabular-nums ${strikeClass}">
+              <span class="font-semibold ${isVoid ? 'text-rose-800' : 'text-slate-800'}">${bill.time}</span>
+              <span class="ml-1.5 px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-medium">${bill.shift}</span>
+            </td>
+            <td class="py-3 px-3 ${strikeClass}">
+              <div class="flex items-center gap-1.5">
+                ${tierBadge}
+                <span class="font-bold ${isVoid ? 'text-rose-800' : 'text-slate-800'}">${bill.diningMode}</span>
+              </div>
+              <span class="block text-[11px] ${isVoid ? 'text-rose-600' : 'text-slate-500'} mt-0.5">${bill.diningRef}</span>
+            </td>
+            <td class="py-3 px-3 ${isVoid ? 'text-rose-700/80 line-through' : 'text-slate-700'} max-w-[240px] truncate" title="${itemsSummary}">${itemsSummary}</td>
+            <td class="py-3 px-3 font-semibold ${isVoid ? 'text-rose-700/80 line-through' : 'text-slate-800'}">${staffDisplay}</td>
+            <td class="py-3 px-3">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${pmodeBadge}">${pmodeText}</span>
+            </td>
+            <td class="py-3 px-3 text-right font-extrabold tabular-nums ${isVoid ? 'text-rose-600 line-through' : 'text-slate-900'}">${formatINR(bill.total)}</td>
+            <td class="py-3 px-4 text-right">
+              <div class="inline-flex items-center gap-2">
+                <button type="button" onclick="openBillReceipt('${bill.id}')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-bold text-amber-800 cursor-pointer">
+                  Print / View
+                </button>
+                ${isVoid ? '' : `
+                  <button type="button" onclick="voidDeleteBill('${bill.id}')" class="p-1 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white transition cursor-pointer" title="Void / Strike Mistaken Bill">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  </button>
+                `}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    window.filterAuditBySingleDate = function(isoDate) {
+      uiState.auditMonthFilter = 'All';
+      uiState.auditDateFrom = isoDate;
+      uiState.auditDateTo = isoDate;
+      renderAuditLogTab();
+      showToast('Filtered by Date', `Showing bills for ${formatDisplayDate(isoDate)}.`, 'success');
+    };
+
+    function exportFilteredBillsCSV() {
+      const filtered = getFilteredAuditBills();
+      if (filtered.length === 0) {
+        showToast('No Records', 'No bills available in current filter to export.', 'warning');
+        return;
+      }
+
+      const headers = ['Bill No', 'Date', 'Month', 'Time', 'Shift', 'Cashier', 'Customer Tier', 'Dining Mode', 'Table/Ref', 'Items', 'Subtotal', 'Discount', 'Packing', 'SGST', 'CGST', 'Grand Total', 'Payment Mode'];
+      const rows = filtered.map(b => {
+        const staff = DB.staff.find(s => s.id === b.staffId);
+        const staffName = staff ? staff.name : (b.staffNameSnapshot || b.staffId);
+        const itemsStr = b.items.map(i => `${i.qty}x ${i.name}`).join('; ');
+        return [
+          b.id,
+          b.date || '',
+          b.month || '',
+          b.time,
+          b.shift,
+          `"${staffName}"`,
+          b.customerTier || 'Regular',
+          `"${b.diningMode}"`,
+          `"${b.diningRef}"`,
+          `"${itemsStr}"`,
+          (b.subtotal || 0).toFixed(2),
+          (b.discount || 0).toFixed(2),
+          (b.packingCharge || 0).toFixed(2),
+          (b.sgst || 0).toFixed(2),
+          (b.cgst || 0).toFixed(2),
+          (b.total || 0).toFixed(2),
+          b.paymentMode
+        ].join(',');
+      });
+
+      const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows].join('\n');
+      const link = document.createElement('a');
+      link.setAttribute('href', encodeURI(csvContent));
+      link.setAttribute('download', `SKM_AC_Restaurant_Bills_${uiState.auditMonthFilter || 'Archive'}_${getLocalISODate(0)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('Bills CSV Exported', `${filtered.length} bill records exported successfully.`, 'success');
+    }
+
     window.voidDeleteBill = function(billId) {
       const bill = DB.bills.find(b => b.id === billId);
-      if (!bill) return;
+      if (!bill || bill.isVoided) return;
 
       openConfirmModal(
-        'Void / Delete Bill',
-        `Void bill ${bill.id} (${formatINR(bill.total)})? This will remove the bill and automatically deduct it from the cashier's shift collection total.`,
-        'Void Bill',
+        'Void / Strike Mistaken Bill',
+        `Mark bill ${bill.id} (${formatINR(bill.total)}) as VOIDED? A strikethrough line will be placed on the bill record for safety, and it will be excluded from shift totals.`,
+        'Mark as Voided',
         () => {
-          DB.bills = DB.bills.filter(b => b.id !== billId);
+          const now = new Date();
+          bill.isVoided = true;
+          bill.voidedAt = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
           saveToStorage();
           refreshAll();
-          showToast('Bill Voided', `Bill ${bill.id} removed and shift totals recalculated.`, 'warning');
+          showToast('Bill Marked Voided', `Bill ${bill.id} struck through and excluded from sales totals.`, 'warning');
         }
       );
     };
@@ -3131,6 +3348,7 @@
           note: ''
         });
       }
+      renderPosMenu();
       renderOrderCart();
     };
 
@@ -3140,6 +3358,7 @@
       if (uiState.cart[idx].qty <= 0) {
         uiState.cart.splice(idx, 1);
       }
+      renderPosMenu();
       renderOrderCart();
     };
 
@@ -3150,11 +3369,13 @@
       } else {
         uiState.cart[idx].qty = qty;
       }
+      renderPosMenu();
       renderOrderCart();
     };
 
     window.removeCartItem = function(idx) {
       uiState.cart.splice(idx, 1);
+      renderPosMenu();
       renderOrderCart();
     };
 
@@ -3225,6 +3446,176 @@
       applyReceiptPaperSize(uiState.paperSize);
       document.getElementById('receipt-modal').classList.remove('hidden');
       showToast('KOT Ready', `Kitchen Order Ticket generated for ${ref}.`, 'success');
+    }
+
+    // STEP 1: Print Bill & Park into Unpaid Sidebar Queue (frees counter for next customer immediately)
+    function printAndParkPendingBill() {
+      const activeStaff = DB.staff.find(s => s.id === DB.activeStaffId);
+      if (activeStaff && activeStaff.status === 'Handed Over') {
+        showToast('Counter Closed', 'Cannot create bills on a closed shift.', 'error');
+        return;
+      }
+      if (uiState.cart.length === 0) return;
+
+      const totals = calculateOrderTotals();
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
+      const todayIso = getLocalISODate(0);
+      const billId = `SKM-${DB.billCounter++}`;
+      const ref = getCurrentDiningReference();
+
+      const pendingRecord = {
+        id: billId,
+        date: todayIso,
+        month: todayIso.slice(0, 7),
+        printedAt: timeStr,
+        shift: DB.activeShift,
+        staffId: DB.activeStaffId,
+        staffNameSnapshot: activeStaff ? activeStaff.name : '',
+        customerTier: uiState.customerTier,
+        diningMode: uiState.diningMode,
+        diningRef: ref,
+        items: uiState.cart.map(i => ({ name: i.name, qty: i.qty, price: i.price, note: i.note })),
+        subtotal: totals.subtotal,
+        discount: totals.discount,
+        packingCharge: totals.packing,
+        gstApplied: uiState.applyGst,
+        sgst: totals.sgst,
+        cgst: totals.cgst,
+        total: totals.grandTotal,
+        paymentStatus: 'UNPAID'
+      };
+
+      if (!Array.isArray(DB.pendingBills)) DB.pendingBills = [];
+      DB.pendingBills.unshift(pendingRecord);
+
+      if (uiState.diningMode === 'Parcel') {
+        DB.parcelCounter += 1;
+      }
+
+      saveToStorage();
+
+      // Clear active cart immediately so cashier can bill next customer right away
+      uiState.cart = [];
+      uiState.discountValue = 0;
+      uiState.packingCharge = 0;
+      uiState.expandedNoteIndices = {};
+      document.getElementById('discount-value-input').value = '0';
+      document.getElementById('packing-value-input').value = '0';
+
+      renderDiningSubSelector();
+      refreshAll();
+      openReceiptObjectPreview(pendingRecord, false);
+      showToast('Step 1: Bill Printed & Parked', `${billId} (${formatINR(pendingRecord.total)}) moved to Awaiting Payment queue.`, 'success');
+    }
+
+    window.reprintPendingBill = function(pendingId) {
+      const pb = (DB.pendingBills || []).find(p => p.id === pendingId);
+      if (pb) openReceiptObjectPreview(pb, false);
+    };
+
+    window.cancelPendingBill = function(pendingId) {
+      const pb = (DB.pendingBills || []).find(p => p.id === pendingId);
+      if (!pb || pb.isVoided) return;
+      openConfirmModal(
+        'Void / Strike Unpaid Bill',
+        `Mark unpaid bill ${pb.id} (${pb.diningRef} • ${formatINR(pb.total)}) as VOIDED? A strikethrough line will be kept on the record for safety.`,
+        'Mark as Voided',
+        () => {
+          const now = new Date();
+          pb.isVoided = true;
+          pb.voidedAt = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
+          saveToStorage();
+          refreshAll();
+          showToast('Unpaid Bill Voided', `${pb.id} marked as voided with strikethrough.`, 'warning');
+        }
+      );
+    };
+
+    window.openSettlePendingModal = function(pendingId) {
+      const pb = (DB.pendingBills || []).find(p => p.id === pendingId);
+      if (!pb) return;
+      uiState.settleTargetPendingId = pendingId;
+      uiState.settlePaymentMode = 'Cash';
+
+      document.getElementById('sp-bill-id').textContent = pb.id;
+      document.getElementById('sp-bill-meta').textContent = `${pb.diningMode} • ${pb.diningRef} • Printed at ${pb.printedAt}`;
+      document.getElementById('sp-bill-total').textContent = formatINR(pb.total);
+      document.getElementById('sp-bill-items-preview').textContent = pb.items.map(i => `${i.qty}× ${i.name} (${formatINR(i.qty * i.price)})`).join('  |  ');
+
+      document.querySelectorAll('.sp-mode-btn').forEach(btn => {
+        if (btn.dataset.spmode === 'Cash') {
+          btn.className = 'sp-mode-btn flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-950 text-xs font-extrabold cursor-pointer';
+        } else {
+          btn.className = 'sp-mode-btn flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-bold cursor-pointer';
+        }
+      });
+
+      document.getElementById('sp-split-box').classList.add('hidden');
+      const half = Math.floor(pb.total / 2);
+      document.getElementById('sp-split-cash').value = half;
+      document.getElementById('sp-split-upi').value = pb.total - half;
+
+      document.getElementById('settle-pending-modal').classList.remove('hidden');
+      lucide.createIcons();
+    };
+
+    function confirmSettlePendingBill() {
+      const pb = (DB.pendingBills || []).find(p => p.id === uiState.settleTargetPendingId);
+      if (!pb) return;
+
+      const activeStaff = DB.staff.find(s => s.id === DB.activeStaffId);
+      if (activeStaff && activeStaff.status === 'Handed Over') {
+        showToast('Counter Closed', 'Reopen counter or switch active cashier before settling.', 'error');
+        return;
+      }
+
+      let splitCash = 0;
+      let splitUpi = 0;
+      if (uiState.settlePaymentMode === 'Split') {
+        splitCash = parseFloat(document.getElementById('sp-split-cash').value) || 0;
+        splitUpi = parseFloat(document.getElementById('sp-split-upi').value) || 0;
+        if (Math.abs((splitCash + splitUpi) - pb.total) >= 0.01 || splitCash <= 0 || splitUpi <= 0) {
+          showToast('Invalid Split', `Cash + UPI must equal ${formatINR(pb.total)}.`, 'warning');
+          return;
+        }
+      }
+
+      const now = new Date();
+      const settledTime = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
+
+      const settledBill = {
+        id: pb.id,
+        date: pb.date,
+        month: pb.month,
+        time: settledTime,
+        shift: DB.activeShift,
+        staffId: DB.activeStaffId,
+        staffNameSnapshot: activeStaff ? activeStaff.name : pb.staffNameSnapshot,
+        customerTier: pb.customerTier,
+        diningMode: pb.diningMode,
+        diningRef: pb.diningRef,
+        items: pb.items,
+        subtotal: pb.subtotal,
+        discount: pb.discount,
+        packingCharge: pb.packingCharge,
+        gstApplied: pb.gstApplied,
+        sgst: pb.sgst,
+        cgst: pb.cgst,
+        total: pb.total,
+        paymentMode: uiState.settlePaymentMode,
+        splitCash,
+        splitUpi
+      };
+
+      DB.bills.push(settledBill);
+      DB.pendingBills = DB.pendingBills.filter(p => p.id !== pb.id);
+      saveToStorage();
+
+      document.getElementById('settle-pending-modal').classList.add('hidden');
+      uiState.settleTargetPendingId = null;
+      refreshAll();
+      showToast('Step 2: Payment Settled', `${settledBill.id} (${formatINR(settledBill.total)}) settled via ${settledBill.paymentMode}.`, 'success');
     }
 
     function settleAndPrintBill() {
@@ -3335,28 +3726,37 @@
     window.openBillReceipt = function(billId) {
       const bill = DB.bills.find(b => b.id === billId);
       if (!bill) return;
+      openReceiptObjectPreview(bill, true);
+    };
+
+    function openReceiptObjectPreview(bill, isPaid = true) {
       const staff = DB.staff.find(s => s.id === bill.staffId);
       const staffName = staff ? staff.name : (bill.staffNameSnapshot || bill.staffId);
+      const isVoid = Boolean(bill.isVoided);
 
-      const pmodeDetails = bill.paymentMode === 'Split'
-        ? `SPLIT (Cash: ${formatINR(bill.splitCash)} + UPI: ${formatINR(bill.splitUpi)})`
-        : bill.paymentMode.toUpperCase();
+      const pmodeDetails = isVoid
+        ? `*** VOIDED / CANCELLED BILL (${bill.voidedAt || ''}) ***`
+        : !isPaid
+        ? 'UNPAID — PAY AT CASH COUNTER'
+        : bill.paymentMode === 'Split'
+          ? `PAID: SPLIT (Cash: ${formatINR(bill.splitCash)} + UPI: ${formatINR(bill.splitUpi)})`
+          : `PAID VIA: ${bill.paymentMode.toUpperCase()}`;
 
       const receiptHtml = `
         <div style="text-align:center; border-bottom:1.5px dashed #000; padding-bottom:6px; margin-bottom:6px;">
           <div style="font-size:15px; font-weight:900; letter-spacing:0.5px; color:#000;">${HOTEL_INFO.name}</div>
           <div style="font-size:11px; font-weight:600; color:#111; margin-top:2px;">${HOTEL_INFO.address}</div>
-          <div style="font-size:10px; color:#222; margin-top:2px;">GSTIN: ${HOTEL_INFO.gstin} | Ph: ${HOTEL_INFO.phone}</div>
-          <div style="font-size:10px; color:#222;">FSSAI: ${HOTEL_INFO.fssai}</div>
+          <div style="font-size:10px; color:#222; margin-top:2px;">Ph: ${HOTEL_INFO.phone}</div>
+          ${isVoid ? `<div style="margin-top:4px; padding:2px 4px; border:1.5px solid #000; font-size:12px; font-weight:900;">VOIDED BILL — DO NOT COLLECT</div>` : ''}
         </div>
 
-        <div style="font-size:11px; border-bottom:1px dashed #000; padding-bottom:6px; margin-bottom:6px;">
+        <div style="font-size:11px; border-bottom:1px dashed #000; padding-bottom:6px; margin-bottom:6px; ${isVoid ? 'text-decoration:line-through;' : ''}">
           <div style="display:flex; justify-content:space-between;">
             <span>Bill No: <strong>${bill.id}</strong></span>
             <span>Date: <strong>${formatDisplayDate(bill.date || getLocalISODate(0))}</strong></span>
           </div>
           <div style="display:flex; justify-content:space-between; margin-top:2px;">
-            <span>Time: <strong>${bill.time} (${bill.shift})</strong></span>
+            <span>Time: <strong>${bill.time || bill.printedAt} (${bill.shift})</strong></span>
             <span>Tier: <strong>${bill.customerTier === 'Guest' ? 'Guest' : 'Regular'}</strong></span>
           </div>
           <div style="display:flex; justify-content:space-between; margin-top:2px;">
@@ -3365,7 +3765,7 @@
           <div style="margin-top:2px;">Cashier: <strong>${staffName}</strong></div>
         </div>
 
-        <div style="border-bottom:1.5px dashed #000; padding-bottom:6px; margin-bottom:6px;">
+        <div style="border-bottom:1.5px dashed #000; padding-bottom:6px; margin-bottom:6px; ${isVoid ? 'text-decoration:line-through;' : ''}">
           <div style="display:flex; justify-content:space-between; font-size:10.5px; font-weight:800; border-bottom:1px solid #000; padding-bottom:3px; margin-bottom:4px;">
             <span>ITEM & QTY</span>
             <span>AMOUNT</span>
@@ -3385,38 +3785,38 @@
         </div>
 
         <div style="font-size:11.5px;">
-          <div style="display:flex; justify-content:space-between; margin-bottom:2px;">
+          <div style="display:flex; justify-content:space-between; margin-bottom:2px; ${isVoid ? 'text-decoration:line-through;' : ''}">
             <span>Food Subtotal</span>
             <span>${formatINR(bill.subtotal)}</span>
           </div>
           ${bill.discount > 0 ? `
-            <div style="display:flex; justify-content:space-between; margin-bottom:2px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:2px; ${isVoid ? 'text-decoration:line-through;' : ''}">
               <span>Discount</span>
               <span>-${formatINR(bill.discount)}</span>
             </div>
           ` : ''}
           ${bill.packingCharge > 0 ? `
-            <div style="display:flex; justify-content:space-between; margin-bottom:2px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:2px; ${isVoid ? 'text-decoration:line-through;' : ''}">
               <span>Parcel Packing</span>
               <span>${formatINR(bill.packingCharge)}</span>
             </div>
           ` : ''}
           ${bill.gstApplied !== false ? `
-            <div style="display:flex; justify-content:space-between; margin-bottom:2px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:2px; ${isVoid ? 'text-decoration:line-through;' : ''}">
               <span>SGST (2.5%)</span>
               <span>${formatINR(bill.sgst)}</span>
             </div>
-            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:4px; ${isVoid ? 'text-decoration:line-through;' : ''}">
               <span>CGST (2.5%)</span>
               <span>${formatINR(bill.cgst)}</span>
             </div>
           ` : ''}
-          <div style="border-top:1.5px solid #000; border-bottom:1.5px solid #000; padding:5px 0; margin:4px 0; display:flex; justify-content:space-between; font-size:14px; font-weight:900; color:#000;">
+          <div style="border-top:1.5px solid #000; border-bottom:1.5px solid #000; padding:5px 0; margin:4px 0; display:flex; justify-content:space-between; font-size:14px; font-weight:900; color:#000; ${isVoid ? 'text-decoration:line-through;' : ''}">
             <span>GRAND TOTAL</span>
             <span>${formatINR(bill.total)}</span>
           </div>
-          <div style="font-size:11px; font-weight:700; margin-top:3px;">
-            Paid Via: ${pmodeDetails}
+          <div style="font-size:11px; font-weight:800; margin-top:3px; text-align:center; padding:3px; border:1px dashed #000;">
+            ${pmodeDetails}
           </div>
         </div>
 
@@ -3426,11 +3826,15 @@
         </div>
       `;
 
-      document.getElementById('receipt-modal-title').textContent = `Bill Receipt Preview — ${bill.id}`;
+      document.getElementById('receipt-modal-title').textContent = isVoid
+        ? `VOIDED Bill Record — ${bill.id}`
+        : isPaid
+        ? `Settled Receipt — ${bill.id}`
+        : `Customer Bill (Unpaid) — ${bill.id}`;
       document.getElementById('receipt-modal-body').innerHTML = receiptHtml;
       applyReceiptPaperSize(uiState.paperSize);
       document.getElementById('receipt-modal').classList.remove('hidden');
-    };
+    }
 
     window.openReconcileModal = function(staffId) {
       const targetId = staffId || DB.activeStaffId;
@@ -3636,28 +4040,55 @@
         showToast('Cashier Switched', `Active billing under ${staff.name} (${staff.shift} Shift).`, 'success');
       });
 
-      // Backup JSON & Reset Demo Data
+      // Backup JSON
       document.getElementById('btn-export-json').addEventListener('click', exportBackupJSON);
-      document.getElementById('btn-reset-demo').addEventListener('click', () => {
-        openConfirmModal(
-          'Reset All Demo Data',
-          'This will restore default South Indian dishes, staff members, and sample bills, overwriting current local changes.',
-          'Reset Everything',
-          () => {
-            DB = getDefaultData();
-            saveToStorage();
-            uiState.cart = [];
-            renderDiningSubSelector();
-            refreshAll();
-            showToast('Demo Data Restored', 'POS reset to default Madurai Heritage Food Hotel state.', 'success');
-          }
-        );
-      });
 
-      // POS Search
-      document.getElementById('catalog-search').addEventListener('input', (e) => {
+      // POS Fast Search & Enter-to-Add
+      const catalogSearchInput = document.getElementById('catalog-search');
+      catalogSearchInput.addEventListener('input', (e) => {
         uiState.searchQuery = e.target.value;
         renderPosMenu();
+      });
+
+      catalogSearchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const matches = getFilteredPosMenu().filter(m => m.inStock !== false);
+          if (matches.length > 0) {
+            const topDish = matches[0];
+            addToCart(topDish.id);
+            uiState.searchQuery = '';
+            catalogSearchInput.value = '';
+            renderPosMenu();
+            showToast('Added to Order', `${topDish.name} (${formatINR(getItemTierPrice(topDish))})`, 'success');
+          }
+        }
+      });
+
+      document.getElementById('btn-clear-search').addEventListener('click', () => {
+        uiState.searchQuery = '';
+        catalogSearchInput.value = '';
+        catalogSearchInput.focus();
+        renderPosMenu();
+      });
+      // Global Fast Billing Keyboard Shortcuts (F2 = Focus Search, F8 = Print Bill & Park, F9 = Instant Settle)
+      document.addEventListener('keydown', (e) => {
+        if (uiState.activeTab !== 'pos') return;
+        if (e.key === 'F2') {
+          e.preventDefault();
+          catalogSearchInput.focus();
+          catalogSearchInput.select();
+        } else if (e.key === 'F8') {
+          e.preventDefault();
+          if (uiState.cart.length > 0) {
+            printAndParkPendingBill();
+          }
+        } else if (e.key === 'F9') {
+          e.preventDefault();
+          if (uiState.cart.length > 0) {
+            settleAndPrintBill();
+          }
+        }
       });
 
       // Customer Rate Tier Toggle (Regular vs Guest / New)
@@ -3677,10 +4108,10 @@
       document.querySelectorAll('.dmode-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.dmode-btn').forEach(b => {
-            b.classList.remove('bg-amber-600', 'text-white', 'shadow-sm', 'font-bold');
+            b.classList.remove('bg-amber-600', 'text-white', 'shadow-2xs', 'font-bold');
             b.classList.add('bg-white', 'border', 'border-slate-300', 'text-slate-700', 'font-semibold');
           });
-          btn.classList.add('bg-amber-600', 'text-white', 'shadow-sm', 'font-bold');
+          btn.classList.add('bg-amber-600', 'text-white', 'shadow-2xs', 'font-bold');
           btn.classList.remove('bg-white', 'border', 'border-slate-300', 'text-slate-700', 'font-semibold');
 
           uiState.diningMode = btn.dataset.dmode;
@@ -3709,9 +4140,15 @@
         }
       });
 
-      // Cart Clear, Discount, Packing, GST Toggle
+      // Cart Clear, Discount, Packing, GST Toggle & Extras Drawer
+      document.getElementById('btn-toggle-bill-extras')?.addEventListener('click', () => {
+        document.getElementById('bill-extras-drawer')?.classList.toggle('hidden');
+      });
+
       document.getElementById('btn-clear-cart').addEventListener('click', () => {
         uiState.cart = [];
+        uiState.expandedNoteIndices = {};
+        renderPosMenu();
         renderOrderCart();
       });
 
@@ -3734,49 +4171,50 @@
         uiState.applyGst = e.target.checked;
         renderOrderCart();
       });
+      // KOT, Step 1 Print Bill (Park Unpaid) & Direct Settle Bill
+      document.getElementById('btn-print-kot').addEventListener('click', printKitchenOrderTicket);
+      document.getElementById('btn-print-pending-bill').addEventListener('click', printAndParkPendingBill);
+      document.getElementById('btn-complete-sale').addEventListener('click', settleAndPrintBill);
 
-      // Payment Mode Buttons & Split Auto-Balance
-      document.querySelectorAll('.pay-mode-btn').forEach(btn => {
+      // Step 2 Settle Pending Bill Modal Events
+      const closeSettlePending = () => document.getElementById('settle-pending-modal').classList.add('hidden');
+      document.getElementById('btn-close-settle-pending').addEventListener('click', closeSettlePending);
+      document.getElementById('btn-cancel-settle-pending').addEventListener('click', closeSettlePending);
+      document.getElementById('btn-confirm-settle-pending').addEventListener('click', confirmSettlePendingBill);
+
+      document.querySelectorAll('.sp-mode-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          document.querySelectorAll('.pay-mode-btn').forEach(b => {
-            b.classList.remove('border-2', 'border-amber-600', 'bg-amber-50', 'text-amber-900', 'font-bold');
-            b.classList.add('border', 'border-slate-200', 'bg-white', 'text-slate-700', 'font-semibold');
+          uiState.settlePaymentMode = btn.dataset.spmode;
+          document.querySelectorAll('.sp-mode-btn').forEach(b => {
+            if (b.dataset.spmode === uiState.settlePaymentMode) {
+              b.className = 'sp-mode-btn flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-950 text-xs font-extrabold cursor-pointer';
+            } else {
+              b.className = 'sp-mode-btn flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-bold cursor-pointer';
+            }
           });
-          btn.classList.add('border-2', 'border-amber-600', 'bg-amber-50', 'text-amber-900', 'font-bold');
-          btn.classList.remove('border', 'border-slate-200', 'bg-white', 'text-slate-700', 'font-semibold');
-
-          uiState.paymentMode = btn.dataset.mode;
-          const splitBox = document.getElementById('split-payment-box');
-          if (uiState.paymentMode === 'Split') {
+          const splitBox = document.getElementById('sp-split-box');
+          if (uiState.settlePaymentMode === 'Split') {
             splitBox.classList.remove('hidden');
-            const totals = calculateOrderTotals();
-            const half = Math.floor(totals.grandTotal / 2);
-            document.getElementById('split-cash-input').value = half;
-            document.getElementById('split-upi-input').value = totals.grandTotal - half;
-            syncSplitInputs(totals.grandTotal);
           } else {
             splitBox.classList.add('hidden');
           }
         });
       });
 
-      document.getElementById('split-cash-input').addEventListener('input', (e) => {
-        const totals = calculateOrderTotals();
-        const cash = Math.min(totals.grandTotal, Math.max(0, parseFloat(e.target.value) || 0));
-        document.getElementById('split-upi-input').value = Math.max(0, totals.grandTotal - cash);
-        syncSplitInputs(totals.grandTotal);
+      document.getElementById('sp-split-cash').addEventListener('input', (e) => {
+        const pb = (DB.pendingBills || []).find(p => p.id === uiState.settleTargetPendingId);
+        if (!pb) return;
+        const cash = Math.min(pb.total, Math.max(0, parseFloat(e.target.value) || 0));
+        document.getElementById('sp-split-upi').value = Math.max(0, pb.total - cash);
       });
 
-      document.getElementById('split-upi-input').addEventListener('input', (e) => {
-        const totals = calculateOrderTotals();
-        const upi = Math.min(totals.grandTotal, Math.max(0, parseFloat(e.target.value) || 0));
-        document.getElementById('split-cash-input').value = Math.max(0, totals.grandTotal - upi);
-        syncSplitInputs(totals.grandTotal);
+      document.getElementById('sp-split-upi').addEventListener('input', (e) => {
+        const pb = (DB.pendingBills || []).find(p => p.id === uiState.settleTargetPendingId);
+        if (!pb) return;
+        const upi = Math.min(pb.total, Math.max(0, parseFloat(e.target.value) || 0));
+        document.getElementById('sp-split-cash').value = Math.max(0, pb.total - upi);
       });
 
-      // KOT & Settle Bill
-      document.getElementById('btn-print-kot').addEventListener('click', printKitchenOrderTicket);
-      document.getElementById('btn-complete-sale').addEventListener('click', settleAndPrintBill);
       // Tab 2: Shift Collection Date Presets, Date Picker, Filters & CSV
       document.querySelectorAll('.col-date-preset-btn').forEach(btn => {
         btn.addEventListener('click', () => {
