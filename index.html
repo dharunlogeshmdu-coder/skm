@@ -48,7 +48,7 @@
       background: #94A3B8;
     }
     @page {
-      margin: 2mm;
+      margin: 1mm;
     }
     @media print {
       html, body {
@@ -67,27 +67,27 @@
         width: 80mm;
         max-width: 100%;
         margin: 0 auto !important;
-        padding: 3mm !important;
+        padding: 1.5mm 2mm !important;
         background: #ffffff !important;
         color: #000000 !important;
         font-family: 'Courier New', Courier, monospace !important;
-        font-size: 12px !important;
-        line-height: 1.35 !important;
+        font-size: 11px !important;
+        line-height: 1.2 !important;
       }
       #printArea.paper-58mm {
         width: 58mm !important;
-        font-size: 10.5px !important;
-        padding: 2mm !important;
+        font-size: 9.5px !important;
+        padding: 1mm 1.5mm !important;
       }
       #printArea.paper-80mm {
         width: 80mm !important;
-        font-size: 12px !important;
+        font-size: 11px !important;
       }
       #printArea.paper-a4 {
         width: 100% !important;
         max-width: 190mm !important;
-        font-size: 13px !important;
-        padding: 8mm !important;
+        font-size: 12px !important;
+        padding: 6mm !important;
       }
       .no-print {
         display: none !important;
@@ -1392,18 +1392,14 @@
     }
 
     // -------------------------------------------------------------------------
-    // 1. DEFAULT DEMO DATA (WITH TODAY, YESTERDAY & PREVIOUS MONTHS RECORDS)
+    // 1. DEFAULT DEMO DATA & LOCALSTORAGE PERSISTENCE
     // -------------------------------------------------------------------------
     function getDefaultData() {
       const todayStr = getLocalISODate(0);
       const yesterdayStr = getLocalISODate(-1);
-      const twoDaysAgoStr = getLocalISODate(-2);
       const curMonthEarlyStr = getMonthOffsetISO(0, 5);
       const prevMonthDate1 = getMonthOffsetISO(1, 24);
       const prevMonthDate2 = getMonthOffsetISO(1, 14);
-      const prevMonthDate3 = getMonthOffsetISO(1, 6);
-      const twoMonthsAgoDate1 = getMonthOffsetISO(2, 21);
-      const twoMonthsAgoDate2 = getMonthOffsetISO(2, 9);
 
       return {
         shifts: [
@@ -1412,520 +1408,73 @@
           { id: 'Night', label: 'Night Dinner', timing: '20:00 - 01:00' }
         ],
         staff: [
-          {
-            id: 'STF-01',
-            name: 'Murugan S.',
-            role: 'Tiffin Counter',
-            shift: 'Morning',
-            openingFloat: 3000,
-            phone: '98421-11021',
-            status: 'Handed Over',
-            actualCashCounted: 5400,
-            handoverNotes: 'Morning tiffin rush settled cleanly.',
-            closedAt: '14:05'
-          },
-          {
-            id: 'STF-02',
-            name: 'Karthik R.',
-            role: 'Main Cashier',
-            shift: 'Afternoon',
-            openingFloat: 4000,
-            phone: '98421-22045',
-            status: 'Active',
-            actualCashCounted: null,
-            handoverNotes: '',
-            closedAt: null
-          },
-          {
-            id: 'STF-03',
-            name: 'Priya D.',
-            role: 'Parcel & Online',
-            shift: 'Afternoon',
-            openingFloat: 2000,
-            phone: '98421-33089',
-            status: 'Active',
-            actualCashCounted: null,
-            handoverNotes: '',
-            closedAt: null
-          },
-          {
-            id: 'STF-04',
-            name: 'Selvam K.',
-            role: 'Main Cashier',
-            shift: 'Night',
-            openingFloat: 3500,
-            phone: '98421-44012',
-            status: 'Active',
-            actualCashCounted: null,
-            handoverNotes: '',
-            closedAt: null
-          }
+          { id: 'STF-01', name: 'Murugan S.', role: 'Tiffin Counter', shift: 'Morning', openingFloat: 3000, phone: '98421-11021', status: 'Handed Over', actualCashCounted: 5400, handoverNotes: 'Morning tiffin settled.', closedAt: '14:05' },
+          { id: 'STF-02', name: 'Karthik R.', role: 'Main Cashier', shift: 'Afternoon', openingFloat: 4000, phone: '98421-22045', status: 'Active', actualCashCounted: null, handoverNotes: '', closedAt: null },
+          { id: 'STF-03', name: 'Priya D.', role: 'Parcel & Online', shift: 'Afternoon', openingFloat: 2000, phone: '98421-33089', status: 'Active', actualCashCounted: null, handoverNotes: '', closedAt: null },
+          { id: 'STF-04', name: 'Selvam K.', role: 'Main Cashier', shift: 'Night', openingFloat: 3500, phone: '98421-44012', status: 'Active', actualCashCounted: null, handoverNotes: '', closedAt: null }
         ],
         menu: [
-          { id: 'FD-101', code: 'GRD-01', name: 'Ghee Roast Dosa', category: 'Tiffin & Dosa', regularPrice: 80, guestPrice: 95, tag: 'Veg', inStock: true, desc: 'Crispy golden roast drizzled with pure cow ghee, 3 chutneys & sambar' },
-          { id: 'FD-102', code: 'MKD-02', name: 'Madurai Kari Dosa', category: 'Tiffin & Dosa', regularPrice: 170, guestPrice: 195, tag: 'Non-Veg', inStock: true, desc: 'Signature thick kal dosa topped with spiced minced mutton & egg' },
-          { id: 'FD-103', code: 'BNP-03', name: 'Bun Parotta (2 Nos)', category: 'Tiffin & Dosa', regularPrice: 65, guestPrice: 75, tag: 'Veg', inStock: true, desc: 'Fluffy layered Madurai bun parotta served with empty salna' },
-          { id: 'FD-104', code: 'IDL-04', name: 'Idli Sambar Set (3 Nos)', category: 'Tiffin & Dosa', regularPrice: 45, guestPrice: 55, tag: 'Veg', inStock: true, desc: 'Steamed mallipoo idlis with arachuvitta sambar & coconut chutney' },
-          { id: 'FD-105', code: 'GPU-05', name: 'Ghee Podi Uttapam', category: 'Tiffin & Dosa', regularPrice: 85, guestPrice: 100, tag: 'Veg', inStock: true, desc: 'Soft uttapam roasted with homemade idli milagai podi & sesame oil' },
-
-          { id: 'FD-201', code: 'SIM-01', name: 'Full South Indian Meals', category: 'Meals & Biryani', regularPrice: 130, guestPrice: 150, tag: 'Veg', inStock: true, desc: 'Banana leaf feast: rice, sambar, vatha kuzhambu, rasam, kootu & payasam' },
-          { id: 'FD-202', code: 'CDB-02', name: 'Chicken Dum Biryani', category: 'Meals & Biryani', regularPrice: 200, guestPrice: 230, tag: 'Non-Veg', inStock: true, desc: 'Seeraga samba aromatic dum biryani with brinjal gravy & onion raita' },
-          { id: 'FD-203', code: 'MMB-03', name: 'Madurai Mutton Biryani', category: 'Meals & Biryani', regularPrice: 250, guestPrice: 285, tag: 'Non-Veg', inStock: true, desc: 'Tender farm-fresh mutton cooked with seeraga samba rice & whole spices' },
-          { id: 'FD-204', code: 'CRD-04', name: 'Curd Rice & Pickle Bowl', category: 'Meals & Biryani', regularPrice: 70, guestPrice: 80, tag: 'Veg', inStock: true, desc: 'Creamy tempered curd rice with pomegranate, ginger & mango pickle' },
-
-          { id: 'FD-301', code: 'MSV-01', name: 'Mutton Sukka Varuval', category: 'Gravy & Starters', regularPrice: 240, guestPrice: 270, tag: 'Non-Veg', inStock: true, desc: 'Dry roasted boneless mutton cubes tossed in black pepper & curry leaves' },
-          { id: 'FD-302', code: 'CCG-02', name: 'Chettinad Chicken Gravy', category: 'Gravy & Starters', regularPrice: 195, guestPrice: 220, tag: 'Non-Veg', inStock: true, desc: 'Fiery roasted coconut & black pepper Chettinad masala curry' },
-          { id: 'FD-303', code: 'PBM-03', name: 'Paneer Butter Masala', category: 'Gravy & Starters', regularPrice: 165, guestPrice: 185, tag: 'Veg', inStock: true, desc: 'Cottage cheese cubes simmered in rich tomato & cashew gravy' },
-          { id: 'FD-304', code: 'KLK-04', name: 'Kalaki / Masala Omelette', category: 'Gravy & Starters', regularPrice: 40, guestPrice: 50, tag: 'Non-Veg', inStock: true, desc: 'Soft-center Madurai street style kalaki infused with mutton salna' },
-
-          { id: 'FD-401', code: 'KFC-01', name: 'Kumbakonam Filter Coffee', category: 'Tea & Snacks', regularPrice: 30, guestPrice: 35, tag: 'Beverage', inStock: true, desc: 'Freshly brewed decoction with frothy farm milk in brass davara tumbler' },
-          { id: 'FD-402', code: 'SMT-02', name: 'Special Masala Tea', category: 'Tea & Snacks', regularPrice: 25, guestPrice: 30, tag: 'Beverage', inStock: true, desc: 'Assam tea simmered with crushed cardamom, ginger & tulsi' },
-          { id: 'FD-403', code: 'MDV-03', name: 'Medhu Vada (2 Nos)', category: 'Tea & Snacks', regularPrice: 35, guestPrice: 45, tag: 'Veg', inStock: true, desc: 'Crispy urad dal vadas with pepper & fresh coconut chutney' },
-          { id: 'FD-404', code: 'OPB-04', name: 'Onion Pakoda & Bajji Platter', category: 'Tea & Snacks', regularPrice: 50, guestPrice: 60, tag: 'Veg', inStock: true, desc: 'Hot evening tea-time crispy onion pakodas & plantain bajjis' },
-
-          { id: 'FD-501', code: 'JGT-01', name: 'Famous Madurai Jigarthanda', category: 'Juices & Desserts', regularPrice: 80, guestPrice: 95, tag: 'Beverage', inStock: true, desc: 'Chilled almond gum, nannari syrup, thickened milk & malai ice cream' },
-          { id: 'FD-502', code: 'WMJ-02', name: 'Fresh Watermelon Juice', category: 'Juices & Desserts', regularPrice: 55, guestPrice: 65, tag: 'Beverage', inStock: true, desc: 'Cold-pressed refreshing watermelon juice with mint & lime' },
-          { id: 'FD-503', code: 'ELP-03', name: 'Elaneer Payasam', category: 'Juices & Desserts', regularPrice: 90, guestPrice: 105, tag: 'Beverage', inStock: true, desc: 'Chilled tender coconut pulp & condensed milk delicacy' }
+          { id: 'FD-101', code: 'GRD-01', name: 'Ghee Roast Dosa', category: 'Tiffin & Dosa', regularPrice: 80, guestPrice: 95, tag: 'Veg', inStock: true, desc: 'Crispy golden roast drizzled with pure cow ghee' },
+          { id: 'FD-102', code: 'MKD-02', name: 'Madurai Kari Dosa', category: 'Tiffin & Dosa', regularPrice: 170, guestPrice: 195, tag: 'Non-Veg', inStock: true, desc: 'Thick kal dosa topped with spiced minced mutton & egg' },
+          { id: 'FD-103', code: 'BNP-03', name: 'Bun Parotta (2 Nos)', category: 'Tiffin & Dosa', regularPrice: 65, guestPrice: 75, tag: 'Veg', inStock: true, desc: 'Fluffy layered Madurai bun parotta with salna' },
+          { id: 'FD-104', code: 'IDL-04', name: 'Idli Sambar Set (3 Nos)', category: 'Tiffin & Dosa', regularPrice: 45, guestPrice: 55, tag: 'Veg', inStock: true, desc: 'Steamed idlis with sambar & chutney' },
+          { id: 'FD-105', code: 'GPU-05', name: 'Ghee Podi Uttapam', category: 'Tiffin & Dosa', regularPrice: 85, guestPrice: 100, tag: 'Veg', inStock: true, desc: 'Soft uttapam with homemade milagai podi' },
+          { id: 'FD-201', code: 'SIM-01', name: 'Full South Indian Meals', category: 'Meals & Biryani', regularPrice: 130, guestPrice: 150, tag: 'Veg', inStock: true, desc: 'Banana leaf full meals feast' },
+          { id: 'FD-202', code: 'CDB-02', name: 'Chicken Dum Biryani', category: 'Meals & Biryani', regularPrice: 200, guestPrice: 230, tag: 'Non-Veg', inStock: true, desc: 'Seeraga samba aromatic dum biryani' },
+          { id: 'FD-203', code: 'MMB-03', name: 'Madurai Mutton Biryani', category: 'Meals & Biryani', regularPrice: 250, guestPrice: 285, tag: 'Non-Veg', inStock: true, desc: 'Tender farm-fresh mutton seeraga samba biryani' },
+          { id: 'FD-204', code: 'CRD-04', name: 'Curd Rice & Pickle Bowl', category: 'Meals & Biryani', regularPrice: 70, guestPrice: 80, tag: 'Veg', inStock: true, desc: 'Creamy tempered curd rice' },
+          { id: 'FD-301', code: 'MSV-01', name: 'Mutton Sukka Varuval', category: 'Gravy & Starters', regularPrice: 240, guestPrice: 270, tag: 'Non-Veg', inStock: true, desc: 'Dry roasted boneless mutton cubes in pepper' },
+          { id: 'FD-302', code: 'CCG-02', name: 'Chettinad Chicken Gravy', category: 'Gravy & Starters', regularPrice: 195, guestPrice: 220, tag: 'Non-Veg', inStock: true, desc: 'Roasted coconut & black pepper masala curry' },
+          { id: 'FD-303', code: 'PBM-03', name: 'Paneer Butter Masala', category: 'Gravy & Starters', regularPrice: 165, guestPrice: 185, tag: 'Veg', inStock: true, desc: 'Cottage cheese cubes in tomato cashew gravy' },
+          { id: 'FD-304', code: 'KLK-04', name: 'Kalaki / Masala Omelette', category: 'Gravy & Starters', regularPrice: 40, guestPrice: 50, tag: 'Non-Veg', inStock: true, desc: 'Soft-center Madurai style kalaki' },
+          { id: 'FD-401', code: 'KFC-01', name: 'Kumbakonam Filter Coffee', category: 'Tea & Snacks', regularPrice: 30, guestPrice: 35, tag: 'Beverage', inStock: true, desc: 'Freshly brewed decoction coffee' },
+          { id: 'FD-402', code: 'SMT-02', name: 'Special Masala Tea', category: 'Tea & Snacks', regularPrice: 25, guestPrice: 30, tag: 'Beverage', inStock: true, desc: 'Cardamom & ginger Assam tea' },
+          { id: 'FD-403', code: 'MDV-03', name: 'Medhu Vada (2 Nos)', category: 'Tea & Snacks', regularPrice: 35, guestPrice: 45, tag: 'Veg', inStock: true, desc: 'Crispy urad dal vadas' },
+          { id: 'FD-501', code: 'JGT-01', name: 'Famous Madurai Jigarthanda', category: 'Juices & Desserts', regularPrice: 80, guestPrice: 95, tag: 'Beverage', inStock: true, desc: 'Chilled almond gum, thickened milk & malai' },
+          { id: 'FD-502', code: 'WMJ-02', name: 'Fresh Watermelon Juice', category: 'Juices & Desserts', regularPrice: 55, guestPrice: 65, tag: 'Beverage', inStock: true, desc: 'Cold-pressed refreshing watermelon juice' }
         ],
-        bills: [
-          // --- TWO MONTHS AGO ARCHIVE ---
+        pendingBills: [
           {
-            id: 'SKM-0981',
-            date: twoMonthsAgoDate2,
-            month: twoMonthsAgoDate2.slice(0, 7),
-            time: '13:15',
-            shift: 'Morning',
-            staffId: 'STF-01',
-            customerTier: 'Guest',
-            diningMode: 'Dine-In',
-            diningRef: 'Table 4',
-            items: [
-              { name: 'Full South Indian Meals', qty: 4, price: 150, note: '' },
-              { name: 'Mutton Sukka Varuval', qty: 2, price: 270, note: '' }
-            ],
-            subtotal: 1140,
-            discount: 0,
-            packingCharge: 0,
-            gstApplied: true,
-            sgst: 28.50,
-            cgst: 28.50,
-            total: 1197,
-            paymentMode: 'Cash'
-          },
-          {
-            id: 'SKM-0982',
-            date: twoMonthsAgoDate1,
-            month: twoMonthsAgoDate1.slice(0, 7),
-            time: '20:40',
-            shift: 'Night',
-            staffId: 'STF-04',
+            id: 'SKM-1050',
+            date: todayStr,
+            month: todayStr.slice(0, 7),
+            printedAt: '17:10',
+            shift: 'Afternoon',
+            staffId: 'STF-02',
+            staffNameSnapshot: 'Karthik R.',
             customerTier: 'Regular',
             diningMode: 'Dine-In',
             diningRef: 'Table 2',
             items: [
-              { name: 'Madurai Kari Dosa', qty: 3, price: 170, note: '' },
-              { name: 'Bun Parotta (2 Nos)', qty: 4, price: 65, note: '' }
-            ],
-            subtotal: 770,
-            discount: 0,
-            packingCharge: 0,
-            gstApplied: true,
-            sgst: 19.25,
-            cgst: 19.25,
-            total: 809,
-            paymentMode: 'UPI'
-          },
-
-          // --- PREVIOUS MONTH ARCHIVE ---
-          {
-            id: 'SKM-1012',
-            date: prevMonthDate3,
-            month: prevMonthDate3.slice(0, 7),
-            time: '09:10',
-            shift: 'Morning',
-            staffId: 'STF-01',
-            customerTier: 'Regular',
-            diningMode: 'Dine-In',
-            diningRef: 'Table 6',
-            items: [
-              { name: 'Ghee Roast Dosa', qty: 5, price: 80, note: '' },
-              { name: 'Kumbakonam Filter Coffee', qty: 5, price: 30, note: '' }
-            ],
-            subtotal: 550,
-            discount: 0,
-            packingCharge: 0,
-            gstApplied: true,
-            sgst: 13.75,
-            cgst: 13.75,
-            total: 578,
-            paymentMode: 'Cash'
-          },
-          {
-            id: 'SKM-1018',
-            date: prevMonthDate2,
-            month: prevMonthDate2.slice(0, 7),
-            time: '14:25',
-            shift: 'Afternoon',
-            staffId: 'STF-02',
-            customerTier: 'Guest',
-            diningMode: 'Dine-In',
-            diningRef: 'Table 8',
-            items: [
-              { name: 'Madurai Mutton Biryani', qty: 4, price: 285, note: 'Kodaikanal tourist group' },
-              { name: 'Chicken Dum Biryani', qty: 3, price: 230, note: '' },
-              { name: 'Famous Madurai Jigarthanda', qty: 5, price: 95, note: '' }
-            ],
-            subtotal: 2305,
-            discount: 0,
-            packingCharge: 0,
-            gstApplied: true,
-            sgst: 57.63,
-            cgst: 57.63,
-            total: 2420,
-            paymentMode: 'Card'
-          },
-          {
-            id: 'SKM-1025',
-            date: prevMonthDate1,
-            month: prevMonthDate1.slice(0, 7),
-            time: '19:45',
-            shift: 'Night',
-            staffId: 'STF-04',
-            customerTier: 'Regular',
-            diningMode: 'Parcel / Takeaway',
-            diningRef: 'Parcel #P-09',
-            items: [
-              { name: 'Chettinad Chicken Gravy', qty: 3, price: 195, note: '' },
-              { name: 'Bun Parotta (2 Nos)', qty: 6, price: 65, note: '' }
-            ],
-            subtotal: 975,
-            discount: 0,
-            packingCharge: 20,
-            gstApplied: true,
-            sgst: 24.88,
-            cgst: 24.88,
-            total: 1045,
-            paymentMode: 'UPI'
-          },
-
-          // --- CURRENT MONTH EARLIER DAYS ---
-          {
-            id: 'SKM-1031',
-            date: curMonthEarlyStr,
-            month: curMonthEarlyStr.slice(0, 7),
-            time: '13:30',
-            shift: 'Morning',
-            staffId: 'STF-01',
-            customerTier: 'Regular',
-            diningMode: 'Dine-In',
-            diningRef: 'Table 5',
-            items: [
-              { name: 'Full South Indian Meals', qty: 6, price: 130, note: '' },
-              { name: 'Elaneer Payasam', qty: 4, price: 90, note: '' }
-            ],
-            subtotal: 1140,
-            discount: 0,
-            packingCharge: 0,
-            gstApplied: true,
-            sgst: 28.50,
-            cgst: 28.50,
-            total: 1197,
-            paymentMode: 'Cash'
-          },
-          {
-            id: 'SKM-1035',
-            date: twoDaysAgoStr,
-            month: twoDaysAgoStr.slice(0, 7),
-            time: '15:20',
-            shift: 'Afternoon',
-            staffId: 'STF-02',
-            customerTier: 'Guest',
-            diningMode: 'Dine-In',
-            diningRef: 'Table 2',
-            items: [
-              { name: 'Chicken Dum Biryani', qty: 3, price: 230, note: '' },
-              { name: 'Mutton Sukka Varuval', qty: 2, price: 270, note: '' }
-            ],
-            subtotal: 1230,
-            discount: 0,
-            packingCharge: 0,
-            gstApplied: true,
-            sgst: 30.75,
-            cgst: 30.75,
-            total: 1292,
-            paymentMode: 'UPI'
-          },
-          {
-            id: 'SKM-1038',
-            date: yesterdayStr,
-            month: yesterdayStr.slice(0, 7),
-            time: '13:50',
-            shift: 'Morning',
-            staffId: 'STF-01',
-            customerTier: 'Regular',
-            diningMode: 'Dine-In',
-            diningRef: 'Table 9',
-            items: [
-              { name: 'Full South Indian Meals', qty: 5, price: 130, note: '' },
-              { name: 'Curd Rice & Pickle Bowl', qty: 2, price: 70, note: '' }
-            ],
-            subtotal: 790,
-            discount: 0,
-            packingCharge: 0,
-            gstApplied: true,
-            sgst: 19.75,
-            cgst: 19.75,
-            total: 830,
-            paymentMode: 'Cash'
-          },
-          {
-            id: 'SKM-1039',
-            date: yesterdayStr,
-            month: yesterdayStr.slice(0, 7),
-            time: '20:15',
-            shift: 'Night',
-            staffId: 'STF-04',
-            customerTier: 'Guest',
-            diningMode: 'Dine-In',
-            diningRef: 'Table 10',
-            items: [
-              { name: 'Madurai Kari Dosa', qty: 4, price: 195, note: '' },
-              { name: 'Famous Madurai Jigarthanda', qty: 4, price: 95, note: '' }
-            ],
-            subtotal: 1160,
-            discount: 0,
-            packingCharge: 0,
-            gstApplied: true,
-            sgst: 29.00,
-            cgst: 29.00,
-            total: 1218,
-            paymentMode: 'Card'
-          },
-
-          // --- TODAY'S LIVE SHIFT BILLS ---
-          {
-            id: 'SKM-1041',
-            date: todayStr,
-            month: todayStr.slice(0, 7),
-            time: '08:15',
-            shift: 'Morning',
-            staffId: 'STF-01',
-            customerTier: 'Regular',
-            diningMode: 'Dine-In',
-            diningRef: 'Table 3',
-            items: [
-              { name: 'Ghee Roast Dosa', qty: 2, price: 80, note: 'Extra crispy' },
-              { name: 'Idli Sambar Set (3 Nos)', qty: 2, price: 45, note: '' },
-              { name: 'Kumbakonam Filter Coffee', qty: 3, price: 30, note: '' }
-            ],
-            subtotal: 340,
-            discount: 0,
-            packingCharge: 0,
-            gstApplied: true,
-            sgst: 8.50,
-            cgst: 8.50,
-            total: 357,
-            paymentMode: 'Cash'
-          },
-          {
-            id: 'SKM-1042',
-            date: todayStr,
-            month: todayStr.slice(0, 7),
-            time: '09:40',
-            shift: 'Morning',
-            staffId: 'STF-01',
-            customerTier: 'Guest',
-            diningMode: 'Parcel / Takeaway',
-            diningRef: 'Parcel #P-12',
-            items: [
-              { name: 'Idli Sambar Set (3 Nos)', qty: 12, price: 55, note: 'Pack chutney separately' },
-              { name: 'Medhu Vada (2 Nos)', qty: 10, price: 45, note: '' }
-            ],
-            subtotal: 1110,
-            discount: 0,
-            packingCharge: 20,
-            gstApplied: true,
-            sgst: 28.25,
-            cgst: 28.25,
-            total: 1187,
-            paymentMode: 'Cash'
-          },
-          {
-            id: 'SKM-1043',
-            date: todayStr,
-            month: todayStr.slice(0, 7),
-            time: '11:10',
-            shift: 'Morning',
-            staffId: 'STF-01',
-            customerTier: 'Regular',
-            diningMode: 'Dine-In',
-            diningRef: 'Table 7',
-            items: [
-              { name: 'Bun Parotta (2 Nos)', qty: 6, price: 65, note: '' },
-              { name: 'Ghee Podi Uttapam', qty: 5, price: 85, note: '' }
-            ],
-            subtotal: 815,
-            discount: 0,
-            packingCharge: 0,
-            gstApplied: true,
-            sgst: 20.38,
-            cgst: 20.38,
-            total: 856,
-            paymentMode: 'Cash'
-          },
-          {
-            id: 'SKM-1044',
-            date: todayStr,
-            month: todayStr.slice(0, 7),
-            time: '12:30',
-            shift: 'Morning',
-            staffId: 'STF-01',
-            customerTier: 'Guest',
-            diningMode: 'Online Order',
-            diningRef: 'Swiggy #SW-882',
-            items: [
-              { name: 'Full South Indian Meals', qty: 4, price: 150, note: '' },
-              { name: 'Famous Madurai Jigarthanda', qty: 2, price: 95, note: '' }
-            ],
-            subtotal: 790,
-            discount: 0,
-            packingCharge: 20,
-            gstApplied: true,
-            sgst: 20.25,
-            cgst: 20.25,
-            total: 851,
-            paymentMode: 'UPI'
-          },
-          {
-            id: 'SKM-1045',
-            date: todayStr,
-            month: todayStr.slice(0, 7),
-            time: '14:35',
-            shift: 'Afternoon',
-            staffId: 'STF-02',
-            customerTier: 'Regular',
-            diningMode: 'Dine-In',
-            diningRef: 'Table 1',
-            items: [
-              { name: 'Chicken Dum Biryani', qty: 2, price: 200, note: 'Extra raita' },
-              { name: 'Mutton Sukka Varuval', qty: 1, price: 240, note: 'Spicy' },
+              { name: 'Chicken Dum Biryani', qty: 2, price: 200, note: '' },
               { name: 'Famous Madurai Jigarthanda', qty: 2, price: 80, note: '' }
-            ],
-            subtotal: 800,
-            discount: 0,
-            packingCharge: 0,
-            gstApplied: true,
-            sgst: 20.00,
-            cgst: 20.00,
-            total: 840,
-            paymentMode: 'Cash'
-          },
-          {
-            id: 'SKM-1046',
-            date: todayStr,
-            month: todayStr.slice(0, 7),
-            time: '15:10',
-            shift: 'Afternoon',
-            staffId: 'STF-02',
-            customerTier: 'Regular',
-            diningMode: 'Dine-In',
-            diningRef: 'Table 5',
-            items: [
-              { name: 'Full South Indian Meals', qty: 3, price: 130, note: '' },
-              { name: 'Paneer Butter Masala', qty: 1, price: 165, note: '' }
-            ],
-            subtotal: 555,
-            discount: 0,
-            packingCharge: 0,
-            gstApplied: true,
-            sgst: 13.88,
-            cgst: 13.88,
-            total: 583,
-            paymentMode: 'Card'
-          },
-          {
-            id: 'SKM-1047',
-            date: todayStr,
-            month: todayStr.slice(0, 7),
-            time: '15:45',
-            shift: 'Afternoon',
-            staffId: 'STF-02',
-            customerTier: 'Guest',
-            diningMode: 'Parcel / Takeaway',
-            diningRef: 'Parcel #P-18',
-            items: [
-              { name: 'Madurai Mutton Biryani', qty: 2, price: 285, note: '' },
-              { name: 'Kalaki / Masala Omelette', qty: 2, price: 50, note: '' }
-            ],
-            subtotal: 670,
-            discount: 0,
-            packingCharge: 10,
-            gstApplied: true,
-            sgst: 17.00,
-            cgst: 17.00,
-            total: 714,
-            splitCash: 300,
-            splitUpi: 414,
-            paymentMode: 'Split'
-          },
-          {
-            id: 'SKM-1048',
-            date: todayStr,
-            month: todayStr.slice(0, 7),
-            time: '16:20',
-            shift: 'Afternoon',
-            staffId: 'STF-03',
-            customerTier: 'Guest',
-            diningMode: 'Online Order',
-            diningRef: 'Zomato #ZM-419',
-            items: [
-              { name: 'Famous Madurai Jigarthanda', qty: 4, price: 95, note: 'Pack ice separately' },
-              { name: 'Onion Pakoda & Bajji Platter', qty: 3, price: 60, note: '' }
             ],
             subtotal: 560,
             discount: 0,
-            packingCharge: 10,
+            packingCharge: 0,
             gstApplied: true,
-            sgst: 14.25,
-            cgst: 14.25,
-            total: 599,
-            paymentMode: 'UPI'
-          },
-          {
-            id: 'SKM-1049',
-            date: todayStr,
-            month: todayStr.slice(0, 7),
-            time: '16:50',
-            shift: 'Afternoon',
-            staffId: 'STF-03',
-            customerTier: 'Regular',
-            diningMode: 'Parcel / Takeaway',
-            diningRef: 'Parcel #P-21',
-            items: [
-              { name: 'Special Masala Tea', qty: 6, price: 25, note: 'Flask pack' },
-              { name: 'Medhu Vada (2 Nos)', qty: 4, price: 35, note: '' }
-            ],
-            subtotal: 290,
-            discount: 0,
-            packingCharge: 10,
-            gstApplied: true,
-            sgst: 7.50,
-            cgst: 7.50,
-            total: 315,
-            paymentMode: 'Cash'
+            sgst: 14.00,
+            cgst: 14.00,
+            total: 588,
+            isVoided: false
           }
+        ],
+        bills: [
+          { id: 'SKM-1018', date: prevMonthDate2, month: prevMonthDate2.slice(0, 7), time: '14:25', shift: 'Afternoon', staffId: 'STF-02', customerTier: 'Guest', diningMode: 'Dine-In', diningRef: 'Table 8', items: [{ name: 'Madurai Mutton Biryani', qty: 4, price: 285, note: '' }], subtotal: 1140, discount: 0, packingCharge: 0, gstApplied: true, sgst: 28.50, cgst: 28.50, total: 1197, paymentMode: 'Card', isVoided: false },
+          { id: 'SKM-1025', date: prevMonthDate1, month: prevMonthDate1.slice(0, 7), time: '19:45', shift: 'Night', staffId: 'STF-04', customerTier: 'Regular', diningMode: 'Parcel', diningRef: 'Parcel #P-09', items: [{ name: 'Chettinad Chicken Gravy', qty: 3, price: 195, note: '' }], subtotal: 585, discount: 0, packingCharge: 20, gstApplied: true, sgst: 15.13, cgst: 15.13, total: 635, paymentMode: 'UPI', isVoided: false },
+          { id: 'SKM-1031', date: curMonthEarlyStr, month: curMonthEarlyStr.slice(0, 7), time: '13:30', shift: 'Morning', staffId: 'STF-01', customerTier: 'Regular', diningMode: 'Dine-In', diningRef: 'Table 5', items: [{ name: 'Full South Indian Meals', qty: 6, price: 130, note: '' }], subtotal: 780, discount: 0, packingCharge: 0, gstApplied: true, sgst: 19.50, cgst: 19.50, total: 819, paymentMode: 'Cash', isVoided: false },
+          { id: 'SKM-1038', date: yesterdayStr, month: yesterdayStr.slice(0, 7), time: '13:50', shift: 'Morning', staffId: 'STF-01', customerTier: 'Regular', diningMode: 'Dine-In', diningRef: 'Table 9', items: [{ name: 'Full South Indian Meals', qty: 5, price: 130, note: '' }], subtotal: 650, discount: 0, packingCharge: 0, gstApplied: true, sgst: 16.25, cgst: 16.25, total: 683, paymentMode: 'Cash', isVoided: false },
+          { id: 'SKM-1041', date: todayStr, month: todayStr.slice(0, 7), time: '08:15', shift: 'Morning', staffId: 'STF-01', customerTier: 'Regular', diningMode: 'Dine-In', diningRef: 'Table 3', items: [{ name: 'Ghee Roast Dosa', qty: 2, price: 80, note: '' }, { name: 'Kumbakonam Filter Coffee', qty: 3, price: 30, note: '' }], subtotal: 250, discount: 0, packingCharge: 0, gstApplied: true, sgst: 6.25, cgst: 6.25, total: 263, paymentMode: 'Cash', isVoided: false },
+          { id: 'SKM-1045', date: todayStr, month: todayStr.slice(0, 7), time: '14:35', shift: 'Afternoon', staffId: 'STF-02', customerTier: 'Regular', diningMode: 'Dine-In', diningRef: 'Table 1', items: [{ name: 'Chicken Dum Biryani', qty: 2, price: 200, note: '' }, { name: 'Mutton Sukka Varuval', qty: 1, price: 240, note: '' }], subtotal: 640, discount: 0, packingCharge: 0, gstApplied: true, sgst: 16.00, cgst: 16.00, total: 672, paymentMode: 'Cash', isVoided: false },
+          { id: 'SKM-1048', date: todayStr, month: todayStr.slice(0, 7), time: '16:20', shift: 'Afternoon', staffId: 'STF-03', customerTier: 'Guest', diningMode: 'Online Order', diningRef: 'Zomato #ZM-419', items: [{ name: 'Famous Madurai Jigarthanda', qty: 4, price: 95, note: '' }], subtotal: 380, discount: 0, packingCharge: 10, gstApplied: true, sgst: 9.75, cgst: 9.75, total: 410, paymentMode: 'UPI', isVoided: false }
         ],
         activeShift: 'Afternoon',
         activeStaffId: 'STF-02',
         parcelCounter: 22,
-        billCounter: 1050,
-        pendingBills: []
+        billCounter: 1051
       };
     }
 
-    // -------------------------------------------------------------------------
-    // 2. LOAD & SAVE STATE TO LOCALSTORAGE (WITH DATE & DUAL-PRICE MIGRATION)
-    // -------------------------------------------------------------------------
     let DB = loadFromStorage();
 
     function loadFromStorage() {
@@ -1942,21 +1491,14 @@
             });
             parsed.bills = parsed.bills.map(b => {
               const d = b.date || todayStr;
-              return {
-                ...b,
-                date: d,
-                month: b.month || d.slice(0, 7),
-                customerTier: b.customerTier || 'Regular'
-              };
+              return { ...b, date: d, month: b.month || d.slice(0, 7), customerTier: b.customerTier || 'Regular', isVoided: Boolean(b.isVoided) };
             });
-            if (!Array.isArray(parsed.pendingBills)) {
-              parsed.pendingBills = [];
-            }
+            parsed.pendingBills = Array.isArray(parsed.pendingBills) ? parsed.pendingBills.map(pb => ({ ...pb, isVoided: Boolean(pb.isVoided) })) : [];
             return parsed;
           }
         }
       } catch (e) {
-        console.error('Failed to load POS data from localStorage:', e);
+        console.error('Failed to load POS data:', e);
       }
       const def = getDefaultData();
       saveToStorage(def);
@@ -1967,83 +1509,53 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(dataObj));
       } catch (e) {
-        console.error('Failed to save POS data to localStorage:', e);
+        console.error('Failed to save POS data:', e);
       }
     }
 
-    // Ephemeral UI Session State
+    let savedPrinterConfig = { printerName: 'Epson TM-T82 / TM-T88 Thermal', paperSize: '80mm' };
+    try {
+      const pRaw = localStorage.getItem('skm_pos_printer_settings');
+      if (pRaw) {
+        const pParsed = JSON.parse(pRaw);
+        if (pParsed && pParsed.paperSize) savedPrinterConfig = pParsed;
+      }
+    } catch (e) {}
+
     const TODAY_ISO = getLocalISODate(0);
     const CURRENT_MONTH_ISO = TODAY_ISO.slice(0, 7);
 
-    const savedPrinterSettings = (() => {
-      try {
-        return JSON.parse(localStorage.getItem('skm_pos_printer_settings')) || {};
-      } catch (e) {
-        return {};
-      }
-    })();
-
     let uiState = {
       activeTab: 'pos',
+      isAdminLoggedIn: sessionStorage.getItem('skm_admin_unlocked') === 'true',
       selectedCategory: 'All',
       searchQuery: '',
-      customerTier: 'Regular', // 'Regular' | 'Guest'
+      customerTier: 'Regular',
       diningMode: 'Dine-In',
       diningRef: 'Table 4',
       cart: [
-        { id: 'FD-102', name: 'Madurai Kari Dosa', regularPrice: 170, guestPrice: 195, price: 170, qty: 1, note: 'Medium spicy' },
-        { id: 'FD-103', name: 'Bun Parotta (2 Nos)', regularPrice: 65, guestPrice: 75, price: 65, qty: 2, note: 'Extra salna' }
+        { id: 'FD-102', name: 'Madurai Kari Dosa', regularPrice: 170, guestPrice: 195, price: 170, qty: 1, note: '' },
+        { id: 'FD-103', name: 'Bun Parotta (2 Nos)', regularPrice: 65, guestPrice: 75, price: 65, qty: 2, note: '' }
       ],
+      expandedNoteIndices: {},
       discountType: 'percent',
       discountValue: 0,
       packingCharge: 0,
       applyGst: true,
       paymentMode: 'Cash',
-      paperSize: savedPrinterSettings.paperSize || '80mm', // '80mm' | '58mm' | 'a4'
-      defaultPrinterName: savedPrinterSettings.printerName || 'Epson TM-T82 / TM-T88 Thermal',
-      pendingSetupPaperSize: savedPrinterSettings.paperSize || '80mm',
-      collectionDateFilter: TODAY_ISO, // 'YYYY-MM-DD' or '' for all
-      auditMonthFilter: CURRENT_MONTH_ISO, // 'YYYY-MM' or 'All'
+      defaultPrinterName: savedPrinterConfig.printerName,
+      paperSize: savedPrinterConfig.paperSize,
+      pendingSetupPaperSize: savedPrinterConfig.paperSize,
+      collectionDateFilter: TODAY_ISO,
+      auditMonthFilter: CURRENT_MONTH_ISO,
       auditDateFrom: '',
       auditDateTo: '',
       dailySummaryVisible: true,
-      expandedNoteIndices: {},
-      isAdminLoggedIn: sessionStorage.getItem('skm_admin_unlocked') === 'true',
       reconcileTargetStaffId: null,
       settleTargetPendingId: null,
       settlePaymentMode: 'Cash',
       confirmCallback: null
     };
-
-    function updateAdminVisibility() {
-      const isAdmin = Boolean(uiState.isAdminLoggedIn);
-      document.querySelectorAll('.admin-only-tab').forEach(tabBtn => {
-        tabBtn.classList.toggle('hidden', !isAdmin);
-      });
-
-      const authBtn = document.getElementById('btn-admin-auth');
-      const authLabel = document.getElementById('admin-auth-label');
-      const authIcon = document.getElementById('admin-auth-icon');
-
-      if (authBtn && authLabel && authIcon) {
-        if (isAdmin) {
-          authBtn.className = 'bg-emerald-900/90 hover:bg-emerald-800 border border-emerald-600 text-emerald-200 text-xs font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 cursor-pointer';
-          authLabel.textContent = 'Admin Active (Logout)';
-          authIcon.setAttribute('data-lucide', 'shield-check');
-        } else {
-          authBtn.className = 'bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 text-xs font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 cursor-pointer';
-          authLabel.textContent = 'Admin Login';
-          authIcon.setAttribute('data-lucide', 'shield-alert');
-        }
-      }
-
-      if (!isAdmin && ['menu', 'staff', 'audit'].includes(uiState.activeTab)) {
-        switchTab('pos');
-      }
-      renderPendingBillsSidebar();
-      renderAuditLogTab();
-      lucide.createIcons();
-    }
 
     function getItemTierPrice(item, tier = uiState.customerTier) {
       const reg = typeof item.regularPrice === 'number' ? item.regularPrice : (item.price || 0);
@@ -2051,9 +1563,6 @@
       return tier === 'Guest' ? gst : reg;
     }
 
-    // -------------------------------------------------------------------------
-    // 3. HELPERS (CURRENCY, INITIALS, TOASTS, CONFIRMATION MODAL)
-    // -------------------------------------------------------------------------
     function formatINR(amount) {
       return new Intl.NumberFormat('en-IN', {
         style: 'currency',
@@ -2064,32 +1573,20 @@
     }
 
     function getInitials(name) {
-      return (name || 'ST')
-        .trim()
-        .split(/\s+/)
-        .slice(0, 2)
-        .map(w => w[0]?.toUpperCase() || '')
-        .join('') || 'ST';
+      return (name || 'ST').trim().split(/\s+/).slice(0, 2).map(w => w[0]?.toUpperCase() || '').join('') || 'ST';
     }
 
     function showToast(title, message, type = 'success') {
       const container = document.getElementById('toast-container');
+      if (!container) return;
       const toast = document.createElement('div');
       const styleMap = {
         success: 'bg-slate-900 border-emerald-500 text-white',
         warning: 'bg-amber-950 border-amber-500 text-amber-50',
         error: 'bg-rose-950 border-rose-500 text-rose-50'
       };
-      const iconMap = {
-        success: 'check-circle-2',
-        warning: 'alert-triangle',
-        error: 'alert-circle'
-      };
-      const iconColorMap = {
-        success: 'text-emerald-400',
-        warning: 'text-amber-400',
-        error: 'text-rose-400'
-      };
+      const iconMap = { success: 'check-circle-2', warning: 'alert-triangle', error: 'alert-circle' };
+      const iconColorMap = { success: 'text-emerald-400', warning: 'text-amber-400', error: 'text-rose-400' };
 
       toast.className = `pointer-events-auto flex items-start gap-3 px-4 py-3 rounded-xl border-l-4 shadow-xl transition-all duration-300 transform translate-y-2 opacity-0 max-w-sm ${styleMap[type]}`;
       toast.innerHTML = `
@@ -2101,12 +1598,11 @@
       `;
       container.appendChild(toast);
       lucide.createIcons();
-
       requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
       setTimeout(() => {
         toast.classList.add('opacity-0', 'translate-y-2');
         setTimeout(() => toast.remove(), 300);
-      }, 3400);
+      }, 3200);
     }
 
     function openConfirmModal(title, message, proceedBtnText, onConfirm) {
@@ -2131,8 +1627,31 @@
       if (el) el.textContent = `${dateStr} • ${timeStr}`;
     }
 
+    function updateAdminVisibility() {
+      const authBtn = document.getElementById('btn-admin-auth');
+      const authLabel = document.getElementById('admin-auth-label');
+      const authIcon = document.getElementById('admin-auth-icon');
+      const adminTabs = document.querySelectorAll('.admin-only-tab');
+
+      if (uiState.isAdminLoggedIn) {
+        authBtn.className = 'bg-emerald-900/90 hover:bg-emerald-800 border border-emerald-500/60 text-emerald-200 text-xs font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 cursor-pointer';
+        authLabel.textContent = 'Admin Active (Logout)';
+        authIcon.setAttribute('data-lucide', 'shield-check');
+        adminTabs.forEach(t => t.classList.remove('hidden'));
+      } else {
+        authBtn.className = 'bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 text-xs font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 cursor-pointer';
+        authLabel.textContent = 'Admin Login';
+        authIcon.setAttribute('data-lucide', 'shield-alert');
+        adminTabs.forEach(t => t.classList.add('hidden'));
+        if (['menu', 'staff', 'audit'].includes(uiState.activeTab)) {
+          switchTab('pos');
+        }
+      }
+      lucide.createIcons();
+    }
+
     // -------------------------------------------------------------------------
-    // 4. FINANCIAL METRICS CALCULATIONS (DATE-AWARE)
+    // 4. FINANCIAL METRICS CALCULATIONS (EXCLUDES VOIDED BILLS)
     // -------------------------------------------------------------------------
     function getStaffMetrics(staffId, shiftFilter = 'All', dateFilter = getLocalISODate(0)) {
       const staff = DB.staff.find(s => s.id === staffId);
@@ -2146,18 +1665,12 @@
         return matchStaff && matchShift && matchDate;
       });
 
-      let cashSales = 0;
-      let upiSales = 0;
-      let cardSales = 0;
-
+      let cashSales = 0, upiSales = 0, cardSales = 0;
       relevantBills.forEach(bill => {
-        if (bill.paymentMode === 'Cash') {
-          cashSales += bill.total;
-        } else if (bill.paymentMode === 'UPI') {
-          upiSales += bill.total;
-        } else if (bill.paymentMode === 'Card') {
-          cardSales += bill.total;
-        } else if (bill.paymentMode === 'Split') {
+        if (bill.paymentMode === 'Cash') cashSales += bill.total;
+        else if (bill.paymentMode === 'UPI') upiSales += bill.total;
+        else if (bill.paymentMode === 'Card') cardSales += bill.total;
+        else if (bill.paymentMode === 'Split') {
           cashSales += (bill.splitCash || 0);
           upiSales += (bill.splitUpi || 0);
         }
@@ -2165,22 +1678,12 @@
 
       const totalSales = cashSales + upiSales + cardSales;
       const expectedCashInDrawer = staff.openingFloat + cashSales;
-
       let variance = null;
       if (staff.status === 'Handed Over' && staff.actualCashCounted !== null) {
         variance = Number((staff.actualCashCounted - expectedCashInDrawer).toFixed(2));
       }
 
-      return {
-        staff,
-        billsCount: relevantBills.length,
-        cashSales,
-        upiSales,
-        cardSales,
-        totalSales,
-        expectedCashInDrawer,
-        variance
-      };
+      return { staff, billsCount: relevantBills.length, cashSales, upiSales, cardSales, totalSales, expectedCashInDrawer, variance };
     }
 
     function calculateOrderTotals() {
@@ -2191,26 +1694,22 @@
       } else {
         discount = Math.min(subtotal, Math.max(0, uiState.discountValue));
       }
-
       const discountedFood = Math.max(0, subtotal - discount);
       const packing = uiState.cart.length > 0 ? Math.max(0, uiState.packingCharge) : 0;
       const taxable = discountedFood + packing;
-
       const sgst = uiState.applyGst ? taxable * 0.025 : 0;
       const cgst = uiState.applyGst ? taxable * 0.025 : 0;
       const grandTotal = Math.round(taxable + sgst + cgst);
-
       return { subtotal, discount, packing, sgst, cgst, grandTotal };
     }
 
     // -------------------------------------------------------------------------
-    // 5. TOP HEADER & SHIFT / CASHIER DROPDOWNS RENDER
+    // 5. TOP BAR, MENU GRID, CART & 2-STEP BILLING QUEUE RENDERING
     // -------------------------------------------------------------------------
     function renderTopBar() {
       const shiftSelect = document.getElementById('active-shift-select');
       const staffSelect = document.getElementById('active-staff-select');
 
-      // Populate Shifts
       shiftSelect.innerHTML = DB.shifts.map(sh =>
         `<option value="${sh.id}" class="bg-slate-900 text-white">${sh.label} (${sh.timing})</option>`
       ).join('');
@@ -2219,12 +1718,7 @@
       }
       shiftSelect.value = DB.activeShift;
 
-      // Populate Employees
-      if (DB.staff.length === 0) {
-        DB.staff = getDefaultData().staff;
-        saveToStorage();
-      }
-      if (!DB.staff.some(s => s.id === DB.activeStaffId)) {
+      if (!DB.staff.some(s => s.id === DB.activeStaffId) && DB.staff.length > 0) {
         DB.activeStaffId = DB.staff[0].id;
       }
 
@@ -2243,40 +1737,39 @@
       document.getElementById('nav-active-staff-label').textContent = `${activeStaff.name} (Today ${DB.activeShift}):`;
       document.getElementById('nav-active-staff-total').textContent = formatINR(activeMetrics.totalSales);
 
-      // Update Tab Badges
+      const paperLabel = uiState.paperSize === '58mm' ? '58mm Mini' : uiState.paperSize === 'a4' ? 'A4 Sheet' : '80mm Thermal';
+      document.getElementById('nav-printer-badge-label').textContent = paperLabel;
+
       document.getElementById('badge-menu-count').textContent = DB.menu.length;
       document.getElementById('badge-staff-count').textContent = DB.staff.length;
       document.getElementById('badge-tx-count').textContent = DB.bills.length;
 
-      const printerBadgeLabel = document.getElementById('nav-printer-badge-label');
-      if (printerBadgeLabel) {
-        const sizeLabel = uiState.paperSize === '58mm' ? '58mm Mini' : uiState.paperSize === 'a4' ? 'A4 Sheet' : '80mm Thermal';
-        printerBadgeLabel.textContent = `${sizeLabel}`;
-        document.getElementById('btn-printer-setup').title = `Default Printer: ${uiState.defaultPrinterName} (${sizeLabel})`;
-      }
-
-      // Locked Shift State
       const lockedBanner = document.getElementById('shift-locked-banner');
-      const completeBtn = document.getElementById('btn-complete-sale');
-      const printPendingBtn = document.getElementById('btn-print-pending-bill');
-      const kotBtn = document.getElementById('btn-print-kot');
-
       if (activeStaff.status === 'Handed Over') {
         lockedBanner.classList.remove('hidden');
-        completeBtn.disabled = true;
-        if (printPendingBtn) printPendingBtn.disabled = true;
-        kotBtn.disabled = true;
       } else {
         lockedBanner.classList.add('hidden');
-        completeBtn.disabled = uiState.cart.length === 0;
-        if (printPendingBtn) printPendingBtn.disabled = uiState.cart.length === 0;
-        kotBtn.disabled = uiState.cart.length === 0;
       }
     }
 
-    // -------------------------------------------------------------------------
-    // 6. TAB 1: COMPACT POS MENU (ONLY NAME & PRICE) & SPACIOUS CURRENT ORDER
-    // -------------------------------------------------------------------------
+    function getOccupiedTablesSet() {
+      const occupied = new Set();
+      (DB.pendingBills || []).forEach(pb => {
+        if (!pb.isVoided && pb.diningMode === 'Dine-In' && pb.diningRef) {
+          occupied.add(pb.diningRef);
+        }
+      });
+      if (uiState.diningMode === 'Dine-In' && uiState.cart.length > 0 && uiState.diningRef) {
+        occupied.add(uiState.diningRef);
+      }
+      return occupied;
+    }
+
+    window.selectDiningTable = function(tableName) {
+      uiState.diningRef = tableName;
+      renderDiningSubSelector();
+    };
+
     function renderDiningSubSelector() {
       const container = document.getElementById('dining-sub-selector');
       if (!container) return;
@@ -2284,21 +1777,43 @@
       if (uiState.diningMode === 'Dine-In') {
         const tables = Array.from({ length: 14 }, (_, i) => `Table ${i + 1}`);
         if (!tables.includes(uiState.diningRef)) uiState.diningRef = 'Table 1';
+        const occupiedSet = getOccupiedTablesSet();
+
         container.innerHTML = `
-          <div class="flex items-center justify-between bg-white border border-slate-200 rounded-xl px-3 py-1.5">
-            <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Dining Table</span>
-            <select id="dining-ref-select" class="text-xs font-extrabold text-amber-900 bg-transparent focus:outline-none cursor-pointer">
-              ${tables.map(t => `<option value="${t}" ${uiState.diningRef === t ? 'selected' : ''}>${t}</option>`).join('')}
-            </select>
+          <div class="bg-white border border-slate-200 rounded-xl p-2 space-y-1.5">
+            <div class="flex items-center justify-between text-[10px]">
+              <span class="font-bold uppercase text-slate-500">Select Table: <strong class="text-slate-900">${uiState.diningRef}</strong></span>
+              <span class="flex items-center gap-2 font-semibold">
+                <span class="inline-flex items-center gap-1 text-rose-700"><span class="w-2 h-2 rounded-full bg-rose-600"></span>Occupied (${occupiedSet.size})</span>
+                <span class="inline-flex items-center gap-1 text-slate-500"><span class="w-2 h-2 rounded-full bg-slate-300"></span>Free</span>
+              </span>
+            </div>
+            <div class="grid grid-cols-7 gap-1">
+              ${tables.map((t, idx) => {
+                const isSelected = uiState.diningRef === t;
+                const isOccupied = occupiedSet.has(t);
+                let btnClass = 'py-1 rounded-lg text-[11px] font-bold transition cursor-pointer border ';
+                if (isOccupied) {
+                  btnClass += isSelected
+                    ? 'bg-rose-600 text-white border-rose-800 ring-2 ring-rose-400 shadow-xs'
+                    : 'bg-rose-600 hover:bg-rose-700 text-white border-rose-700';
+                } else {
+                  btnClass += isSelected
+                    ? 'bg-amber-600 text-white border-amber-700 shadow-xs'
+                    : 'bg-slate-50 hover:bg-slate-200 text-slate-700 border-slate-200';
+                }
+                return `<button type="button" onclick="selectDiningTable('${t}')" class="${btnClass}" title="${t}${isOccupied ? ' (Occupied - Unsettled)' : ' (Available)'}">T${idx + 1}</button>`;
+              }).join('')}
+            </div>
           </div>
         `;
       } else if (uiState.diningMode === 'Parcel') {
         const token = `Parcel #P-${String(DB.parcelCounter).padStart(2, '0')}`;
         uiState.diningRef = token;
         container.innerHTML = `
-          <div class="flex items-center justify-between bg-white border border-slate-200 rounded-xl px-3 py-1.5">
-            <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">Parcel Token</span>
-            <input id="dining-ref-select" type="text" value="${token}" class="text-right text-xs font-extrabold text-amber-900 bg-transparent focus:outline-none w-32" />
+          <div class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl px-3 py-1.5">
+            <label for="dining-ref-select" class="text-[11px] font-bold text-slate-600">Parcel Token:</label>
+            <input id="dining-ref-select" type="text" value="${token}" class="text-right text-xs font-extrabold text-amber-900 bg-transparent focus:outline-none w-36" />
           </div>
         `;
       } else {
@@ -2321,16 +1836,15 @@
         const matchCat = uiState.selectedCategory === 'All' || item.category === uiState.selectedCategory;
         const matchQ = !q ||
           item.name.toLowerCase().includes(q) ||
-          (item.code && item.code.toLowerCase().includes(q));
+          (item.code && item.code.toLowerCase().includes(q)) ||
+          item.category.toLowerCase().includes(q);
         return matchCat && matchQ;
       });
     }
 
     function renderPosMenu() {
       const categories = ['All', ...Array.from(new Set(DB.menu.map(m => m.category)))];
-      if (!categories.includes(uiState.selectedCategory)) {
-        uiState.selectedCategory = 'All';
-      }
+      if (!categories.includes(uiState.selectedCategory)) uiState.selectedCategory = 'All';
 
       const catContainer = document.getElementById('category-filters');
       catContainer.innerHTML = categories.map(cat => {
@@ -2342,60 +1856,41 @@
         `;
       }).join('');
 
-      const clearSearchBtn = document.getElementById('btn-clear-search');
-      if (clearSearchBtn) {
-        clearSearchBtn.classList.toggle('hidden', !uiState.searchQuery.trim());
-      }
+      const clearBtn = document.getElementById('btn-clear-search');
+      if (uiState.searchQuery) clearBtn.classList.remove('hidden');
+      else clearBtn.classList.add('hidden');
 
       const filtered = getFilteredPosMenu();
-
       const grid = document.getElementById('catalog-grid');
       if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full bg-white border border-slate-200 rounded-2xl p-10 text-center text-slate-500 text-sm">
-            No dishes found matching "${uiState.searchQuery}".
-          </div>
-        `;
+        grid.innerHTML = `<div class="col-span-full bg-white border border-slate-200 rounded-2xl p-8 text-center text-slate-500 text-xs">No dishes found matching "${uiState.searchQuery}".</div>`;
         return;
       }
 
       grid.innerHTML = filtered.map(item => {
         const activePrice = getItemTierPrice(item, uiState.customerTier);
         const outOfStock = item.inStock === false;
-        const inCartItem = uiState.cart.find(c => c.id === item.id);
-        const inCartQty = inCartItem ? inCartItem.qty : 0;
+        const inCart = uiState.cart.find(c => c.id === item.id);
         const dotColor = item.tag === 'Veg' ? 'bg-emerald-600' : item.tag === 'Non-Veg' ? 'bg-rose-600' : 'bg-amber-500';
         const borderDot = item.tag === 'Veg' ? 'border-emerald-600' : item.tag === 'Non-Veg' ? 'border-rose-600' : 'border-amber-500';
 
         return `
-          <div onclick="${outOfStock ? '' : `addToCart('${item.id}')`}" class="group relative rounded-2xl p-3.5 transition flex flex-col justify-between gap-2.5 select-none ${
-            outOfStock
-              ? 'bg-white border border-slate-200 opacity-50 cursor-not-allowed'
-              : inCartQty > 0
-                ? 'bg-amber-50/70 border-2 border-amber-500 shadow-sm cursor-pointer active:scale-[0.98]'
-                : 'bg-white border border-slate-200/90 hover:border-amber-500 shadow-2xs hover:shadow-md cursor-pointer active:scale-[0.98]'
-          }">
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex items-start gap-2 min-w-0">
-                <span class="w-3.5 h-3.5 mt-0.5 rounded-xs border ${borderDot} flex items-center justify-center shrink-0">
-                  <span class="w-1.5 h-1.5 rounded-full ${dotColor}"></span>
-                </span>
-                <h3 class="font-bold text-slate-900 text-sm leading-snug group-hover:text-amber-800 transition line-clamp-2">${item.name}</h3>
-              </div>
-              ${inCartQty > 0 ? `
-                <span class="px-2 py-0.5 rounded-full bg-amber-600 text-white text-[11px] font-extrabold tabular-nums shrink-0 shadow-2xs">
-                  ${inCartQty}×
-                </span>
-              ` : ''}
+          <div onclick="${outOfStock ? '' : `addToCart('${item.id}')`}" class="group relative bg-white border ${inCart ? 'border-amber-500 ring-1 ring-amber-400/50 bg-amber-50/20' : 'border-slate-200/90 hover:border-amber-500'} rounded-2xl p-3.5 shadow-2xs hover:shadow-md transition flex flex-col justify-between min-h-[104px] ${outOfStock ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer active:scale-[0.98]'}">
+            ${inCart ? `<span class="absolute -top-2 -right-2 px-2 py-0.5 rounded-full bg-amber-600 text-white text-[11px] font-extrabold shadow-sm tabular-nums">${inCart.qty}×</span>` : ''}
+            <div class="flex items-start gap-2">
+              <span class="w-3.5 h-3.5 rounded-xs border ${borderDot} flex items-center justify-center shrink-0 mt-0.5">
+                <span class="w-1.5 h-1.5 rounded-full ${dotColor}"></span>
+              </span>
+              <h3 class="font-bold text-slate-900 text-xs sm:text-sm leading-snug group-hover:text-amber-800 transition line-clamp-2">${item.name}</h3>
             </div>
 
-            <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-1.5">
-              <span class="text-base font-extrabold ${uiState.customerTier === 'Guest' ? 'text-amber-800' : 'text-emerald-700'} tabular-nums">
+            <div class="mt-3 pt-2 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-sm sm:text-base font-extrabold ${uiState.customerTier === 'Guest' ? 'text-amber-800' : 'text-emerald-700'} tabular-nums">
                 ${formatINR(activePrice)}
               </span>
               ${outOfStock
-                ? `<span class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 text-[10px] font-bold">Out</span>`
-                : `<span class="px-2.5 py-1 rounded-lg ${inCartQty > 0 ? 'bg-amber-600 text-white' : 'bg-amber-50 group-hover:bg-amber-600 text-amber-800 group-hover:text-white'} text-xs font-extrabold transition">+ Add</span>`
+                ? `<span class="text-[10px] font-bold text-rose-600">Out</span>`
+                : `<span class="px-2 py-0.5 rounded-lg bg-amber-50 group-hover:bg-amber-600 text-amber-800 group-hover:text-white text-[11px] font-bold transition">+ Add</span>`
               }
             </div>
           </div>
@@ -2417,7 +1912,6 @@
         }
       });
 
-      // Sync Cart Item Prices with Active Customer Rate Tier
       uiState.cart.forEach(cItem => {
         const liveMenu = DB.menu.find(m => m.id === cItem.id);
         if (liveMenu) {
@@ -2428,59 +1922,44 @@
         cItem.price = getItemTierPrice(cItem, uiState.customerTier);
       });
 
-      // Update Live Selected Items Count Badge & Footer Label
-      const totalQty = uiState.cart.reduce((sum, i) => sum + i.qty, 0);
-      const countBadge = document.getElementById('cart-items-count-badge');
-      if (countBadge) {
-        countBadge.textContent = uiState.cart.length === 0
-          ? '0 Items'
-          : `${uiState.cart.length} ${uiState.cart.length === 1 ? 'Item' : 'Items'} • ${totalQty} Qty`;
-      }
-      const footerQtyLabel = document.getElementById('total-qty-footer-label');
-      if (footerQtyLabel) {
-        footerQtyLabel.textContent = uiState.cart.length === 0
-          ? 'Ready for next order'
-          : `${uiState.cart.length} ${uiState.cart.length === 1 ? 'dish' : 'dishes'} (${totalQty} total qty)`;
-      }
+      const totalUnits = uiState.cart.reduce((acc, i) => acc + i.qty, 0);
+      document.getElementById('cart-items-count-badge').textContent = `${uiState.cart.length} Dishes (${totalUnits} Qty)`;
+      document.getElementById('total-qty-footer-label').textContent = totalUnits > 0 ? `${totalUnits} total items in order` : 'Ready for next order';
 
       const container = document.getElementById('cart-items-container');
       if (uiState.cart.length === 0) {
         container.innerHTML = `
-          <div class="py-14 text-center text-slate-400 space-y-2">
-            <i data-lucide="shopping-bag" class="w-10 h-10 mx-auto text-slate-300"></i>
-            <div class="text-sm font-bold text-slate-600">No dishes selected yet</div>
-            <div class="text-xs text-slate-400">Tap any dish card or press Enter in search to add</div>
+          <div class="py-12 text-center text-slate-400 space-y-1.5">
+            <i data-lucide="shopping-bag" class="w-9 h-9 mx-auto text-slate-300"></i>
+            <div class="text-sm font-bold text-slate-500">Order ticket is empty</div>
+            <div class="text-xs">Tap any dish on the left to add</div>
           </div>
         `;
       } else {
         container.innerHTML = uiState.cart.map((item, idx) => {
-          const hasNote = Boolean(item.note && item.note.trim());
-          const showNoteInput = hasNote || Boolean(uiState.expandedNoteIndices[idx]);
+          const showNote = Boolean(uiState.expandedNoteIndices[idx]) || Boolean(item.note);
           return `
-            <div class="py-3 px-0.5 space-y-2">
+            <div class="py-3 space-y-2">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex-1 min-w-0">
-                  <div class="text-sm sm:text-[15px] font-bold text-slate-900 leading-snug">${idx + 1}. ${item.name}</div>
-                  <div class="flex items-center gap-2 mt-0.5">
-                    <span class="text-xs font-semibold text-slate-500 tabular-nums">${formatINR(item.price)} each</span>
-                    <button type="button" onclick="toggleCartItemNote(${idx})" class="text-[11px] font-bold text-amber-700 hover:text-amber-900 underline cursor-pointer">
-                      ${showNoteInput ? 'Hide note' : '+ Note'}
-                    </button>
-                  </div>
+                  <div class="text-sm font-bold text-slate-900 leading-snug">${item.name}</div>
+                  <div class="text-xs font-medium text-slate-500 tabular-nums">${formatINR(item.price)} each</div>
                 </div>
-
                 <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" onclick="updateCartQty(${idx}, -1)" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 active:bg-slate-300 text-slate-900 font-extrabold text-base flex items-center justify-center cursor-pointer transition">-</button>
-                  <input type="number" min="1" value="${item.qty}" onchange="setCartQtyDirect(${idx}, this.value)" class="w-11 h-8 text-center text-sm font-extrabold text-slate-900 border-2 border-slate-200 rounded-xl tabular-nums focus:outline-none focus:border-amber-500" />
-                  <button type="button" onclick="updateCartQty(${idx}, 1)" class="w-8 h-8 rounded-xl bg-amber-100 hover:bg-amber-200 active:bg-amber-300 text-amber-950 font-extrabold text-base flex items-center justify-center cursor-pointer transition">+</button>
-                  <span class="w-20 text-right text-sm sm:text-[15px] font-extrabold text-slate-900 tabular-nums">${formatINR(item.price * item.qty)}</span>
-                  <button type="button" onclick="removeCartItem(${idx})" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer transition" title="Remove Item">
-                    <i data-lucide="x" class="w-4 h-4"></i>
+                  <button type="button" onclick="updateCartQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-sm flex items-center justify-center cursor-pointer">-</button>
+                  <input type="number" min="1" value="${item.qty}" onchange="setCartQtyDirect(${idx}, this.value)" class="w-10 text-center text-sm font-extrabold text-slate-900 border border-slate-300 rounded-lg py-0.5 tabular-nums" />
+                  <button type="button" onclick="updateCartQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-sm flex items-center justify-center cursor-pointer">+</button>
+                  <span class="w-20 text-right text-sm font-extrabold text-slate-900 tabular-nums">${formatINR(item.price * item.qty)}</span>
+                  <button type="button" onclick="toggleCartNoteRow(${idx})" class="p-1.5 rounded-lg ${showNote ? 'bg-amber-100 text-amber-800' : 'text-slate-400 hover:text-amber-700'} cursor-pointer" title="Kitchen Note">
+                    <i data-lucide="message-square-plus" class="w-4 h-4"></i>
+                  </button>
+                  <button type="button" onclick="removeCartItem(${idx})" class="p-1.5 text-slate-400 hover:text-rose-600 cursor-pointer" title="Remove">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
                   </button>
                 </div>
               </div>
-              ${showNoteInput ? `
-                <input type="text" value="${item.note || ''}" oninput="updateCartNote(${idx}, this.value)" placeholder="Kitchen instruction (e.g. less spicy, extra chutney)..." class="w-full px-3 py-1.5 bg-amber-50/50 border border-amber-200 rounded-lg text-xs text-slate-800 focus:outline-none focus:border-amber-500" />
+              ${showNote ? `
+                <input type="text" value="${item.note || ''}" oninput="updateCartNote(${idx}, this.value)" placeholder="Kitchen note (e.g., less spicy, extra chutney)..." class="w-full px-3 py-1.5 bg-amber-50/60 border border-amber-200 rounded-lg text-xs text-slate-800 focus:outline-none focus:border-amber-500" />
               ` : ''}
             </div>
           `;
@@ -2513,19 +1992,11 @@
       if (uiState.applyGst) {
         gstRows.classList.remove('hidden');
         gstBadge.textContent = '5% ON';
-        gstBadge.className = 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-center';
+        extrasPill.textContent = 'GST 5% ON';
       } else {
         gstRows.classList.add('hidden');
         gstBadge.textContent = 'OFF';
-        gstBadge.className = 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 border border-slate-200 text-center';
-      }
-
-      if (extrasPill) {
-        const parts = [];
-        if (totals.discount > 0) parts.push(`Disc -${formatINR(totals.discount)}`);
-        if (totals.packing > 0) parts.push(`Pack +₹${totals.packing}`);
-        parts.push(uiState.applyGst ? 'GST 5% ON' : 'No GST');
-        extrasPill.textContent = parts.join(' • ');
+        extrasPill.textContent = 'GST OFF';
       }
 
       document.getElementById('summary-sgst').textContent = formatINR(totals.sgst);
@@ -2539,51 +2010,65 @@
       const activeStaff = DB.staff.find(s => s.id === DB.activeStaffId);
       const isClosed = activeStaff && activeStaff.status === 'Handed Over';
       document.getElementById('btn-complete-sale').disabled = isClosed || uiState.cart.length === 0;
-      const printPendingBtn = document.getElementById('btn-print-pending-bill');
-      if (printPendingBtn) printPendingBtn.disabled = isClosed || uiState.cart.length === 0;
+      document.getElementById('btn-print-pending-bill').disabled = isClosed || uiState.cart.length === 0;
       document.getElementById('btn-print-kot').disabled = isClosed || uiState.cart.length === 0;
 
-      renderPendingBillsSidebar();
+      renderDiningSubSelector();
+      renderPendingBillsQueue();
       lucide.createIcons();
     }
 
-    function renderPendingBillsSidebar() {
+    function syncSplitInputs(grandTotal) {
+      const cash = parseFloat(document.getElementById('split-cash-input').value) || 0;
+      const upi = parseFloat(document.getElementById('split-upi-input').value) || 0;
+      const msg = document.getElementById('split-validation-msg');
+      if (Math.abs((cash + upi) - grandTotal) < 0.01 && cash > 0 && upi > 0) {
+        msg.textContent = `Split matches Grand Total (${formatINR(grandTotal)})`;
+        msg.className = 'text-[10px] font-semibold text-emerald-700';
+      } else {
+        msg.textContent = `Split sum (${formatINR(cash + upi)}) must equal ${formatINR(grandTotal)}`;
+        msg.className = 'text-[10px] font-semibold text-rose-600';
+      }
+    }
+
+    function renderPendingBillsQueue() {
       const listEl = document.getElementById('pending-bills-list');
       const badgeEl = document.getElementById('pending-bills-count-badge');
       if (!listEl || !badgeEl) return;
 
-      const pending = DB.pendingBills || [];
-      const activeUnpaidCount = pending.filter(pb => !pb.isVoided).length;
+      const allPending = DB.pendingBills || [];
+      const activeUnpaidCount = allPending.filter(p => !p.isVoided).length;
       badgeEl.textContent = `${activeUnpaidCount} Unpaid`;
 
-      if (pending.length === 0) {
-        listEl.innerHTML = `
-          <div class="py-3 px-2 text-center text-[11px] text-amber-900/70">
-            No unpaid printed bills. Click <strong>1. Print Bill [F8]</strong> to hand bill to customer & continue next order.
-          </div>
-        `;
+      if (allPending.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-3 text-xs text-amber-900/70">No printed bills waiting for payment.</div>`;
         return;
       }
 
-      listEl.innerHTML = pending.map(pb => {
-        const itemsSummary = pb.items.map(i => `${i.qty}× ${i.name}`).join(', ');
-        if (pb.isVoided) {
+      listEl.innerHTML = allPending.slice().reverse().map(pb => {
+        const itemsText = pb.items.map(i => `${i.qty}× ${i.name}`).join(', ');
+        const isVoid = Boolean(pb.isVoided);
+
+        if (isVoid) {
           return `
-            <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-2.5 flex items-center justify-between gap-2 opacity-85">
-              <div class="min-w-0 flex-1 line-through text-rose-800/80">
+            <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-2.5 flex items-center justify-between gap-2 opacity-80">
+              <div class="min-w-0 flex-1 line-through text-slate-500">
                 <div class="flex items-center gap-1.5">
-                  <span class="text-xs font-extrabold tabular-nums">${pb.id}</span>
-                  <span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 text-[10px] font-bold">${pb.diningRef}</span>
-                  <span class="text-[10px] tabular-nums">${pb.printedAt}</span>
+                  <span class="text-xs font-extrabold text-rose-800">${pb.id}</span>
+                  <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-slate-200 text-slate-700">${pb.diningRef}</span>
+                  <span class="text-[10px]">• ${pb.printedAt}</span>
                 </div>
-                <div class="text-[11px] truncate mt-0.5" title="${itemsSummary}">${itemsSummary}</div>
+                <div class="text-[11px] truncate mt-0.5">${itemsText}</div>
+                <div class="text-xs font-extrabold tabular-nums mt-0.5">${formatINR(pb.total)}</div>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <span class="text-xs font-bold text-rose-700 line-through tabular-nums">${formatINR(pb.total)}</span>
-                <span class="px-2 py-0.5 rounded-md bg-rose-600 text-white text-[10px] font-extrabold uppercase tracking-wider">VOIDED</span>
+                <span class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 border border-rose-300 text-[10px] font-extrabold uppercase">VOIDED</span>
+                <button type="button" onclick="reprintPendingBill('${pb.id}')" class="px-2 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-700 cursor-pointer">
+                  View
+                </button>
                 ${uiState.isAdminLoggedIn ? `
-                  <button type="button" onclick="permanentlyDeleteVoidedPendingBill('${pb.id}')" class="p-1 rounded-lg bg-rose-100 hover:bg-rose-700 text-rose-700 hover:text-white transition cursor-pointer" title="Admin: Permanently Delete Voided Bill">
-                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  <button type="button" onclick="permanentDeletePendingBill('${pb.id}')" class="px-2 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold cursor-pointer" title="Admin Permanent Delete">
+                    Delete
                   </button>
                 ` : ''}
               </div>
@@ -2592,57 +2077,406 @@
         }
 
         return `
-          <div class="bg-white border border-amber-300 rounded-xl p-2.5 shadow-2xs flex items-center justify-between gap-2">
+          <div class="bg-white border border-amber-300/90 rounded-xl p-2.5 shadow-2xs flex items-center justify-between gap-2">
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5">
-                <span class="text-xs font-extrabold text-slate-900 tabular-nums">${pb.id}</span>
-                <span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold">${pb.diningRef}</span>
-                <span class="text-[10px] text-slate-400 tabular-nums">${pb.printedAt}</span>
+                <span class="text-xs font-extrabold text-slate-900">${pb.id}</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-600 text-white">${pb.diningRef}</span>
+                <span class="text-[10px] text-slate-400">• ${pb.printedAt}</span>
               </div>
-              <div class="text-[11px] text-slate-600 truncate mt-0.5" title="${itemsSummary}">${itemsSummary}</div>
+              <div class="text-[11px] text-slate-600 truncate mt-0.5" title="${itemsText}">${itemsText}</div>
+              <div class="text-sm font-extrabold text-amber-900 tabular-nums mt-0.5">${formatINR(pb.total)}</div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <span class="text-xs sm:text-sm font-extrabold text-slate-900 tabular-nums mr-1">${formatINR(pb.total)}</span>
-              <button type="button" onclick="reprintPendingBill('${pb.id}')" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer" title="Reprint Customer Bill">
-                <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+              <button type="button" onclick="reprintPendingBill('${pb.id}')" class="px-2 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold cursor-pointer" title="Reprint Unpaid Bill">
+                Reprint
               </button>
-              <button type="button" onclick="openSettlePendingModal('${pb.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-2xs cursor-pointer">
+              <button type="button" onclick="openSettlePendingModal('${pb.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-2xs cursor-pointer">
                 Settle
               </button>
-              <button type="button" onclick="cancelPendingBill('${pb.id}')" class="p-1 rounded-lg text-slate-400 hover:text-rose-600 cursor-pointer" title="Void / Strike Unpaid Bill">
-                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              <button type="button" onclick="voidPendingBill('${pb.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer" title="Void / Mark Wrong Bill">
+                <i data-lucide="ban" class="w-3.5 h-3.5"></i>
               </button>
             </div>
           </div>
         `;
       }).join('');
+
+      lucide.createIcons();
     }
 
-    window.toggleCartItemNote = function(idx) {
+    // -------------------------------------------------------------------------
+    // 6. POS CART INTERACTIONS & 2-STEP BILLING ACTIONS
+    // -------------------------------------------------------------------------
+    window.selectPosCategory = function(cat) {
+      uiState.selectedCategory = cat;
+      renderPosMenu();
+    };
+
+    window.addToCart = function(itemId) {
+      const activeStaff = DB.staff.find(s => s.id === DB.activeStaffId);
+      if (activeStaff && activeStaff.status === 'Handed Over') {
+        showToast('Counter Closed', `${activeStaff.name}'s shift is closed. Reopen counter or switch cashier.`, 'warning');
+        return;
+      }
+      const menuItem = DB.menu.find(m => m.id === itemId);
+      if (!menuItem || menuItem.inStock === false) return;
+
+      const existing = uiState.cart.find(c => c.id === itemId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        const tierPrice = getItemTierPrice(menuItem, uiState.customerTier);
+        uiState.cart.push({
+          id: menuItem.id,
+          name: menuItem.name,
+          regularPrice: menuItem.regularPrice,
+          guestPrice: menuItem.guestPrice,
+          price: tierPrice,
+          qty: 1,
+          note: ''
+        });
+      }
+      renderPosMenu();
+      renderOrderCart();
+    };
+
+    window.updateCartQty = function(idx, delta) {
+      if (!uiState.cart[idx]) return;
+      uiState.cart[idx].qty += delta;
+      if (uiState.cart[idx].qty <= 0) {
+        uiState.cart.splice(idx, 1);
+      }
+      renderPosMenu();
+      renderOrderCart();
+    };
+
+    window.setCartQtyDirect = function(idx, val) {
+      const qty = parseInt(val, 10);
+      if (isNaN(qty) || qty <= 0) {
+        uiState.cart.splice(idx, 1);
+      } else {
+        uiState.cart[idx].qty = qty;
+      }
+      renderPosMenu();
+      renderOrderCart();
+    };
+
+    window.removeCartItem = function(idx) {
+      uiState.cart.splice(idx, 1);
+      renderPosMenu();
+      renderOrderCart();
+    };
+
+    window.toggleCartNoteRow = function(idx) {
       uiState.expandedNoteIndices[idx] = !uiState.expandedNoteIndices[idx];
       renderOrderCart();
     };
 
-    function syncSplitInputs(grandTotal) {
-      const cash = parseFloat(document.getElementById('split-cash-input').value) || 0;
-      const upi = parseFloat(document.getElementById('split-upi-input').value) || 0;
-      const msg = document.getElementById('split-validation-msg');
-      if (Math.abs((cash + upi) - grandTotal) < 0.01 && cash > 0 && upi > 0) {
-        msg.textContent = `Split matches Grand Total (${formatINR(grandTotal)})`;
-        msg.className = 'text-[11px] font-semibold text-emerald-700';
-      } else {
-        msg.textContent = `Split sum (${formatINR(cash + upi)}) must equal ${formatINR(grandTotal)}`;
-        msg.className = 'text-[11px] font-semibold text-rose-600';
+    window.updateCartNote = function(idx, noteText) {
+      if (uiState.cart[idx]) uiState.cart[idx].note = noteText;
+    };
+
+    function getCurrentDiningReference() {
+      if (uiState.diningMode === 'Online Order') {
+        const partner = document.getElementById('delivery-partner-select')?.value || 'Swiggy';
+        const ordId = document.getElementById('delivery-order-id')?.value || '#ORD-101';
+        return `${partner} ${ordId}`;
       }
+      const refEl = document.getElementById('dining-ref-select');
+      return refEl ? refEl.value : uiState.diningRef;
+    }
+
+    function printKitchenOrderTicket() {
+      if (uiState.cart.length === 0) return;
+      const activeStaff = DB.staff.find(s => s.id === DB.activeStaffId);
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
+      const dateStr = formatDisplayDate(getLocalISODate(0));
+      const ref = getCurrentDiningReference();
+
+      const kotHtml = `
+        <div style="text-align:center; border-bottom:1.5px dashed #000; padding-bottom:4px;">
+          <div style="font-size:12px; font-weight:800;">*** KITCHEN ORDER TICKET ***</div>
+          <div style="font-size:11px; font-weight:700;">${HOTEL_INFO.name}</div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:10px; border-bottom:1px dashed #000; padding:3px 0;">
+          <div><strong>${ref}</strong> (${uiState.diningMode})</div>
+          <div>${dateStr} ${timeStr}</div>
+        </div>
+        <div style="padding:4px 0; border-bottom:1.5px dashed #000;">
+          ${uiState.cart.map(item => `
+            <div style="margin-bottom:3px;">
+              <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:800;">
+                <span>${item.name}</span>
+                <span>x ${item.qty}</span>
+              </div>
+              ${item.note ? `<div style="font-size:10px; font-weight:700;">>> ${item.note}</div>` : ''}
+            </div>
+          `).join('')}
+        </div>
+        <div style="text-align:center; font-size:9.5px; padding-top:3px;">Cashier: ${activeStaff ? activeStaff.name : ''}</div>
+      `;
+      triggerCleanPrint(kotHtml, `paper-${uiState.paperSize}`);
+      showToast('Printing KOT', `Kitchen Order Ticket sent to printer for ${ref}.`, 'success');
+    }
+
+    function printAndParkPendingBill() {
+      const activeStaff = DB.staff.find(s => s.id === DB.activeStaffId);
+      if (activeStaff && activeStaff.status === 'Handed Over') {
+        showToast('Counter Closed', 'Cannot print bills on a closed shift.', 'error');
+        return;
+      }
+      if (uiState.cart.length === 0) return;
+
+      const totals = calculateOrderTotals();
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
+      const todayIso = getLocalISODate(0);
+      const billId = `SKM-${DB.billCounter++}`;
+      const ref = getCurrentDiningReference();
+
+      const pendingObj = {
+        id: billId,
+        date: todayIso,
+        month: todayIso.slice(0, 7),
+        printedAt: timeStr,
+        shift: DB.activeShift,
+        staffId: DB.activeStaffId,
+        staffNameSnapshot: activeStaff ? activeStaff.name : '',
+        customerTier: uiState.customerTier,
+        diningMode: uiState.diningMode,
+        diningRef: ref,
+        items: uiState.cart.map(i => ({ name: i.name, qty: i.qty, price: i.price, note: i.note })),
+        subtotal: totals.subtotal,
+        discount: totals.discount,
+        packingCharge: totals.packing,
+        gstApplied: uiState.applyGst,
+        sgst: totals.sgst,
+        cgst: totals.cgst,
+        total: totals.grandTotal,
+        isVoided: false
+      };
+
+      if (!Array.isArray(DB.pendingBills)) DB.pendingBills = [];
+      DB.pendingBills.push(pendingObj);
+
+      if (uiState.diningMode === 'Parcel') {
+        DB.parcelCounter += 1;
+      }
+
+      saveToStorage();
+
+      uiState.cart = [];
+      uiState.expandedNoteIndices = {};
+      uiState.discountValue = 0;
+      uiState.packingCharge = 0;
+      document.getElementById('discount-value-input').value = '0';
+      document.getElementById('packing-value-input').value = '0';
+
+      refreshAll();
+      printReceiptDirectly(pendingObj, false);
+      showToast('Bill Printed & Parked', `${billId} (${formatINR(pendingObj.total)}) sent to printer & parked in Awaiting Payment.`, 'success');
+    }
+
+    window.reprintPendingBill = function(pendingId) {
+      const pb = (DB.pendingBills || []).find(p => p.id === pendingId);
+      if (!pb) return;
+      if (pb.isVoided) {
+        openReceiptObjectPreview(pb, false);
+      } else {
+        printReceiptDirectly(pb, false);
+      }
+    };
+
+    window.voidPendingBill = function(pendingId) {
+      const pb = (DB.pendingBills || []).find(p => p.id === pendingId);
+      if (!pb || pb.isVoided) return;
+      openConfirmModal(
+        'Void / Strikethrough Printed Bill',
+        `Mark ${pb.id} (${pb.diningRef} • ${formatINR(pb.total)}) as VOIDED? A strikethrough line will be placed on the record for safety without removing it.`,
+        'Mark as Voided',
+        () => {
+          pb.isVoided = true;
+          pb.voidedAt = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
+          saveToStorage();
+          refreshAll();
+          showToast('Bill Marked Voided', `${pb.id} struck through and kept in safety log.`, 'warning');
+        }
+      );
+    };
+
+    window.permanentDeletePendingBill = function(pendingId) {
+      if (!uiState.isAdminLoggedIn) {
+        showToast('Admin Only', 'Only Admin can permanently delete voided bills.', 'error');
+        return;
+      }
+      const pb = (DB.pendingBills || []).find(p => p.id === pendingId);
+      if (!pb || !pb.isVoided) return;
+      openConfirmModal(
+        'Permanently Delete Voided Bill',
+        `Permanently remove voided bill ${pb.id} (${formatINR(pb.total)}) from the queue?`,
+        'Delete Permanently',
+        () => {
+          DB.pendingBills = (DB.pendingBills || []).filter(p => p.id !== pendingId);
+          saveToStorage();
+          refreshAll();
+          showToast('Voided Bill Deleted', `${pb.id} permanently removed by Admin.`, 'warning');
+        }
+      );
+    };
+
+    window.openSettlePendingModal = function(pendingId) {
+      const pb = (DB.pendingBills || []).find(p => p.id === pendingId);
+      if (!pb || pb.isVoided) return;
+      uiState.settleTargetPendingId = pendingId;
+      uiState.settlePaymentMode = 'Cash';
+
+      document.getElementById('sp-bill-id').textContent = `${pb.id} (Printed at ${pb.printedAt})`;
+      document.getElementById('sp-bill-meta').textContent = `${pb.diningMode} • ${pb.diningRef}`;
+      document.getElementById('sp-bill-total').textContent = formatINR(pb.total);
+      document.getElementById('sp-bill-items-preview').textContent = pb.items.map(i => `${i.qty}× ${i.name}`).join(', ');
+
+      const half = Math.floor(pb.total / 2);
+      document.getElementById('sp-split-cash').value = half;
+      document.getElementById('sp-split-upi').value = pb.total - half;
+      document.getElementById('sp-split-box').classList.add('hidden');
+
+      document.querySelectorAll('.sp-mode-btn').forEach(b => {
+        if (b.dataset.spmode === 'Cash') {
+          b.className = 'sp-mode-btn flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-950 text-xs font-extrabold cursor-pointer';
+        } else {
+          b.className = 'sp-mode-btn flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-bold cursor-pointer';
+        }
+      });
+
+      document.getElementById('settle-pending-modal').classList.remove('hidden');
+      lucide.createIcons();
+    };
+
+    function confirmSettlePendingBill() {
+      const pbIdx = (DB.pendingBills || []).findIndex(p => p.id === uiState.settleTargetPendingId);
+      if (pbIdx === -1) return;
+      const pb = DB.pendingBills[pbIdx];
+
+      let splitCash = 0, splitUpi = 0;
+      if (uiState.settlePaymentMode === 'Split') {
+        splitCash = parseFloat(document.getElementById('sp-split-cash').value) || 0;
+        splitUpi = parseFloat(document.getElementById('sp-split-upi').value) || 0;
+        if (Math.abs((splitCash + splitUpi) - pb.total) >= 0.01 || splitCash <= 0 || splitUpi <= 0) {
+          showToast('Invalid Split', `Cash + UPI must equal ${formatINR(pb.total)}.`, 'warning');
+          return;
+        }
+      }
+
+      const settledTime = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
+      const settledBill = {
+        id: pb.id,
+        date: pb.date,
+        month: pb.month,
+        time: settledTime,
+        shift: DB.activeShift,
+        staffId: DB.activeStaffId,
+        staffNameSnapshot: pb.staffNameSnapshot,
+        customerTier: pb.customerTier,
+        diningMode: pb.diningMode,
+        diningRef: pb.diningRef,
+        items: pb.items,
+        subtotal: pb.subtotal,
+        discount: pb.discount,
+        packingCharge: pb.packingCharge,
+        gstApplied: pb.gstApplied,
+        sgst: pb.sgst,
+        cgst: pb.cgst,
+        total: pb.total,
+        paymentMode: uiState.settlePaymentMode,
+        splitCash,
+        splitUpi,
+        isVoided: false
+      };
+
+      DB.bills.push(settledBill);
+      DB.pendingBills.splice(pbIdx, 1);
+      saveToStorage();
+
+      document.getElementById('settle-pending-modal').classList.add('hidden');
+      refreshAll();
+      showToast('Payment Settled', `${settledBill.id} (${formatINR(settledBill.total)}) settled via ${settledBill.paymentMode}.`, 'success');
+    }
+
+    function settleAndPrintBill() {
+      const activeStaff = DB.staff.find(s => s.id === DB.activeStaffId);
+      if (activeStaff && activeStaff.status === 'Handed Over') {
+        showToast('Counter Closed', 'Cannot settle bills on a closed shift.', 'error');
+        return;
+      }
+      if (uiState.cart.length === 0) return;
+
+      const totals = calculateOrderTotals();
+      let splitCash = 0, splitUpi = 0;
+
+      if (uiState.paymentMode === 'Split') {
+        splitCash = parseFloat(document.getElementById('split-cash-input').value) || 0;
+        splitUpi = parseFloat(document.getElementById('split-upi-input').value) || 0;
+        if (Math.abs((splitCash + splitUpi) - totals.grandTotal) >= 0.01 || splitCash <= 0 || splitUpi <= 0) {
+          showToast('Invalid Split Payment', `Cash + UPI must equal ${formatINR(totals.grandTotal)}.`, 'warning');
+          return;
+        }
+      }
+
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
+      const todayIso = getLocalISODate(0);
+      const billId = `SKM-${DB.billCounter++}`;
+      const ref = getCurrentDiningReference();
+
+      const newBill = {
+        id: billId,
+        date: todayIso,
+        month: todayIso.slice(0, 7),
+        time: timeStr,
+        shift: DB.activeShift,
+        staffId: DB.activeStaffId,
+        staffNameSnapshot: activeStaff ? activeStaff.name : '',
+        customerTier: uiState.customerTier,
+        diningMode: uiState.diningMode,
+        diningRef: ref,
+        items: uiState.cart.map(i => ({ name: i.name, qty: i.qty, price: i.price, note: i.note })),
+        subtotal: totals.subtotal,
+        discount: totals.discount,
+        packingCharge: totals.packing,
+        gstApplied: uiState.applyGst,
+        sgst: totals.sgst,
+        cgst: totals.cgst,
+        total: totals.grandTotal,
+        paymentMode: uiState.paymentMode,
+        splitCash,
+        splitUpi,
+        isVoided: false
+      };
+
+      DB.bills.push(newBill);
+      if (uiState.diningMode === 'Parcel') DB.parcelCounter += 1;
+      saveToStorage();
+
+      uiState.cart = [];
+      uiState.expandedNoteIndices = {};
+      uiState.discountValue = 0;
+      uiState.packingCharge = 0;
+      document.getElementById('discount-value-input').value = '0';
+      document.getElementById('packing-value-input').value = '0';
+
+      refreshAll();
+      printReceiptDirectly(newBill, true);
+      showToast('Bill Settled & Printed', `${billId} (${formatINR(newBill.total)}) sent to printer.`, 'success');
     }
 
     // -------------------------------------------------------------------------
-    // 7. TAB 2: INDIVIDUAL STAFF SHIFT COLLECTION RENDER (WITH DATE FILTER)
+    // 7. TAB 2: INDIVIDUAL STAFF SHIFT COLLECTION RENDER
     // -------------------------------------------------------------------------
     function renderCollectionsTab() {
       const shiftFilterEl = document.getElementById('filter-collection-shift');
       const currentVal = shiftFilterEl.value || 'All';
-
       shiftFilterEl.innerHTML = `<option value="All">All Shifts Combined</option>` +
         DB.shifts.map(sh => `<option value="${sh.id}">${sh.label} (${sh.timing})</option>`).join('');
       shiftFilterEl.value = currentVal;
@@ -2655,15 +2489,10 @@
       const todayIso = getLocalISODate(0);
       const yesterdayIso = getLocalISODate(-1);
 
-      if (!uiState.collectionDateFilter) {
-        dateBadge.textContent = 'All Recorded Dates';
-      } else if (uiState.collectionDateFilter === todayIso) {
-        dateBadge.textContent = `Today (${formatDisplayDate(todayIso)})`;
-      } else if (uiState.collectionDateFilter === yesterdayIso) {
-        dateBadge.textContent = `Yesterday (${formatDisplayDate(yesterdayIso)})`;
-      } else {
-        dateBadge.textContent = formatDisplayDate(uiState.collectionDateFilter);
-      }
+      if (!uiState.collectionDateFilter) dateBadge.textContent = 'All Recorded Dates';
+      else if (uiState.collectionDateFilter === todayIso) dateBadge.textContent = `Today (${formatDisplayDate(todayIso)})`;
+      else if (uiState.collectionDateFilter === yesterdayIso) dateBadge.textContent = `Yesterday (${formatDisplayDate(yesterdayIso)})`;
+      else dateBadge.textContent = formatDisplayDate(uiState.collectionDateFilter);
 
       document.querySelectorAll('.col-date-preset-btn').forEach(btn => {
         const preset = btn.dataset.colDatePreset;
@@ -2671,20 +2500,12 @@
           (preset === 'today' && uiState.collectionDateFilter === todayIso) ||
           (preset === 'yesterday' && uiState.collectionDateFilter === yesterdayIso) ||
           (preset === 'all' && !uiState.collectionDateFilter);
-        if (isActive) {
-          btn.className = 'col-date-preset-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-600 text-white shadow-2xs transition cursor-pointer';
-        } else {
-          btn.className = 'col-date-preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white transition cursor-pointer';
-        }
+        btn.className = isActive
+          ? 'col-date-preset-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-600 text-white shadow-2xs transition cursor-pointer'
+          : 'col-date-preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white transition cursor-pointer';
       });
 
-      let sumFloat = 0;
-      let sumBills = 0;
-      let sumCash = 0;
-      let sumUpi = 0;
-      let sumCard = 0;
-      let sumSales = 0;
-      let sumDrawer = 0;
+      let sumFloat = 0, sumBills = 0, sumCash = 0, sumUpi = 0, sumCard = 0, sumSales = 0, sumDrawer = 0;
 
       const tbody = document.getElementById('staff-collection-tbody');
       tbody.innerHTML = DB.staff.map(staff => {
@@ -2702,21 +2523,14 @@
 
         let statusHtml = '';
         if (staff.status === 'Active') {
-          statusHtml = `
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              Active
-            </span>
-          `;
+          statusHtml = `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>Active</span>`;
         } else {
           const v = m.variance || 0;
           const vStyle = v === 0 ? 'text-emerald-700 bg-emerald-50 border-emerald-200' : v > 0 ? 'text-blue-700 bg-blue-50 border-blue-200' : 'text-rose-700 bg-rose-50 border-rose-200';
           const vText = v === 0 ? 'Exact ₹0' : v > 0 ? `+${formatINR(v)}` : `${formatINR(v)}`;
           statusHtml = `
             <div class="flex flex-col items-center gap-1">
-              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-300">
-                <i data-lucide="lock" class="w-3 h-3"></i> Closed (${staff.closedAt || 'Done'})
-              </span>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-300"><i data-lucide="lock" class="w-3 h-3"></i> Closed (${staff.closedAt || 'Done'})</span>
               <span class="px-2 py-0.5 rounded text-[10px] font-bold border tabular-nums ${vStyle}">${vText}</span>
             </div>
           `;
@@ -2726,9 +2540,7 @@
           <tr class="hover:bg-slate-50/90 transition ${isCurrent ? 'bg-amber-50/30' : ''}">
             <td class="py-3.5 px-4">
               <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-full bg-slate-900 text-amber-400 font-bold text-xs flex items-center justify-center shrink-0">
-                  ${getInitials(staff.name)}
-                </div>
+                <div class="w-9 h-9 rounded-full bg-slate-900 text-amber-400 font-bold text-xs flex items-center justify-center shrink-0">${getInitials(staff.name)}</div>
                 <div>
                   <div class="font-bold text-slate-900 flex items-center gap-1.5">
                     <span>${staff.name}</span>
@@ -2738,11 +2550,7 @@
                 </div>
               </div>
             </td>
-            <td class="py-3.5 px-3">
-              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-800 border border-slate-200">
-                ${shiftObj ? shiftObj.label : staff.shift}
-              </span>
-            </td>
+            <td class="py-3.5 px-3"><span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 text-slate-800 border border-slate-200">${shiftObj ? shiftObj.label : staff.shift}</span></td>
             <td class="py-3.5 px-3 text-right font-medium text-slate-600 tabular-nums">${formatINR(staff.openingFloat)}</td>
             <td class="py-3.5 px-3 text-center font-bold text-slate-800 tabular-nums">${m.billsCount}</td>
             <td class="py-3.5 px-3 text-right font-semibold text-slate-800 tabular-nums">${formatINR(m.cashSales)}</td>
@@ -2763,9 +2571,7 @@
 
       document.getElementById('staff-collection-tfoot').innerHTML = `
         <tr>
-          <td colspan="2" class="py-3.5 px-4 text-left uppercase tracking-wider text-xs text-amber-400">
-            Totals (${DB.staff.length} Employees)
-          </td>
+          <td colspan="2" class="py-3.5 px-4 text-left uppercase tracking-wider text-xs text-amber-400">Totals (${DB.staff.length} Employees)</td>
           <td class="py-3.5 px-3 text-right text-slate-300">${formatINR(sumFloat)}</td>
           <td class="py-3.5 px-3 text-center text-white">${sumBills}</td>
           <td class="py-3.5 px-3 text-right text-white">${formatINR(sumCash)}</td>
@@ -2773,9 +2579,7 @@
           <td class="py-3.5 px-3 text-right text-white">${formatINR(sumCard)}</td>
           <td class="py-3.5 px-3 text-right text-amber-300 text-base">${formatINR(sumSales)}</td>
           <td class="py-3.5 px-3 text-right text-emerald-400 text-base">${formatINR(sumDrawer)}</td>
-          <td colspan="2" class="py-3.5 px-4 text-right text-xs text-slate-300 font-normal">
-            Live Drawer Balance
-          </td>
+          <td colspan="2" class="py-3.5 px-4 text-right text-xs text-slate-300 font-normal">Live Drawer Balance</td>
         </tr>
       `;
 
@@ -2838,35 +2642,17 @@
               <div class="text-[11px] text-slate-500">${item.code ? `<span class="font-mono font-semibold text-slate-600">[${item.code}]</span> ` : ''}${item.desc || ''}</div>
             </td>
             <td class="py-3 px-3 text-xs font-semibold text-slate-700">${item.category}</td>
-            <td class="py-3 px-3">
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border ${tagBadge}">${item.tag}</span>
-            </td>
+            <td class="py-3 px-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border ${tagBadge}">${item.tag}</span></td>
             <td class="py-3 px-3 text-right">
-              <div class="inline-flex items-center gap-1 bg-emerald-50/60 border border-emerald-300 rounded-lg px-2 py-1 focus-within:border-emerald-600">
+              <div class="inline-flex items-center gap-1 bg-emerald-50/60 border border-emerald-300 rounded-lg px-2 py-1">
                 <span class="text-xs font-bold text-emerald-700">₹</span>
-                <input
-                  type="number"
-                  min="1"
-                  step="0.5"
-                  value="${item.regularPrice}"
-                  onchange="inlineUpdateMenuPrice('${item.id}', 'regularPrice', this.value)"
-                  class="w-16 text-right text-xs sm:text-sm font-extrabold text-emerald-950 bg-transparent tabular-nums focus:outline-none"
-                  title="Edit Regular Customer Price"
-                />
+                <input type="number" min="1" step="0.5" value="${item.regularPrice}" onchange="inlineUpdateMenuPrice('${item.id}', 'regularPrice', this.value)" class="w-16 text-right text-xs sm:text-sm font-extrabold text-emerald-950 bg-transparent tabular-nums focus:outline-none" />
               </div>
             </td>
             <td class="py-3 px-3 text-right">
-              <div class="inline-flex items-center gap-1 bg-amber-50/60 border border-amber-300 rounded-lg px-2 py-1 focus-within:border-amber-600">
+              <div class="inline-flex items-center gap-1 bg-amber-50/60 border border-amber-300 rounded-lg px-2 py-1">
                 <span class="text-xs font-bold text-amber-700">₹</span>
-                <input
-                  type="number"
-                  min="1"
-                  step="0.5"
-                  value="${item.guestPrice}"
-                  onchange="inlineUpdateMenuPrice('${item.id}', 'guestPrice', this.value)"
-                  class="w-16 text-right text-xs sm:text-sm font-extrabold text-amber-950 bg-transparent tabular-nums focus:outline-none"
-                  title="Edit Guest / New Customer Price"
-                />
+                <input type="number" min="1" step="0.5" value="${item.guestPrice}" onchange="inlineUpdateMenuPrice('${item.id}', 'guestPrice', this.value)" class="w-16 text-right text-xs sm:text-sm font-extrabold text-amber-950 bg-transparent tabular-nums focus:outline-none" />
               </div>
             </td>
             <td class="py-3 px-3 text-center">
@@ -2904,8 +2690,7 @@
         saveToStorage();
         renderPosMenu();
         renderOrderCart();
-        const label = priceField === 'guestPrice' ? 'Guest Rate' : 'Regular Rate';
-        showToast(`${label} Updated`, `${item.name} ${label} set to ${formatINR(price)}.`, 'success');
+        showToast('Price Updated', `${item.name} updated to ${formatINR(price)}.`, 'success');
       }
     };
 
@@ -2916,14 +2701,12 @@
         saveToStorage();
         renderManageMenuTab();
         renderPosMenu();
-        showToast('Availability Updated', `${item.name} marked as ${item.inStock ? 'In Stock' : 'Out of Stock'}.`, 'success');
       }
     };
 
     window.startEditMenuItem = function(itemId) {
       const item = DB.menu.find(m => m.id === itemId);
       if (!item) return;
-
       document.getElementById('menu-form-title').textContent = `Edit: ${item.name}`;
       document.getElementById('btn-cancel-edit-menu').classList.remove('hidden');
       document.getElementById('menu-edit-id').value = item.id;
@@ -2940,11 +2723,6 @@
       lucide.createIcons();
     };
 
-    window.jumpToEditMenuItem = function(itemId) {
-      switchTab('menu');
-      startEditMenuItem(itemId);
-    };
-
     function resetMenuForm() {
       document.getElementById('menu-form-title').textContent = 'Add New Food Item';
       document.getElementById('btn-cancel-edit-menu').classList.add('hidden');
@@ -2959,33 +2737,22 @@
     window.deleteMenuItem = function(itemId) {
       const item = DB.menu.find(m => m.id === itemId);
       if (!item) return;
-
-      openConfirmModal(
-        'Delete Food Item',
-        `Are you sure you want to delete "${item.name}" (Regular: ${formatINR(item.regularPrice)} / Guest: ${formatINR(item.guestPrice)}) from the POS menu?`,
-        'Delete Item',
-        () => {
-          DB.menu = DB.menu.filter(m => m.id !== itemId);
-          uiState.cart = uiState.cart.filter(c => c.id !== itemId);
-          saveToStorage();
-          if (document.getElementById('menu-edit-id').value === itemId) {
-            resetMenuForm();
-          }
-          refreshAll();
-          showToast('Food Item Deleted', `"${item.name}" has been removed from the menu.`, 'warning');
-        }
-      );
+      openConfirmModal('Delete Food Item', `Delete "${item.name}" from the POS menu?`, 'Delete Item', () => {
+        DB.menu = DB.menu.filter(m => m.id !== itemId);
+        uiState.cart = uiState.cart.filter(c => c.id !== itemId);
+        saveToStorage();
+        if (document.getElementById('menu-edit-id').value === itemId) resetMenuForm();
+        refreshAll();
+        showToast('Food Item Deleted', `"${item.name}" removed from menu.`, 'warning');
+      });
     };
 
     // -------------------------------------------------------------------------
-    // 9. TAB 4: MANAGE STAFF / EMPLOYEES & SHIFTS (ADD / EDIT / DELETE)
+    // 9. TAB 4: MANAGE STAFF / EMPLOYEES & SHIFTS
     // -------------------------------------------------------------------------
     function renderManageStaffTab() {
       const shiftSelect = document.getElementById('staff-shift-input');
-      shiftSelect.innerHTML = DB.shifts.map(sh =>
-        `<option value="${sh.id}">${sh.label} (${sh.timing})</option>`
-      ).join('');
-
+      shiftSelect.innerHTML = DB.shifts.map(sh => `<option value="${sh.id}">${sh.label} (${sh.timing})</option>`).join('');
       document.getElementById('staff-directory-count').textContent = `${DB.staff.length} Employees`;
 
       const shiftList = document.getElementById('shift-config-list');
@@ -3009,9 +2776,7 @@
           <tr class="hover:bg-slate-50 transition">
             <td class="py-3 px-4">
               <div class="flex items-center gap-2.5">
-                <div class="w-8 h-8 rounded-full bg-slate-900 text-amber-400 font-bold text-xs flex items-center justify-center shrink-0">
-                  ${getInitials(staff.name)}
-                </div>
+                <div class="w-8 h-8 rounded-full bg-slate-900 text-amber-400 font-bold text-xs flex items-center justify-center shrink-0">${getInitials(staff.name)}</div>
                 <div>
                   <div class="font-bold text-slate-900">${staff.name}</div>
                   <div class="text-[11px] text-slate-500">${staff.id} ${staff.phone ? `• ${staff.phone}` : ''}</div>
@@ -3048,26 +2813,21 @@
       DB.shifts[idx][field] = val.trim();
       saveToStorage();
       refreshAll();
-      showToast('Shift Updated', 'Shift label/timing saved.', 'success');
     };
 
     window.reassignEmployeeShift = function(staffId, newShift) {
       const staff = DB.staff.find(s => s.id === staffId);
       if (staff) {
         staff.shift = newShift;
-        if (DB.activeStaffId === staffId) {
-          DB.activeShift = newShift;
-        }
+        if (DB.activeStaffId === staffId) DB.activeShift = newShift;
         saveToStorage();
         refreshAll();
-        showToast('Shift Reassigned', `${staff.name} assigned to ${newShift} shift.`, 'success');
       }
     };
 
     window.startEditEmployee = function(staffId) {
       const staff = DB.staff.find(s => s.id === staffId);
       if (!staff) return;
-
       document.getElementById('staff-form-title').textContent = `Edit Employee: ${staff.name}`;
       document.getElementById('btn-cancel-edit-staff').classList.remove('hidden');
       document.getElementById('staff-edit-id').value = staff.id;
@@ -3092,31 +2852,22 @@
 
     window.deleteEmployee = function(staffId) {
       if (DB.staff.length <= 1) {
-        showToast('Cannot Delete Last Employee', 'At least one active cashier/employee must remain in the POS system.', 'error');
+        showToast('Cannot Delete Last Employee', 'At least one cashier must remain.', 'error');
         return;
       }
-
       const staff = DB.staff.find(s => s.id === staffId);
       if (!staff) return;
-
-      openConfirmModal(
-        'Delete Employee / Staff',
-        `Are you sure you want to delete "${staff.name}" (${staff.role})? Existing historical bills will remain preserved in Bill History.`,
-        'Delete Employee',
-        () => {
-          DB.staff = DB.staff.filter(s => s.id !== staffId);
-          if (DB.activeStaffId === staffId) {
-            DB.activeStaffId = DB.staff[0].id;
-            DB.activeShift = DB.staff[0].shift;
-          }
-          if (document.getElementById('staff-edit-id').value === staffId) {
-            resetStaffForm();
-          }
-          saveToStorage();
-          refreshAll();
-          showToast('Employee Removed', `"${staff.name}" has been deleted from staff directory.`, 'warning');
+      openConfirmModal('Delete Employee', `Delete "${staff.name}" (${staff.role})?`, 'Delete Employee', () => {
+        DB.staff = DB.staff.filter(s => s.id !== staffId);
+        if (DB.activeStaffId === staffId) {
+          DB.activeStaffId = DB.staff[0].id;
+          DB.activeShift = DB.staff[0].shift;
         }
-      );
+        if (document.getElementById('staff-edit-id').value === staffId) resetStaffForm();
+        saveToStorage();
+        refreshAll();
+        showToast('Employee Removed', `"${staff.name}" deleted.`, 'warning');
+      });
     };
 
     // -------------------------------------------------------------------------
@@ -3199,29 +2950,19 @@
       const curShift = shiftSelect.value || 'All';
       const curStaff = staffSelect.value || 'All';
 
-      shiftSelect.innerHTML = `<option value="All">All Shifts</option>` +
-        DB.shifts.map(sh => `<option value="${sh.id}">${sh.label}</option>`).join('');
+      shiftSelect.innerHTML = `<option value="All">All Shifts</option>` + DB.shifts.map(sh => `<option value="${sh.id}">${sh.label}</option>`).join('');
       shiftSelect.value = curShift;
 
-      staffSelect.innerHTML = `<option value="All">All Employees</option>` +
-        DB.staff.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+      staffSelect.innerHTML = `<option value="All">All Employees</option>` + DB.staff.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
       staffSelect.value = curStaff;
 
       const filtered = getFilteredAuditBills();
+      const validBills = filtered.filter(b => !b.isVoided);
 
-      let totalRev = 0;
-      let totalCash = 0;
-      let totalUpi = 0;
-      let totalCard = 0;
-      let regCount = 0;
-      let guestCount = 0;
-
+      let totalRev = 0, totalCash = 0, totalUpi = 0, totalCard = 0, regCount = 0, guestCount = 0;
       const dailyMap = {};
-      let activeBillsCount = 0;
 
-      filtered.forEach(bill => {
-        if (bill.isVoided) return;
-        activeBillsCount++;
+      validBills.forEach(bill => {
         totalRev += bill.total;
         if ((bill.customerTier || 'Regular') === 'Guest') guestCount++;
         else regCount++;
@@ -3240,9 +2981,7 @@
         totalCard += bCard;
 
         const dKey = bill.date || todayIso;
-        if (!dailyMap[dKey]) {
-          dailyMap[dKey] = { date: dKey, count: 0, cash: 0, upi: 0, card: 0, total: 0 };
-        }
+        if (!dailyMap[dKey]) dailyMap[dKey] = { date: dKey, count: 0, cash: 0, upi: 0, card: 0, total: 0 };
         dailyMap[dKey].count += 1;
         dailyMap[dKey].cash += bCash;
         dailyMap[dKey].upi += bUpi;
@@ -3250,18 +2989,15 @@
         dailyMap[dKey].total += bill.total;
       });
 
-      const voidedCount = filtered.length - activeBillsCount;
       document.getElementById('audit-kpi-revenue').textContent = formatINR(totalRev);
-      document.getElementById('audit-kpi-bills-sub').textContent = `${activeBillsCount} settled bills${voidedCount > 0 ? ` (${voidedCount} voided)` : ''}`;
+      document.getElementById('audit-kpi-bills-sub').textContent = `${validBills.length} valid bills (${filtered.length - validBills.length} voided)`;
       document.getElementById('audit-kpi-cash').textContent = formatINR(totalCash);
-      const cashPct = totalRev > 0 ? Math.round((totalCash / totalRev) * 100) : 0;
-      document.getElementById('audit-kpi-cash-share').textContent = `${cashPct}% of period sales`;
+      document.getElementById('audit-kpi-cash-share').textContent = `${totalRev > 0 ? Math.round((totalCash / totalRev) * 100) : 0}% of period sales`;
       document.getElementById('audit-kpi-digital').textContent = formatINR(totalUpi + totalCard);
       document.getElementById('audit-kpi-digital-sub').textContent = `UPI: ${formatINR(totalUpi)} • Card: ${formatINR(totalCard)}`;
       document.getElementById('audit-kpi-tier-counts').textContent = `${regCount} Regular • ${guestCount} Guest`;
-      document.getElementById('audit-kpi-avg-bill').textContent = `Avg Bill: ${formatINR(activeBillsCount > 0 ? totalRev / activeBillsCount : 0)}`;
+      document.getElementById('audit-kpi-avg-bill').textContent = `Avg Bill: ${formatINR(validBills.length > 0 ? totalRev / validBills.length : 0)}`;
 
-      // Render Day-by-Day Summary Table
       const dailyRows = Object.values(dailyMap).sort((a, b) => b.date.localeCompare(a.date));
       const dailyTbody = document.getElementById('daily-summary-tbody');
       if (dailyRows.length === 0) {
@@ -3269,18 +3005,13 @@
       } else {
         dailyTbody.innerHTML = dailyRows.map(day => `
           <tr onclick="filterAuditBySingleDate('${day.date}')" class="hover:bg-amber-50/70 transition cursor-pointer">
-            <td class="py-2.5 px-4 font-bold text-slate-900 tabular-nums">
-              ${formatDisplayDate(day.date)}
-              ${day.date === todayIso ? '<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">Today</span>' : ''}
-            </td>
+            <td class="py-2.5 px-4 font-bold text-slate-900 tabular-nums">${formatDisplayDate(day.date)} ${day.date === todayIso ? '<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">Today</span>' : ''}</td>
             <td class="py-2.5 px-3 text-center font-bold text-slate-700 tabular-nums">${day.count}</td>
             <td class="py-2.5 px-3 text-right font-semibold text-emerald-700 tabular-nums">${formatINR(day.cash)}</td>
             <td class="py-2.5 px-3 text-right font-semibold text-purple-700 tabular-nums">${formatINR(day.upi)}</td>
             <td class="py-2.5 px-3 text-right font-semibold text-blue-700 tabular-nums">${formatINR(day.card)}</td>
             <td class="py-2.5 px-3 text-right font-extrabold text-slate-900 tabular-nums">${formatINR(day.total)}</td>
-            <td class="py-2.5 px-4 text-right">
-              <span class="text-[11px] font-bold text-amber-700 underline">View Day</span>
-            </td>
+            <td class="py-2.5 px-4 text-right"><span class="text-[11px] font-bold text-amber-700 underline">View Day</span></td>
           </tr>
         `).join('');
       }
@@ -3289,13 +3020,7 @@
 
       const tbody = document.getElementById('audit-log-tbody');
       if (filtered.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="8" class="py-10 text-center text-slate-500 text-xs">
-              No bills match the selected month, date range, or search criteria.
-            </td>
-          </tr>
-        `;
+        tbody.innerHTML = `<tr><td colspan="8" class="py-10 text-center text-slate-500 text-xs">No bills match the selected filters.</td></tr>`;
         return;
       }
 
@@ -3305,7 +3030,6 @@
         const itemsSummary = bill.items.map(i => `${i.qty}× ${i.name}`).join(', ');
         const billTier = bill.customerTier || 'Regular';
         const isVoid = Boolean(bill.isVoided);
-        const strikeClass = isVoid ? 'line-through text-rose-700/80' : '';
 
         const tierBadge = billTier === 'Guest'
           ? `<span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-300">Guest</span>`
@@ -3314,52 +3038,51 @@
         const pmodeBadge = isVoid
           ? 'bg-rose-100 text-rose-800 border-rose-300'
           : bill.paymentMode === 'Cash' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
-          bill.paymentMode === 'UPI' ? 'bg-purple-50 text-purple-700 border-purple-200' :
-          bill.paymentMode === 'Card' ? 'bg-blue-50 text-blue-700 border-blue-200' :
-          'bg-amber-50 text-amber-800 border-amber-200';
+            bill.paymentMode === 'UPI' ? 'bg-purple-50 text-purple-700 border-purple-200' :
+            bill.paymentMode === 'Card' ? 'bg-blue-50 text-blue-700 border-blue-200' :
+            'bg-amber-50 text-amber-800 border-amber-200';
 
         const pmodeText = isVoid
-          ? `VOIDED (${bill.voidedAt || 'Cancelled'})`
+          ? `VOIDED (${bill.voidedAt || ''})`
           : bill.paymentMode === 'Split'
-          ? `Split (₹${bill.splitCash} Cash + ₹${bill.splitUpi} UPI)`
+          ? `Split (₹${bill.splitCash} + ₹${bill.splitUpi})`
           : bill.paymentMode;
 
+        const strikeCls = isVoid ? 'line-through text-slate-400' : '';
+
         return `
-          <tr class="${isVoid ? 'bg-rose-50/50 hover:bg-rose-50/80' : 'hover:bg-slate-50'} transition">
-            <td class="py-3 px-4 tabular-nums ${strikeClass}">
+          <tr class="${isVoid ? 'bg-rose-50/40' : 'hover:bg-slate-50'} transition">
+            <td class="py-3 px-4 tabular-nums ${strikeCls}">
               <div class="font-extrabold ${isVoid ? 'text-rose-800' : 'text-slate-900'}">${bill.id}</div>
-              <div class="text-[11px] font-semibold ${isVoid ? 'text-rose-600' : 'text-slate-500'}">${formatDisplayDate(bill.date || todayIso)}</div>
+              <div class="text-[11px] font-semibold text-slate-500">${formatDisplayDate(bill.date || todayIso)}</div>
             </td>
-            <td class="py-3 px-3 text-slate-600 tabular-nums ${strikeClass}">
-              <span class="font-semibold ${isVoid ? 'text-rose-800' : 'text-slate-800'}">${bill.time}</span>
+            <td class="py-3 px-3 text-slate-600 tabular-nums ${strikeCls}">
+              <span class="font-semibold">${bill.time}</span>
               <span class="ml-1.5 px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-medium">${bill.shift}</span>
             </td>
-            <td class="py-3 px-3 ${strikeClass}">
+            <td class="py-3 px-3 ${strikeCls}">
               <div class="flex items-center gap-1.5">
                 ${tierBadge}
-                <span class="font-bold ${isVoid ? 'text-rose-800' : 'text-slate-800'}">${bill.diningMode}</span>
+                <span class="font-bold">${bill.diningMode}</span>
               </div>
-              <span class="block text-[11px] ${isVoid ? 'text-rose-600' : 'text-slate-500'} mt-0.5">${bill.diningRef}</span>
+              <span class="block text-[11px] text-slate-500 mt-0.5">${bill.diningRef}</span>
             </td>
-            <td class="py-3 px-3 ${isVoid ? 'text-rose-700/80 line-through' : 'text-slate-700'} max-w-[240px] truncate" title="${itemsSummary}">${itemsSummary}</td>
-            <td class="py-3 px-3 font-semibold ${isVoid ? 'text-rose-700/80 line-through' : 'text-slate-800'}">${staffDisplay}</td>
-            <td class="py-3 px-3">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${pmodeBadge}">${pmodeText}</span>
-            </td>
-            <td class="py-3 px-3 text-right font-extrabold tabular-nums ${isVoid ? 'text-rose-600 line-through' : 'text-slate-900'}">${formatINR(bill.total)}</td>
+            <td class="py-3 px-3 max-w-[240px] truncate ${strikeCls}" title="${itemsSummary}">${itemsSummary}</td>
+            <td class="py-3 px-3 font-semibold ${strikeCls}">${staffDisplay}</td>
+            <td class="py-3 px-3"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${pmodeBadge}">${pmodeText}</span></td>
+            <td class="py-3 px-3 text-right font-extrabold tabular-nums ${strikeCls}">${formatINR(bill.total)}</td>
             <td class="py-3 px-4 text-right">
-              <div class="inline-flex items-center gap-2">
+              <div class="inline-flex items-center gap-1.5">
                 <button type="button" onclick="openBillReceipt('${bill.id}')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-xs font-bold text-amber-800 cursor-pointer">
-                  Print / View
+                  View
                 </button>
-                ${isVoid ? (uiState.isAdminLoggedIn ? `
-                  <button type="button" onclick="permanentlyDeleteVoidedBill('${bill.id}')" class="px-2 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold inline-flex items-center gap-1 transition cursor-pointer" title="Admin: Permanently Delete Voided Bill">
-                    <i data-lucide="trash-2" class="w-3 h-3"></i>
-                    <span>Delete</span>
+                ${!isVoid ? `
+                  <button type="button" onclick="voidDeleteBill('${bill.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white text-xs font-bold transition cursor-pointer" title="Void / Strikethrough Bill">
+                    Void
                   </button>
-                ` : '') : `
-                  <button type="button" onclick="voidDeleteBill('${bill.id}')" class="p-1 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white transition cursor-pointer" title="Void / Strike Mistaken Bill">
-                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                ` : `
+                  <button type="button" onclick="permanentDeleteVoidedBill('${bill.id}')" class="px-2 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition cursor-pointer" title="Admin Permanent Delete">
+                    Delete
                   </button>
                 `}
               </div>
@@ -3376,25 +3099,60 @@
       uiState.auditDateFrom = isoDate;
       uiState.auditDateTo = isoDate;
       renderAuditLogTab();
-      showToast('Filtered by Date', `Showing bills for ${formatDisplayDate(isoDate)}.`, 'success');
+    };
+
+    window.voidDeleteBill = function(billId) {
+      const bill = DB.bills.find(b => b.id === billId);
+      if (!bill || bill.isVoided) return;
+      openConfirmModal(
+        'Void / Strikethrough Settled Bill',
+        `Mark bill ${bill.id} (${formatINR(bill.total)}) as VOIDED? It will remain visible with a strikethrough line for safety and be excluded from sales totals.`,
+        'Mark as Voided',
+        () => {
+          bill.isVoided = true;
+          bill.voidedAt = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
+          saveToStorage();
+          refreshAll();
+          showToast('Bill Voided', `Bill ${bill.id} struck through and deducted from shift totals.`, 'warning');
+        }
+      );
+    };
+
+    window.permanentDeleteVoidedBill = function(billId) {
+      if (!uiState.isAdminLoggedIn) {
+        showToast('Admin Only', 'Only Admin can permanently delete voided bills.', 'error');
+        return;
+      }
+      const bill = DB.bills.find(b => b.id === billId);
+      if (!bill || !bill.isVoided) return;
+      openConfirmModal(
+        'Permanently Delete Voided Bill',
+        `Permanently remove voided bill ${bill.id} (${formatINR(bill.total)}) from Bill History?`,
+        'Delete Permanently',
+        () => {
+          DB.bills = DB.bills.filter(b => b.id !== billId);
+          saveToStorage();
+          refreshAll();
+          showToast('Voided Bill Deleted', `Bill ${bill.id} permanently deleted by Admin.`, 'warning');
+        }
+      );
     };
 
     function exportFilteredBillsCSV() {
       const filtered = getFilteredAuditBills();
       if (filtered.length === 0) {
-        showToast('No Records', 'No bills available in current filter to export.', 'warning');
+        showToast('No Records', 'No bills available to export.', 'warning');
         return;
       }
-
-      const headers = ['Bill No', 'Date', 'Month', 'Time', 'Shift', 'Cashier', 'Customer Tier', 'Dining Mode', 'Table/Ref', 'Items', 'Subtotal', 'Discount', 'Packing', 'SGST', 'CGST', 'Grand Total', 'Payment Mode'];
+      const headers = ['Bill No', 'Status', 'Date', 'Time', 'Shift', 'Cashier', 'Customer Tier', 'Dining Mode', 'Table/Ref', 'Items', 'Subtotal', 'Discount', 'Packing', 'SGST', 'CGST', 'Grand Total', 'Payment Mode'];
       const rows = filtered.map(b => {
         const staff = DB.staff.find(s => s.id === b.staffId);
         const staffName = staff ? staff.name : (b.staffNameSnapshot || b.staffId);
         const itemsStr = b.items.map(i => `${i.qty}x ${i.name}`).join('; ');
         return [
           b.id,
+          b.isVoided ? 'VOIDED' : 'VALID',
           b.date || '',
-          b.month || '',
           b.time,
           b.shift,
           `"${staffName}"`,
@@ -3411,550 +3169,90 @@
           b.paymentMode
         ].join(',');
       });
-
       const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows].join('\n');
       const link = document.createElement('a');
       link.setAttribute('href', encodeURI(csvContent));
-      link.setAttribute('download', `SKM_AC_Restaurant_Bills_${uiState.auditMonthFilter || 'Archive'}_${getLocalISODate(0)}.csv`);
+      link.setAttribute('download', `SKM_AC_Restaurant_Bills_${getLocalISODate(0)}.csv`);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      showToast('Bills CSV Exported', `${filtered.length} bill records exported successfully.`, 'success');
-    }
-
-    window.voidDeleteBill = function(billId) {
-      const bill = DB.bills.find(b => b.id === billId);
-      if (!bill || bill.isVoided) return;
-
-      openConfirmModal(
-        'Void / Strike Mistaken Bill',
-        `Mark bill ${bill.id} (${formatINR(bill.total)}) as VOIDED? A strikethrough line will be placed on the bill record for safety, and it will be excluded from shift totals.`,
-        'Mark as Voided',
-        () => {
-          const now = new Date();
-          bill.isVoided = true;
-          bill.voidedAt = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
-          saveToStorage();
-          refreshAll();
-          showToast('Bill Marked Voided', `Bill ${bill.id} struck through and excluded from sales totals.`, 'warning');
-        }
-      );
-    };
-
-    window.permanentlyDeleteVoidedBill = function(billId) {
-      if (!uiState.isAdminLoggedIn) {
-        showToast('Admin Only', 'Only logged-in Admin can permanently delete voided bills.', 'error');
-        return;
-      }
-      const bill = DB.bills.find(b => b.id === billId && b.isVoided);
-      if (!bill) return;
-
-      openConfirmModal(
-        'Permanently Delete Voided Bill (Admin)',
-        `Permanently remove voided bill ${bill.id} (${formatINR(bill.total)}) from Bill History? This action cannot be undone.`,
-        'Delete Permanently',
-        () => {
-          DB.bills = DB.bills.filter(b => b.id !== billId);
-          saveToStorage();
-          refreshAll();
-          showToast('Voided Bill Deleted', `Voided bill ${bill.id} permanently removed by Admin.`, 'warning');
-        }
-      );
-    };
-
-    window.permanentlyDeleteVoidedPendingBill = function(pendingId) {
-      if (!uiState.isAdminLoggedIn) {
-        showToast('Admin Only', 'Only logged-in Admin can permanently delete voided bills.', 'error');
-        return;
-      }
-      const pb = (DB.pendingBills || []).find(p => p.id === pendingId && p.isVoided);
-      if (!pb) return;
-
-      openConfirmModal(
-        'Permanently Delete Voided Unpaid Bill (Admin)',
-        `Permanently remove voided bill ${pb.id} (${formatINR(pb.total)}) from the list?`,
-        'Delete Permanently',
-        () => {
-          DB.pendingBills = (DB.pendingBills || []).filter(p => p.id !== pendingId);
-          saveToStorage();
-          refreshAll();
-          showToast('Voided Bill Deleted', `Voided bill ${pb.id} permanently removed by Admin.`, 'warning');
-        }
-      );
-    };
-
-    // -------------------------------------------------------------------------
-    // 11. POS CART INTERACTIONS & BILL SETTLEMENT
-    // -------------------------------------------------------------------------
-    window.selectPosCategory = function(cat) {
-      uiState.selectedCategory = cat;
-      renderPosMenu();
-    };
-
-    window.addToCart = function(itemId) {
-      const activeStaff = DB.staff.find(s => s.id === DB.activeStaffId);
-      if (activeStaff && activeStaff.status === 'Handed Over') {
-        showToast('Counter Closed', `${activeStaff.name}'s shift is closed. Reopen counter or switch cashier.`, 'warning');
-        return;
-      }
-
-      const menuItem = DB.menu.find(m => m.id === itemId);
-      if (!menuItem || menuItem.inStock === false) return;
-
-      const existing = uiState.cart.find(c => c.id === itemId);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        const tierPrice = getItemTierPrice(menuItem, uiState.customerTier);
-        uiState.cart.push({
-          id: menuItem.id,
-          name: menuItem.name,
-          regularPrice: menuItem.regularPrice,
-          guestPrice: menuItem.guestPrice,
-          price: tierPrice,
-          qty: 1,
-          note: ''
-        });
-      }
-      renderPosMenu();
-      renderOrderCart();
-    };
-
-    window.updateCartQty = function(idx, delta) {
-      if (!uiState.cart[idx]) return;
-      uiState.cart[idx].qty += delta;
-      if (uiState.cart[idx].qty <= 0) {
-        uiState.cart.splice(idx, 1);
-      }
-      renderPosMenu();
-      renderOrderCart();
-    };
-
-    window.setCartQtyDirect = function(idx, val) {
-      const qty = parseInt(val, 10);
-      if (isNaN(qty) || qty <= 0) {
-        uiState.cart.splice(idx, 1);
-      } else {
-        uiState.cart[idx].qty = qty;
-      }
-      renderPosMenu();
-      renderOrderCart();
-    };
-
-    window.removeCartItem = function(idx) {
-      uiState.cart.splice(idx, 1);
-      renderPosMenu();
-      renderOrderCart();
-    };
-
-    window.updateCartNote = function(idx, noteText) {
-      if (uiState.cart[idx]) {
-        uiState.cart[idx].note = noteText;
-      }
-    };
-
-    function getCurrentDiningReference() {
-      if (uiState.diningMode === 'Online Order') {
-        const partner = document.getElementById('delivery-partner-select')?.value || 'Swiggy';
-        const ordId = document.getElementById('delivery-order-id')?.value || '#ORD-101';
-        return `${partner} ${ordId}`;
-      }
-      const refEl = document.getElementById('dining-ref-select');
-      return refEl ? refEl.value : uiState.diningRef;
-    }
-
-    function printKitchenOrderTicket() {
-      if (uiState.cart.length === 0) return;
-      const activeStaff = DB.staff.find(s => s.id === DB.activeStaffId);
-      const now = new Date();
-      const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
-      const dateStr = formatDisplayDate(getLocalISODate(0));
-      const ref = getCurrentDiningReference();
-
-      document.getElementById('receipt-modal-title').textContent = 'Kitchen Order Ticket (KOT)';
-      const kotHtml = `
-        <div style="text-align:center; border-bottom:1.5px dashed #000; padding-bottom:6px;">
-          <div style="font-size:13px; font-weight:800; letter-spacing:0.5px;">*** KITCHEN ORDER TICKET ***</div>
-          <div style="font-size:12px; font-weight:700; margin-top:2px;">${HOTEL_INFO.name}</div>
-          <div style="font-size:10px;">Ganguvarpatti, Tamil Nadu 625203</div>
-        </div>
-        <div style="display:flex; justify-content:space-between; font-size:11px; border-bottom:1px dashed #000; padding:5px 0;">
-          <div>
-            <div>Mode: <strong>${uiState.diningMode}</strong></div>
-            <div>Ref: <strong>${ref}</strong></div>
-          </div>
-          <div style="text-align:right;">
-            <div>Date: <strong>${dateStr}</strong></div>
-            <div>Time: <strong>${timeStr}</strong></div>
-          </div>
-        </div>
-        <div style="font-size:11px; padding:3px 0; border-bottom:1px dashed #000;">
-          Cashier: <strong>${activeStaff ? activeStaff.name : ''}</strong> (${DB.activeShift})
-        </div>
-        <div style="padding:6px 0; border-bottom:1.5px dashed #000;">
-          <div style="display:flex; justify-content:space-between; font-weight:800; font-size:11px; border-bottom:1px solid #000; padding-bottom:3px; margin-bottom:4px;">
-            <span>DISH / ITEM</span>
-            <span>QTY</span>
-          </div>
-          ${uiState.cart.map(item => `
-            <div style="margin-bottom:5px;">
-              <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:800;">
-                <span>${item.name}</span>
-                <span>x ${item.qty}</span>
-              </div>
-              ${item.note ? `<div style="font-size:11px; font-weight:700;">>> NOTE: ${item.note}</div>` : ''}
-            </div>
-          `).join('')}
-        </div>
-        <div style="text-align:center; font-size:10px; padding-top:5px;">
-          Sent to Kitchen & Tiffin Section
-        </div>
-      `;
-      document.getElementById('receipt-modal-body').innerHTML = kotHtml;
-      applyReceiptPaperSize(uiState.paperSize);
-      document.getElementById('receipt-modal').classList.remove('hidden');
-      showToast('KOT Ready', `Kitchen Order Ticket generated for ${ref}.`, 'success');
-    }
-
-    // STEP 1: Print Bill & Park into Unpaid Sidebar Queue (frees counter for next customer immediately)
-    function printAndParkPendingBill() {
-      const activeStaff = DB.staff.find(s => s.id === DB.activeStaffId);
-      if (activeStaff && activeStaff.status === 'Handed Over') {
-        showToast('Counter Closed', 'Cannot create bills on a closed shift.', 'error');
-        return;
-      }
-      if (uiState.cart.length === 0) return;
-
-      const totals = calculateOrderTotals();
-      const now = new Date();
-      const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
-      const todayIso = getLocalISODate(0);
-      const billId = `SKM-${DB.billCounter++}`;
-      const ref = getCurrentDiningReference();
-
-      const pendingRecord = {
-        id: billId,
-        date: todayIso,
-        month: todayIso.slice(0, 7),
-        printedAt: timeStr,
-        shift: DB.activeShift,
-        staffId: DB.activeStaffId,
-        staffNameSnapshot: activeStaff ? activeStaff.name : '',
-        customerTier: uiState.customerTier,
-        diningMode: uiState.diningMode,
-        diningRef: ref,
-        items: uiState.cart.map(i => ({ name: i.name, qty: i.qty, price: i.price, note: i.note })),
-        subtotal: totals.subtotal,
-        discount: totals.discount,
-        packingCharge: totals.packing,
-        gstApplied: uiState.applyGst,
-        sgst: totals.sgst,
-        cgst: totals.cgst,
-        total: totals.grandTotal,
-        paymentStatus: 'UNPAID'
-      };
-
-      if (!Array.isArray(DB.pendingBills)) DB.pendingBills = [];
-      DB.pendingBills.unshift(pendingRecord);
-
-      if (uiState.diningMode === 'Parcel') {
-        DB.parcelCounter += 1;
-      }
-
-      saveToStorage();
-
-      // Clear active cart immediately so cashier can bill next customer right away
-      uiState.cart = [];
-      uiState.discountValue = 0;
-      uiState.packingCharge = 0;
-      uiState.expandedNoteIndices = {};
-      document.getElementById('discount-value-input').value = '0';
-      document.getElementById('packing-value-input').value = '0';
-
-      renderDiningSubSelector();
-      refreshAll();
-      printReceiptDirectly(pendingRecord, false);
-      showToast('Step 1: Printing Bill & Parked', `${billId} (${formatINR(pendingRecord.total)}) sent straight to printer & parked in Awaiting Payment.`, 'success');
-    }
-
-    window.reprintPendingBill = function(pendingId) {
-      const pb = (DB.pendingBills || []).find(p => p.id === pendingId);
-      if (pb) printReceiptDirectly(pb, false);
-    };
-
-    window.cancelPendingBill = function(pendingId) {
-      const pb = (DB.pendingBills || []).find(p => p.id === pendingId);
-      if (!pb || pb.isVoided) return;
-      openConfirmModal(
-        'Void / Strike Unpaid Bill',
-        `Mark unpaid bill ${pb.id} (${pb.diningRef} • ${formatINR(pb.total)}) as VOIDED? A strikethrough line will be kept on the record for safety.`,
-        'Mark as Voided',
-        () => {
-          const now = new Date();
-          pb.isVoided = true;
-          pb.voidedAt = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
-          saveToStorage();
-          refreshAll();
-          showToast('Unpaid Bill Voided', `${pb.id} marked as voided with strikethrough.`, 'warning');
-        }
-      );
-    };
-
-    window.openSettlePendingModal = function(pendingId) {
-      const pb = (DB.pendingBills || []).find(p => p.id === pendingId);
-      if (!pb) return;
-      uiState.settleTargetPendingId = pendingId;
-      uiState.settlePaymentMode = 'Cash';
-
-      document.getElementById('sp-bill-id').textContent = pb.id;
-      document.getElementById('sp-bill-meta').textContent = `${pb.diningMode} • ${pb.diningRef} • Printed at ${pb.printedAt}`;
-      document.getElementById('sp-bill-total').textContent = formatINR(pb.total);
-      document.getElementById('sp-bill-items-preview').textContent = pb.items.map(i => `${i.qty}× ${i.name} (${formatINR(i.qty * i.price)})`).join('  |  ');
-
-      document.querySelectorAll('.sp-mode-btn').forEach(btn => {
-        if (btn.dataset.spmode === 'Cash') {
-          btn.className = 'sp-mode-btn flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-950 text-xs font-extrabold cursor-pointer';
-        } else {
-          btn.className = 'sp-mode-btn flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-bold cursor-pointer';
-        }
-      });
-
-      document.getElementById('sp-split-box').classList.add('hidden');
-      const half = Math.floor(pb.total / 2);
-      document.getElementById('sp-split-cash').value = half;
-      document.getElementById('sp-split-upi').value = pb.total - half;
-
-      document.getElementById('settle-pending-modal').classList.remove('hidden');
-      lucide.createIcons();
-    };
-
-    function confirmSettlePendingBill() {
-      const pb = (DB.pendingBills || []).find(p => p.id === uiState.settleTargetPendingId);
-      if (!pb) return;
-
-      const activeStaff = DB.staff.find(s => s.id === DB.activeStaffId);
-      if (activeStaff && activeStaff.status === 'Handed Over') {
-        showToast('Counter Closed', 'Reopen counter or switch active cashier before settling.', 'error');
-        return;
-      }
-
-      let splitCash = 0;
-      let splitUpi = 0;
-      if (uiState.settlePaymentMode === 'Split') {
-        splitCash = parseFloat(document.getElementById('sp-split-cash').value) || 0;
-        splitUpi = parseFloat(document.getElementById('sp-split-upi').value) || 0;
-        if (Math.abs((splitCash + splitUpi) - pb.total) >= 0.01 || splitCash <= 0 || splitUpi <= 0) {
-          showToast('Invalid Split', `Cash + UPI must equal ${formatINR(pb.total)}.`, 'warning');
-          return;
-        }
-      }
-
-      const now = new Date();
-      const settledTime = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
-
-      const settledBill = {
-        id: pb.id,
-        date: pb.date,
-        month: pb.month,
-        time: settledTime,
-        shift: DB.activeShift,
-        staffId: DB.activeStaffId,
-        staffNameSnapshot: activeStaff ? activeStaff.name : pb.staffNameSnapshot,
-        customerTier: pb.customerTier,
-        diningMode: pb.diningMode,
-        diningRef: pb.diningRef,
-        items: pb.items,
-        subtotal: pb.subtotal,
-        discount: pb.discount,
-        packingCharge: pb.packingCharge,
-        gstApplied: pb.gstApplied,
-        sgst: pb.sgst,
-        cgst: pb.cgst,
-        total: pb.total,
-        paymentMode: uiState.settlePaymentMode,
-        splitCash,
-        splitUpi
-      };
-
-      DB.bills.push(settledBill);
-      DB.pendingBills = DB.pendingBills.filter(p => p.id !== pb.id);
-      saveToStorage();
-
-      document.getElementById('settle-pending-modal').classList.add('hidden');
-      uiState.settleTargetPendingId = null;
-      refreshAll();
-      showToast('Step 2: Payment Settled', `${settledBill.id} (${formatINR(settledBill.total)}) settled via ${settledBill.paymentMode}.`, 'success');
-    }
-
-    function settleAndPrintBill() {
-      const activeStaff = DB.staff.find(s => s.id === DB.activeStaffId);
-      if (activeStaff && activeStaff.status === 'Handed Over') {
-        showToast('Counter Closed', 'Cannot settle bills on a closed shift.', 'error');
-        return;
-      }
-      if (uiState.cart.length === 0) return;
-
-      const totals = calculateOrderTotals();
-      let splitCash = 0;
-      let splitUpi = 0;
-
-      if (uiState.paymentMode === 'Split') {
-        splitCash = parseFloat(document.getElementById('split-cash-input').value) || 0;
-        splitUpi = parseFloat(document.getElementById('split-upi-input').value) || 0;
-        if (Math.abs((splitCash + splitUpi) - totals.grandTotal) >= 0.01 || splitCash <= 0 || splitUpi <= 0) {
-          showToast('Invalid Split Payment', `Cash (${formatINR(splitCash)}) + UPI (${formatINR(splitUpi)}) must equal ${formatINR(totals.grandTotal)}.`, 'warning');
-          return;
-        }
-      }
-
-      const now = new Date();
-      const timeStr = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
-      const todayIso = getLocalISODate(0);
-      const billId = `SKM-${DB.billCounter++}`;
-      const ref = getCurrentDiningReference();
-
-      const newBill = {
-        id: billId,
-        date: todayIso,
-        month: todayIso.slice(0, 7),
-        time: timeStr,
-        shift: DB.activeShift,
-        staffId: DB.activeStaffId,
-        staffNameSnapshot: activeStaff ? activeStaff.name : '',
-        customerTier: uiState.customerTier,
-        diningMode: uiState.diningMode,
-        diningRef: ref,
-        items: uiState.cart.map(i => ({ name: i.name, qty: i.qty, price: i.price, note: i.note })),
-        subtotal: totals.subtotal,
-        discount: totals.discount,
-        packingCharge: totals.packing,
-        gstApplied: uiState.applyGst,
-        sgst: totals.sgst,
-        cgst: totals.cgst,
-        total: totals.grandTotal,
-        paymentMode: uiState.paymentMode,
-        splitCash,
-        splitUpi
-      };
-
-      DB.bills.push(newBill);
-
-      if (uiState.diningMode === 'Parcel') {
-        DB.parcelCounter += 1;
-      }
-
-      saveToStorage();
-
-      // Reset Order Ticket
-      uiState.cart = [];
-      uiState.discountValue = 0;
-      uiState.packingCharge = 0;
-      document.getElementById('discount-value-input').value = '0';
-      document.getElementById('packing-value-input').value = '0';
-
-      renderDiningSubSelector();
-      refreshAll();
-      printReceiptDirectly(newBill, true);
-      showToast('Bill Settled & Printing', `${billId} (${formatINR(newBill.total)}) sent straight to printer.`, 'success');
+      showToast('Bills CSV Exported', `${filtered.length} records exported.`, 'success');
     }
 
     // -------------------------------------------------------------------------
-    // 12. THERMAL BILL RECEIPT & Z-REPORT HANDOVER MODALS (DIRECT PRINT SUPPORT)
+    // 12. THERMAL BILL RECEIPT & Z-REPORT HANDOVER MODALS (COMPACT SHORT RECEIPT)
     // -------------------------------------------------------------------------
     function buildReceiptHtml(bill, isPaid = true) {
       const staff = DB.staff.find(s => s.id === bill.staffId);
       const staffName = staff ? staff.name : (bill.staffNameSnapshot || bill.staffId);
       const isVoid = Boolean(bill.isVoided);
 
-      const pmodeDetails = isVoid
-        ? `*** VOIDED / CANCELLED BILL (${bill.voidedAt || ''}) ***`
-        : !isPaid
-        ? 'UNPAID — PAY AT CASH COUNTER'
-        : bill.paymentMode === 'Split'
-          ? `PAID: SPLIT (Cash: ${formatINR(bill.splitCash)} + UPI: ${formatINR(bill.splitUpi)})`
-          : `PAID VIA: ${bill.paymentMode.toUpperCase()}`;
-
       return `
-        <div style="text-align:center; border-bottom:1.5px dashed #000; padding-bottom:6px; margin-bottom:6px;">
-          <div style="font-size:15px; font-weight:900; letter-spacing:0.5px; color:#000;">${HOTEL_INFO.name}</div>
-          <div style="font-size:11px; font-weight:600; color:#111; margin-top:2px;">${HOTEL_INFO.address}</div>
-          <div style="font-size:10px; color:#222; margin-top:2px;">Ph: ${HOTEL_INFO.phone}</div>
-          ${isVoid ? `<div style="margin-top:4px; padding:2px 4px; border:1.5px solid #000; font-size:12px; font-weight:900;">VOIDED BILL — DO NOT COLLECT</div>` : ''}
+        <div style="text-align:center; border-bottom:1px dashed #000; padding-bottom:2px; margin-bottom:2px;">
+          <div style="font-size:12.5px; font-weight:900; color:#000; line-height:1.15;">${HOTEL_INFO.name}</div>
+          <div style="font-size:9px; color:#111; line-height:1.15;">Ganguvarpatti • ${HOTEL_INFO.phone}</div>
+          ${isVoid ? `<div style="margin-top:1px; border:1px solid #000; font-size:10px; font-weight:900;">VOIDED BILL</div>` : ''}
         </div>
 
-        <div style="font-size:11px; border-bottom:1px dashed #000; padding-bottom:6px; margin-bottom:6px; ${isVoid ? 'text-decoration:line-through;' : ''}">
+        <div style="font-size:9.5px; border-bottom:1px dashed #000; padding-bottom:2px; margin-bottom:2px; line-height:1.2; ${isVoid ? 'text-decoration:line-through;' : ''}">
           <div style="display:flex; justify-content:space-between;">
-            <span>Bill No: <strong>${bill.id}</strong></span>
-            <span>Date: <strong>${formatDisplayDate(bill.date || getLocalISODate(0))}</strong></span>
+            <span><strong>${bill.id}</strong> | ${formatDisplayDate(bill.date || getLocalISODate(0))}</span>
+            <span>${bill.time || bill.printedAt}</span>
           </div>
-          <div style="display:flex; justify-content:space-between; margin-top:2px;">
-            <span>Time: <strong>${bill.time || bill.printedAt} (${bill.shift})</strong></span>
-            <span>Tier: <strong>${bill.customerTier === 'Guest' ? 'Guest' : 'Regular'}</strong></span>
+          <div style="display:flex; justify-content:space-between;">
+            <span><strong>${bill.diningRef}</strong> (${bill.diningMode})</span>
+            <span>By: ${staffName}</span>
           </div>
-          <div style="display:flex; justify-content:space-between; margin-top:2px;">
-            <span>Order: <strong>${bill.diningMode} (${bill.diningRef})</strong></span>
-          </div>
-          <div style="margin-top:2px;">Cashier: <strong>${staffName}</strong></div>
         </div>
 
-        <div style="border-bottom:1.5px dashed #000; padding-bottom:6px; margin-bottom:6px; ${isVoid ? 'text-decoration:line-through;' : ''}">
-          <div style="display:flex; justify-content:space-between; font-size:10.5px; font-weight:800; border-bottom:1px solid #000; padding-bottom:3px; margin-bottom:4px;">
-            <span>ITEM & QTY</span>
-            <span>AMOUNT</span>
+        <div style="border-bottom:1px dashed #000; padding-bottom:2px; margin-bottom:2px; ${isVoid ? 'text-decoration:line-through;' : ''}">
+          <div style="display:flex; justify-content:space-between; font-size:9px; font-weight:800; border-bottom:1px solid #000; padding-bottom:1px; margin-bottom:1.5px;">
+            <span>ITEM</span>
+            <span>QTY×RATE = AMT</span>
           </div>
           ${bill.items.map(item => `
-            <div style="margin-bottom:4px;">
-              <div style="display:flex; justify-content:space-between; font-weight:700; font-size:11.5px; color:#000;">
-                <span>${item.qty} x ${item.name}</span>
-                <span>${formatINR(item.qty * item.price)}</span>
+            <div style="margin-bottom:1px; line-height:1.15;">
+              <div style="display:flex; justify-content:space-between; align-items:baseline; font-size:10px; color:#000;">
+                <span style="font-weight:700; padding-right:4px;">${item.name}</span>
+                <span style="white-space:nowrap; font-weight:800;">${item.qty}×${item.price}=${formatINR(item.qty * item.price)}</span>
               </div>
-              <div style="display:flex; justify-content:space-between; font-size:10px; color:#333;">
-                <span>@ ${formatINR(item.price)} each</span>
-                <span>${item.note ? `* ${item.note}` : ''}</span>
-              </div>
+              ${item.note ? `<div style="font-size:8.5px; color:#222;">* ${item.note}</div>` : ''}
             </div>
           `).join('')}
         </div>
 
-        <div style="font-size:11.5px;">
-          <div style="display:flex; justify-content:space-between; margin-bottom:2px; ${isVoid ? 'text-decoration:line-through;' : ''}">
-            <span>Food Subtotal</span>
+        <div style="font-size:9.5px; line-height:1.2;">
+          <div style="display:flex; justify-content:space-between; ${isVoid ? 'text-decoration:line-through;' : ''}">
+            <span>Subtotal</span>
             <span>${formatINR(bill.subtotal)}</span>
           </div>
           ${bill.discount > 0 ? `
-            <div style="display:flex; justify-content:space-between; margin-bottom:2px; ${isVoid ? 'text-decoration:line-through;' : ''}">
+            <div style="display:flex; justify-content:space-between; ${isVoid ? 'text-decoration:line-through;' : ''}">
               <span>Discount</span>
               <span>-${formatINR(bill.discount)}</span>
             </div>
           ` : ''}
           ${bill.packingCharge > 0 ? `
-            <div style="display:flex; justify-content:space-between; margin-bottom:2px; ${isVoid ? 'text-decoration:line-through;' : ''}">
-              <span>Parcel Packing</span>
+            <div style="display:flex; justify-content:space-between; ${isVoid ? 'text-decoration:line-through;' : ''}">
+              <span>Packing</span>
               <span>${formatINR(bill.packingCharge)}</span>
             </div>
           ` : ''}
           ${bill.gstApplied !== false ? `
-            <div style="display:flex; justify-content:space-between; margin-bottom:2px; ${isVoid ? 'text-decoration:line-through;' : ''}">
-              <span>SGST (2.5%)</span>
-              <span>${formatINR(bill.sgst)}</span>
-            </div>
-            <div style="display:flex; justify-content:space-between; margin-bottom:4px; ${isVoid ? 'text-decoration:line-through;' : ''}">
-              <span>CGST (2.5%)</span>
-              <span>${formatINR(bill.cgst)}</span>
+            <div style="display:flex; justify-content:space-between; ${isVoid ? 'text-decoration:line-through;' : ''}">
+              <span>GST (5%)</span>
+              <span>${formatINR((bill.sgst || 0) + (bill.cgst || 0))}</span>
             </div>
           ` : ''}
-          <div style="border-top:1.5px solid #000; border-bottom:1.5px solid #000; padding:5px 0; margin:4px 0; display:flex; justify-content:space-between; font-size:14px; font-weight:900; color:#000; ${isVoid ? 'text-decoration:line-through;' : ''}">
-            <span>GRAND TOTAL</span>
+          <div style="border-top:1px solid #000; border-bottom:1px solid #000; padding:2px 0; margin-top:2px; display:flex; justify-content:space-between; font-size:12px; font-weight:900; color:#000; ${isVoid ? 'text-decoration:line-through;' : ''}">
+            <span>TOTAL</span>
             <span>${formatINR(bill.total)}</span>
           </div>
-          <div style="font-size:11px; font-weight:800; margin-top:3px; text-align:center; padding:3px; border:1px dashed #000;">
-            ${pmodeDetails}
-          </div>
+          ${isVoid ? `<div style="font-size:9.5px; font-weight:800; text-align:center; padding-top:1px;">VOIDED (${bill.voidedAt || ''})</div>` : ''}
         </div>
 
-        <div style="text-align:center; font-size:10.5px; padding-top:8px; margin-top:6px; border-top:1px dashed #000;">
-          <div style="font-weight:700;">Thank You! Visit SKM A/C Restaurant Again</div>
-          <div>Kodaikanal Main Road, Ganguvarpatti</div>
+        <div style="text-align:center; font-size:9px; padding-top:2px; margin-top:2px;">
+          Thank You! Visit Again
         </div>
       `;
     }
