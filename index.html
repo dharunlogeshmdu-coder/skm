@@ -159,6 +159,12 @@
           <span class="hidden xl:inline">Backup JSON</span>
         </button>
 
+        <!-- Admin Owner Login / Logout Button -->
+        <button id="btn-admin-auth" type="button" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 text-xs font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 cursor-pointer">
+          <i id="admin-auth-icon" data-lucide="shield-alert" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span id="admin-auth-label">Admin Login</span>
+        </button>
+
         <!-- End Shift & Handover CTA -->
         <button id="btn-open-reconcile" class="bg-amber-600 hover:bg-amber-500 active:bg-amber-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm transition flex items-center gap-2 cursor-pointer">
           <i data-lucide="vault" class="w-4 h-4"></i>
@@ -180,17 +186,17 @@
             <i data-lucide="indian-rupee" class="w-3.5 h-3.5"></i>
             <span>2. Shift Collection & Handover</span>
           </button>
-          <button data-tab="menu" class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer">
+          <button data-tab="menu" class="nav-tab admin-only-tab hidden flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer">
             <i data-lucide="utensils" class="w-3.5 h-3.5"></i>
             <span>3. Manage Menu & Prices</span>
             <span id="badge-menu-count" class="px-1.5 py-0.5 text-[10px] rounded-full bg-slate-700 text-amber-300 tabular-nums">0</span>
           </button>
-          <button data-tab="staff" class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer">
+          <button data-tab="staff" class="nav-tab admin-only-tab hidden flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer">
             <i data-lucide="users" class="w-3.5 h-3.5"></i>
             <span>4. Manage Staff & Shifts</span>
             <span id="badge-staff-count" class="px-1.5 py-0.5 text-[10px] rounded-full bg-slate-700 text-amber-300 tabular-nums">0</span>
           </button>
-          <button data-tab="audit" class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer">
+          <button data-tab="audit" class="nav-tab admin-only-tab hidden flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer">
             <i data-lucide="receipt" class="w-3.5 h-3.5"></i>
             <span>5. Bill History & Monthly Records</span>
             <span id="badge-tx-count" class="px-1.5 py-0.5 text-[10px] rounded-full bg-slate-700 text-slate-200 tabular-nums">0</span>
@@ -214,12 +220,12 @@
   <main class="flex-1 max-w-[1640px] w-full mx-auto px-4 sm:px-6 py-4">
 
     <!-- ===================================================================== -->
-    <!-- TAB 1: EASY FAST POS BILLING TERMINAL                                 -->
+    <!-- TAB 1: FAST COUNTER POS BILLING TERMINAL                              -->
     <!-- ===================================================================== -->
     <section id="tab-pos" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
       
-      <!-- Left Column: Quick-Code Search, Category Pills & Name+Price Dish Grid (7 cols) -->
-      <div class="lg:col-span-7 flex flex-col gap-3">
+      <!-- Left Column: Fast Search, Categories & Name+Price Dish Tiles (7 cols) -->
+      <div class="lg:col-span-7 flex flex-col gap-3.5">
         
         <!-- Closed Shift Warning Banner -->
         <div id="shift-locked-banner" class="hidden bg-amber-50 border border-amber-300 rounded-xl p-3.5 flex items-center justify-between gap-4 shadow-sm">
@@ -229,241 +235,204 @@
             </div>
             <div>
               <h3 class="text-xs sm:text-sm font-bold text-amber-900">Cashier Shift Closed & Handed Over</h3>
-              <p class="text-[11px] text-amber-800">Switch active cashier/shift at the top bar or reopen this counter to punch new bills.</p>
+              <p class="text-[11px] text-amber-800">Switch active cashier/shift at top or reopen this counter to punch new bills.</p>
             </div>
           </div>
-          <button id="btn-reopen-shift" class="px-3 py-1.5 bg-amber-700 hover:bg-amber-800 text-white text-xs font-semibold rounded-lg shrink-0 transition cursor-pointer">
+          <button id="btn-reopen-shift" type="button" class="px-3 py-1.5 bg-amber-700 hover:bg-amber-800 text-white text-xs font-semibold rounded-lg shrink-0 transition cursor-pointer">
             Reopen Counter
           </button>
         </div>
 
-        <!-- Fast Search / Code Entry Bar & Category Pills -->
-        <div class="bg-white border border-slate-200/90 rounded-2xl p-3 shadow-sm flex flex-col gap-2.5">
-          <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+        <!-- Fast Search & Category Filter Bar -->
+        <div class="bg-white border border-slate-200/90 rounded-2xl p-3.5 shadow-sm flex flex-col gap-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div class="relative flex-1">
-              <i data-lucide="zap" class="w-4 h-4 text-amber-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-              <input id="catalog-search" type="text" autocomplete="off" placeholder="Type dish name or code (e.g. GRD-01) & press ENTER to add... [F2]" class="w-full pl-10 pr-20 py-2.5 bg-slate-50 border-2 border-slate-200 focus:border-amber-500 focus:bg-white rounded-xl text-sm font-semibold text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:outline-none transition" />
-              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[10px] font-extrabold uppercase tracking-wider absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">
-                Enter ↵
-              </span>
+              <i data-lucide="search" class="w-4 h-4 text-amber-600 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="catalog-search" type="text" placeholder="Fast Search dish name or code & press Enter to add [F2]..." class="w-full pl-10 pr-9 py-2.5 bg-slate-50 border-2 border-slate-200 focus:border-amber-500 rounded-xl text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none transition" />
+              <button id="btn-clear-search" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1 cursor-pointer">
+                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              </button>
             </div>
-            <button type="button" id="btn-clear-search" class="hidden px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
-              Clear
-            </button>
+            <div class="hidden sm:flex items-center gap-1.5 text-[11px] text-slate-500 font-medium shrink-0">
+              <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-[10px] font-bold">F2</kbd> Search
+              <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-[10px] font-bold ml-1">F8</kbd> Print Bill
+              <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-[10px] font-bold ml-1">F9</kbd> Settle
+            </div>
           </div>
 
           <!-- Dynamic Food Category Pills -->
-          <div id="category-filters" class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
-            <!-- Populated dynamically -->
-          </div>
+          <div id="category-filters" class="flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
         </div>
 
-        <!-- Ultra-Clean Fast Billing Menu Grid (ONLY Name & Price + Live Qty Badge) -->
-        <div id="catalog-grid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
-          <!-- Populated dynamically -->
-        </div>
+        <!-- Compact Name + Price Food Tiles Grid -->
+        <div id="catalog-grid" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5"></div>
       </div>
 
-      <!-- Right Column: High-Visibility Current Order & 1-Tap Fast Checkout (5 cols) -->
-      <div class="lg:col-span-5 bg-white border border-slate-200/90 rounded-2xl shadow-lg flex flex-col sticky lg:top-20 overflow-hidden">
+      <!-- Right Column: Spacious Current Order & 2-Step Billing Queue (5 cols) -->
+      <div class="lg:col-span-5 flex flex-col gap-4 sticky top-24">
         
-        <!-- Order Ticket Header with Live Selected Items & Qty Counter -->
-        <div class="bg-[#0F172A] text-white px-4 py-2.5 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0">
-              <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-            </div>
-            <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <h3 class="text-sm font-bold tracking-wide">Current Order</h3>
-                <span id="cart-items-count-badge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-400 text-slate-950 tabular-nums shadow-2xs">
-                  0 Items
-                </span>
+        <!-- Active Order Ticket Card -->
+        <div class="bg-white border border-slate-200/90 rounded-2xl shadow-sm flex flex-col overflow-hidden">
+          
+          <!-- Ticket Header -->
+          <div class="bg-[#0F172A] text-white px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i data-lucide="clipboard-list" class="w-4 h-4 text-amber-400"></i>
+              <div>
+                <div class="flex items-center gap-2">
+                  <h3 class="text-sm font-bold tracking-wide">Current Order</h3>
+                  <span id="cart-items-count-badge" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-500/25 text-amber-300 border border-amber-400/30 tabular-nums">0 Items</span>
+                </div>
+                <p class="text-[11px] text-slate-400">Cashier: <span id="cart-staff-name" class="text-amber-300 font-medium">—</span></p>
               </div>
-              <p class="text-[11px] text-slate-400 truncate">Cashier: <span id="cart-staff-name" class="text-amber-300 font-medium">—</span></p>
             </div>
+            <button id="btn-clear-cart" type="button" class="text-xs text-slate-300 hover:text-rose-400 transition flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 cursor-pointer">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              <span>Clear</span>
+            </button>
           </div>
-          <button id="btn-clear-cart" class="text-xs text-slate-300 hover:text-rose-400 transition flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 cursor-pointer shrink-0">
-            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-            <span>Clear</span>
-          </button>
-        </div>
 
-        <!-- Single-Bar Compact Customer Tier + Dining Mode + Table Selector -->
-        <div class="px-3.5 py-2 bg-slate-50 border-b border-slate-200/80 space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <!-- Customer Tier Toggle -->
-            <div class="grid grid-cols-2 gap-1 bg-white border border-slate-200 rounded-xl p-0.5 flex-1" id="customer-tier-buttons">
+          <!-- Rate Tier & Dining Mode Strip -->
+          <div class="p-3 bg-slate-50 border-b border-slate-200/80 space-y-2">
+            <div class="grid grid-cols-2 gap-1.5 bg-white p-1 rounded-xl border border-slate-200">
               <button type="button" data-ctier="Regular" class="ctier-btn active flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow-2xs transition cursor-pointer">
                 <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
-                <span>Regular</span>
+                <span>Regular Customer</span>
               </button>
-              <button type="button" data-ctier="Guest" class="ctier-btn flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-amber-50 hover:text-amber-900 transition cursor-pointer">
+              <button type="button" data-ctier="Guest" class="ctier-btn flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer">
                 <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
-                <span>Guest</span>
+                <span>Guest / New</span>
               </button>
             </div>
-            <span id="customer-tier-badge" class="hidden">Regular Rate</span>
 
-            <!-- Dining Mode Pills -->
-            <div class="grid grid-cols-3 gap-1 bg-white border border-slate-200 rounded-xl p-0.5 flex-[1.35]" id="dining-mode-buttons">
-              <button type="button" data-dmode="Dine-In" class="dmode-btn active py-1.5 px-1.5 rounded-lg text-xs font-bold bg-amber-600 text-white shadow-2xs transition cursor-pointer">
-                Dine-In
-              </button>
-              <button type="button" data-dmode="Parcel" class="dmode-btn py-1.5 px-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer">
-                Parcel
-              </button>
-              <button type="button" data-dmode="Online Order" class="dmode-btn py-1.5 px-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer">
-                Online
-              </button>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" data-dmode="Dine-In" class="dmode-btn active py-1.5 px-2 rounded-lg text-xs font-bold bg-amber-600 text-white shadow-2xs transition cursor-pointer">Dine-In</button>
+              <button type="button" data-dmode="Parcel" class="dmode-btn py-1.5 px-2 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition cursor-pointer">Parcel</button>
+              <button type="button" data-dmode="Online Order" class="dmode-btn py-1.5 px-2 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition cursor-pointer">Online</button>
             </div>
+            <div id="dining-sub-selector"></div>
           </div>
 
-          <!-- Table / Parcel / Online Ref -->
-          <div id="dining-sub-selector"></div>
-        </div>
+          <!-- Spacious Selected Items List -->
+          <div id="cart-items-container" class="px-4 py-1 flex-1 min-h-[210px] max-h-[340px] overflow-y-auto divide-y divide-slate-100"></div>
 
-        <!-- Roomy, High-Visibility Selected Items List -->
-        <div id="cart-items-container" class="px-4 py-1 flex-1 min-h-[290px] max-h-[450px] lg:max-h-[490px] overflow-y-auto divide-y divide-slate-200 bg-white">
-          <!-- Populated dynamically -->
-        </div>
-
-        <!-- Streamlined 1-Tap Checkout Footer -->
-        <div class="p-3.5 bg-slate-50 border-t border-slate-200 space-y-2.5">
-          
-          <!-- Optional Extras Toggle Bar (Discount / Packing / GST) -->
-          <div class="flex items-center justify-between text-xs">
-            <button type="button" id="btn-toggle-bill-extras" class="inline-flex items-center gap-1.5 font-bold text-slate-600 hover:text-amber-800 transition cursor-pointer">
-              <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-amber-600"></i>
-              <span>Discount / Packing / GST</span>
-              <span id="bill-extras-summary-pill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">GST 5% ON</span>
-            </button>
-            <div class="text-xs text-slate-500 tabular-nums">
-              Sub: <strong id="summary-subtotal" class="text-slate-800">₹0.00</strong>
-            </div>
-          </div>
-
-          <!-- Collapsible Discount, Packing & GST Controls -->
-          <div id="bill-extras-drawer" class="hidden grid grid-cols-12 gap-2 pt-0.5">
-            <div class="col-span-4 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5">
-              <div class="flex items-center justify-between">
-                <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Disc</label>
-                <select id="discount-type-select" class="text-[10px] font-bold text-amber-700 bg-transparent focus:outline-none cursor-pointer">
-                  <option value="percent">%</option>
-                  <option value="flat">₹</option>
-                </select>
-              </div>
-              <input id="discount-value-input" type="number" min="0" step="1" value="0" class="w-full text-xs font-bold text-slate-800 bg-transparent focus:outline-none tabular-nums mt-0.5" placeholder="0" />
-            </div>
-
-            <div class="col-span-4 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5">
-              <label for="packing-value-input" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Packing (₹)</label>
-              <input id="packing-value-input" type="number" min="0" step="5" value="0" class="w-full text-xs font-bold text-slate-800 bg-transparent focus:outline-none tabular-nums mt-0.5" placeholder="0" />
-            </div>
-
-            <div class="col-span-4 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 flex flex-col justify-between">
-              <div class="flex items-center justify-between">
-                <label for="gst-toggle-checkbox" class="text-[10px] font-bold uppercase tracking-wider text-slate-500 cursor-pointer">GST 5%</label>
-                <input id="gst-toggle-checkbox" type="checkbox" checked class="w-3.5 h-3.5 accent-amber-600 rounded cursor-pointer" />
-              </div>
-              <span id="gst-status-badge" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-center">5% ON</span>
-            </div>
-          </div>
-
-          <!-- Compact Active Adjustments Line -->
-          <div class="space-y-0.5 text-[11px] text-slate-500">
-            <div id="summary-discount-row" class="hidden flex justify-between text-emerald-700 font-semibold">
-              <span id="summary-discount-label">Discount</span>
-              <span id="summary-discount" class="tabular-nums">-₹0.00</span>
-            </div>
-            <div id="summary-packing-row" class="hidden flex justify-between text-slate-600">
-              <span>Parcel Packing</span>
-              <span id="summary-packing" class="font-medium tabular-nums">₹0.00</span>
-            </div>
-            <div id="summary-gst-rows" class="flex justify-between">
-              <span>GST (2.5% SGST + 2.5% CGST)</span>
-              <span class="tabular-nums"><span id="summary-sgst">₹0.00</span> + <span id="summary-cgst">₹0.00</span></span>
-            </div>
-          </div>
-
-          <!-- High-Contrast Grand Total Banner -->
-          <div class="bg-emerald-950 text-white rounded-xl px-4 py-2.5 flex items-center justify-between shadow-inner">
-            <div>
-              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-300 block">Payable Grand Total</span>
-              <span id="total-qty-footer-label" class="text-[11px] text-emerald-200/80">0 items in bill</span>
-            </div>
-            <span id="summary-total" class="text-2xl font-extrabold text-emerald-300 tabular-nums tracking-tight">₹0.00</span>
-          </div>
-
-          <!-- 1-Tap Payment Mode Buttons -->
-          <div>
-            <div class="grid grid-cols-4 gap-1.5" id="payment-mode-grid">
-              <button type="button" data-mode="Cash" class="pay-mode-btn active flex items-center justify-center gap-1 py-2 px-1.5 rounded-xl border-2 border-amber-600 bg-amber-50 text-amber-900 text-xs font-extrabold transition cursor-pointer">
-                <i data-lucide="banknote" class="w-3.5 h-3.5 text-amber-600"></i>
-                <span>Cash</span>
+          <!-- Billing Summary, Extras & 2-Step Action Buttons -->
+          <div class="p-3.5 bg-slate-50 border-t border-slate-200 space-y-2.5">
+            
+            <!-- Collapsible Discount / Packing / GST Bar -->
+            <div class="flex items-center justify-between">
+              <button id="btn-toggle-bill-extras" type="button" class="text-xs font-bold text-amber-800 hover:text-amber-950 flex items-center gap-1 cursor-pointer">
+                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+                <span>Discount / Packing / GST</span>
               </button>
-              <button type="button" data-mode="UPI" class="pay-mode-btn flex items-center justify-center gap-1 py-2 px-1.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-bold transition cursor-pointer">
-                <i data-lucide="qr-code" class="w-3.5 h-3.5 text-slate-500"></i>
-                <span>UPI</span>
-              </button>
-              <button type="button" data-mode="Card" class="pay-mode-btn flex items-center justify-center gap-1 py-2 px-1.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-bold transition cursor-pointer">
-                <i data-lucide="credit-card" class="w-3.5 h-3.5 text-slate-500"></i>
-                <span>Card</span>
-              </button>
-              <button type="button" data-mode="Split" class="pay-mode-btn flex items-center justify-center gap-1 py-2 px-1.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-bold transition cursor-pointer">
-                <i data-lucide="split" class="w-3.5 h-3.5 text-slate-500"></i>
-                <span>Split</span>
-              </button>
+              <span id="bill-extras-summary-pill" class="text-[11px] font-semibold text-slate-500">GST 5% ON</span>
             </div>
 
-            <!-- Split Payment Inputs -->
-            <div id="split-payment-box" class="hidden mt-2 p-2.5 bg-amber-50/80 border border-amber-200 rounded-xl space-y-1.5">
+            <div id="bill-extras-drawer" class="hidden bg-white border border-slate-200 rounded-xl p-2.5 space-y-2">
               <div class="grid grid-cols-2 gap-2">
                 <div>
-                  <label class="block text-[10px] font-bold text-amber-900 uppercase">Cash Part (₹)</label>
-                  <input id="split-cash-input" type="number" min="0" step="1" class="w-full mt-0.5 px-2 py-1 text-xs font-bold bg-white border border-amber-300 rounded-lg tabular-nums" placeholder="0" />
+                  <div class="flex items-center justify-between">
+                    <label class="text-[10px] font-bold uppercase text-slate-400">Discount</label>
+                    <select id="discount-type-select" class="text-[10px] font-bold text-amber-700 bg-transparent focus:outline-none">
+                      <option value="percent">% Off</option>
+                      <option value="flat">₹ Flat</option>
+                    </select>
+                  </div>
+                  <input id="discount-value-input" type="number" min="0" step="1" value="0" class="w-full mt-0.5 px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold tabular-nums" />
                 </div>
                 <div>
-                  <label class="block text-[10px] font-bold text-amber-900 uppercase">UPI Part (₹)</label>
-                  <input id="split-upi-input" type="number" min="0" step="1" class="w-full mt-0.5 px-2 py-1 text-xs font-bold bg-white border border-amber-300 rounded-lg tabular-nums" placeholder="0" />
+                  <label class="block text-[10px] font-bold uppercase text-slate-400">Packing (₹)</label>
+                  <input id="packing-value-input" type="number" min="0" step="5" value="0" class="w-full mt-0.5 px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold tabular-nums" />
                 </div>
               </div>
-              <div id="split-validation-msg" class="text-[11px] font-semibold text-emerald-700">Split matches Grand Total</div>
+              <div class="flex items-center justify-between pt-1 border-t border-slate-100">
+                <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+                  <input id="gst-toggle-checkbox" type="checkbox" checked class="w-3.5 h-3.5 accent-amber-600 rounded" />
+                  <span>Apply 5% GST (2.5% SGST + 2.5% CGST)</span>
+                </label>
+                <span id="gst-status-badge" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">5% ON</span>
+              </div>
             </div>
-          </div>
 
-          <!-- Instant KOT & Settle Bill Buttons -->
-          <div class="grid grid-cols-12 gap-2">
-            <button id="btn-print-kot" type="button" class="col-span-3 py-3 px-2 rounded-xl bg-slate-800 hover:bg-slate-900 disabled:bg-slate-300 text-white font-bold text-xs transition flex items-center justify-center gap-1 cursor-pointer">
-              <i data-lucide="flame" class="w-3.5 h-3.5 text-amber-400"></i>
-              <span>KOT</span>
-            </button>
-            <button id="btn-print-pending-bill" type="button" class="col-span-5 py-3 px-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 active:bg-amber-800 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-extrabold text-xs shadow-md shadow-amber-600/20 transition flex items-center justify-center gap-1.5 cursor-pointer" title="Step 1: Print Bill & Park in Unpaid Queue">
-              <i data-lucide="printer" class="w-4 h-4"></i>
-              <span>1. Print Bill [F8]</span>
-            </button>
-            <button id="btn-complete-sale" type="button" class="col-span-4 py-3 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-extrabold text-xs shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-1 cursor-pointer" title="Instant Cash/UPI Settle">
-              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-              <span>Settle [F9]</span>
-            </button>
+            <!-- Totals Summary -->
+            <div class="space-y-1 text-xs">
+              <div class="flex justify-between text-slate-600">
+                <span>Subtotal</span>
+                <span id="summary-subtotal" class="font-semibold tabular-nums">₹0.00</span>
+              </div>
+              <div id="summary-discount-row" class="hidden flex justify-between text-emerald-700 font-semibold">
+                <span id="summary-discount-label">Discount</span>
+                <span id="summary-discount" class="tabular-nums">-₹0.00</span>
+              </div>
+              <div id="summary-packing-row" class="hidden flex justify-between text-slate-600">
+                <span>Packing Charge</span>
+                <span id="summary-packing" class="font-semibold tabular-nums">₹0.00</span>
+              </div>
+              <div id="summary-gst-rows" class="flex justify-between text-slate-500 text-[11px]">
+                <span>GST (SGST <span id="summary-sgst">₹0.00</span> + CGST <span id="summary-cgst">₹0.00</span>)</span>
+                <span>5%</span>
+              </div>
+              <div class="pt-1.5 border-t border-slate-200 flex items-baseline justify-between">
+                <div>
+                  <span class="text-sm font-extrabold text-slate-900 block">Grand Total</span>
+                  <span id="total-qty-footer-label" class="text-[11px] text-slate-500">Ready for next order</span>
+                </div>
+                <span id="summary-total" class="text-2xl font-extrabold text-emerald-700 tabular-nums">₹0.00</span>
+              </div>
+            </div>
+
+            <!-- Instant Settle Payment Mode Pills -->
+            <div class="grid grid-cols-4 gap-1" id="payment-mode-grid">
+              <button type="button" data-mode="Cash" class="pay-mode-btn active py-1.5 px-1.5 rounded-lg border-2 border-amber-600 bg-amber-50 text-amber-900 text-[11px] font-bold cursor-pointer">Cash</button>
+              <button type="button" data-mode="UPI" class="pay-mode-btn py-1.5 px-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 text-[11px] font-semibold cursor-pointer">UPI</button>
+              <button type="button" data-mode="Card" class="pay-mode-btn py-1.5 px-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 text-[11px] font-semibold cursor-pointer">Card</button>
+              <button type="button" data-mode="Split" class="pay-mode-btn py-1.5 px-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 text-[11px] font-semibold cursor-pointer">Split</button>
+            </div>
+
+            <div id="split-payment-box" class="hidden p-2 bg-amber-50/80 border border-amber-200 rounded-xl space-y-1">
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] font-bold text-amber-900 uppercase">Cash (₹)</label>
+                  <input id="split-cash-input" type="number" min="0" step="1" class="w-full px-2 py-1 text-xs font-bold bg-white border border-amber-300 rounded-lg tabular-nums" value="0" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-amber-900 uppercase">UPI (₹)</label>
+                  <input id="split-upi-input" type="number" min="0" step="1" class="w-full px-2 py-1 text-xs font-bold bg-white border border-amber-300 rounded-lg tabular-nums" value="0" />
+                </div>
+              </div>
+              <div id="split-validation-msg" class="text-[10px] font-semibold text-emerald-700">Split matches Grand Total</div>
+            </div>
+
+            <!-- 2-Step & Instant Billing Action Buttons -->
+            <div class="grid grid-cols-12 gap-1.5 pt-0.5">
+              <button id="btn-print-kot" type="button" class="col-span-3 py-2.5 px-2 rounded-xl bg-slate-800 hover:bg-slate-900 disabled:bg-slate-300 text-white font-bold text-xs transition flex items-center justify-center gap-1 cursor-pointer" title="Print Kitchen Order Ticket">
+                <i data-lucide="flame" class="w-3.5 h-3.5 text-amber-400"></i>
+                <span>KOT</span>
+              </button>
+              <button id="btn-print-pending-bill" type="button" class="col-span-5 py-2.5 px-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 disabled:bg-slate-300 text-white font-extrabold text-xs shadow-sm transition flex items-center justify-center gap-1 cursor-pointer" title="Step 1: Print Customer Bill & Park in Awaiting Payment Queue [F8]">
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                <span>1. Print Bill [F8]</span>
+              </button>
+              <button id="btn-complete-sale" type="button" class="col-span-4 py-2.5 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 text-white font-extrabold text-xs shadow-sm transition flex items-center justify-center gap-1 cursor-pointer" title="Instant Settle & Print Paid Receipt [F9]">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                <span>Settle [F9]</span>
+              </button>
+            </div>
           </div>
         </div>
 
-        <!-- STEP 2 SIDEBAR QUEUE: PRINTED BILLS AWAITING CUSTOMER PAYMENT -->
-        <div id="pending-bills-panel" class="border-t-2 border-amber-300 bg-amber-50/60">
-          <div class="px-4 py-2.5 bg-amber-100/90 border-b border-amber-200 flex items-center justify-between">
+        <!-- STEP 2 QUEUE: Printed Bills Awaiting Customer Payment -->
+        <div class="bg-amber-50/80 border border-amber-200/90 rounded-2xl p-3.5 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-amber-600 animate-ping"></span>
-              <span class="text-xs font-extrabold uppercase tracking-wider text-amber-950">2. Printed Bills — Awaiting Payment</span>
+              <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-950">2. Printed Bills — Awaiting Payment</h4>
             </div>
-            <span id="pending-bills-count-badge" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-700 text-white tabular-nums">
-              0 Unpaid
-            </span>
+            <span id="pending-bills-count-badge" class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-200/80 text-amber-950 tabular-nums">0 Unpaid</span>
           </div>
-          <div id="pending-bills-list" class="p-2.5 max-h-[260px] overflow-y-auto space-y-2">
-            <!-- Populated dynamically with unpaid printed bills -->
-          </div>
+          <div id="pending-bills-list" class="space-y-2 max-h-56 overflow-y-auto"></div>
         </div>
+
       </div>
     </section>
 
@@ -482,7 +451,6 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <!-- Date Quick Filters & Date Picker -->
           <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
             <button type="button" data-col-date-preset="today" class="col-date-preset-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-600 text-white shadow-2xs transition cursor-pointer">Today</button>
             <button type="button" data-col-date-preset="yesterday" class="col-date-preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white transition cursor-pointer">Yesterday</button>
@@ -493,10 +461,9 @@
 
           <select id="filter-collection-shift" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none">
             <option value="All">All Shifts Combined</option>
-            <!-- Populated dynamically -->
           </select>
 
-          <button id="btn-export-shift-csv" class="bg-[#0F172A] hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition flex items-center gap-2 cursor-pointer">
+          <button id="btn-export-shift-csv" type="button" class="bg-[#0F172A] hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition flex items-center gap-2 cursor-pointer">
             <i data-lucide="download" class="w-4 h-4 text-amber-400"></i>
             <span>Export Shift CSV</span>
           </button>
@@ -575,259 +542,233 @@
                 <th class="py-3 px-4 text-right">Handover</th>
               </tr>
             </thead>
-            <tbody id="staff-collection-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm">
-              <!-- Populated dynamically -->
-            </tbody>
-            <tfoot id="staff-collection-tfoot" class="bg-slate-900 text-white font-bold text-xs sm:text-sm tabular-nums">
-              <!-- Populated dynamically -->
-            </tfoot>
+            <tbody id="staff-collection-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+            <tfoot id="staff-collection-tfoot" class="bg-slate-900 text-white font-bold text-xs sm:text-sm tabular-nums"></tfoot>
           </table>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 3: MANAGE MENU & DUAL PRICES (ADD / EDIT / DELETE)                -->
+    <!-- TAB 3: MANAGE MENU & DUAL PRICES (ADMIN ONLY)                         -->
     <!-- ===================================================================== -->
     <section id="tab-menu" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        
-        <!-- Left Form: Add or Edit Food Item -->
-        <div class="lg:col-span-4 bg-white border border-slate-200/90 rounded-2xl shadow-sm overflow-hidden">
+      <div class="lg:col-span-4 bg-white border border-slate-200/90 rounded-2xl shadow-sm overflow-hidden">
+        <div class="bg-[#0F172A] text-white px-5 py-3.5 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i data-lucide="plus-circle" class="w-4 h-4 text-amber-400"></i>
+            <h3 id="menu-form-title" class="text-sm font-bold">Add New Food Item</h3>
+          </div>
+          <button id="btn-cancel-edit-menu" type="button" class="hidden text-xs text-amber-300 hover:text-white underline cursor-pointer">
+            Cancel Edit
+          </button>
+        </div>
+
+        <form id="menu-item-form" class="p-5 space-y-3.5 text-xs sm:text-sm">
+          <input type="hidden" id="menu-edit-id" value="" />
+
+          <div>
+            <label for="menu-name-input" class="block text-xs font-bold text-slate-700 mb-1">Food Item Name *</label>
+            <input id="menu-name-input" type="text" required placeholder="e.g., Madurai Kari Dosa, Mutton Biryani" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold focus:outline-none focus:border-amber-500" />
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Customer Rate Tiers (₹)</span>
+              <button type="button" id="btn-auto-guest-price" class="text-[11px] font-bold text-amber-700 hover:text-amber-900 underline cursor-pointer">
+                Auto +15% Guest
+              </button>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="menu-regular-price-input" class="block text-[11px] font-bold text-emerald-800 mb-1">Regular Price (₹) *</label>
+                <input id="menu-regular-price-input" type="number" min="1" step="0.5" required placeholder="120" class="w-full px-3 py-2 bg-white border border-emerald-300 rounded-xl text-xs sm:text-sm font-extrabold text-emerald-950 tabular-nums focus:outline-none focus:border-emerald-600" />
+              </div>
+              <div>
+                <label for="menu-guest-price-input" class="block text-[11px] font-bold text-amber-800 mb-1">Guest / New Price (₹) *</label>
+                <input id="menu-guest-price-input" type="number" min="1" step="0.5" required placeholder="140" class="w-full px-3 py-2 bg-white border border-amber-300 rounded-xl text-xs sm:text-sm font-extrabold text-amber-950 tabular-nums focus:outline-none focus:border-amber-600" />
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="menu-category-select" class="block text-xs font-bold text-slate-700 mb-1">Category *</label>
+              <select id="menu-category-select" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold focus:outline-none"></select>
+            </div>
+            <div>
+              <label for="menu-type-input" class="block text-xs font-bold text-slate-700 mb-1">Food Type *</label>
+              <select id="menu-type-input" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold focus:outline-none">
+                <option value="Veg">Veg</option>
+                <option value="Non-Veg">Non-Veg</option>
+                <option value="Beverage">Beverage / Dessert</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="custom-category-box" class="hidden">
+            <label for="menu-custom-category" class="block text-xs font-bold text-amber-800 mb-1">New Category Name *</label>
+            <input id="menu-custom-category" type="text" placeholder="e.g., Tandoori & Grills" class="w-full px-3 py-2 bg-amber-50 border border-amber-300 rounded-xl text-xs sm:text-sm font-semibold focus:outline-none" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 items-center">
+            <div>
+              <label for="menu-code-input" class="block text-xs font-bold text-slate-700 mb-1">Short Code</label>
+              <input id="menu-code-input" type="text" placeholder="e.g., MKD-02" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono uppercase focus:outline-none" />
+            </div>
+            <div class="pt-5 flex items-center gap-2">
+              <input id="menu-instock-input" type="checkbox" checked class="w-4 h-4 accent-emerald-600 rounded cursor-pointer" />
+              <label for="menu-instock-input" class="text-xs font-bold text-slate-700 cursor-pointer">Available in Stock</label>
+            </div>
+          </div>
+
+          <div>
+            <label for="menu-desc-input" class="block text-xs font-bold text-slate-700 mb-1">Description / Serving Note</label>
+            <textarea id="menu-desc-input" rows="2" placeholder="Optional dish details..." class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:outline-none"></textarea>
+          </div>
+
+          <button id="btn-save-menu-item" type="submit" class="w-full py-2.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-2 transition cursor-pointer">
+            <i data-lucide="save" class="w-4 h-4"></i>
+            <span>Save Food Item to POS</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="lg:col-span-8 bg-white border border-slate-200/90 rounded-2xl shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Food Menu & Dual-Price Directory</h3>
+            <p class="text-xs text-slate-500">Edit Regular or Guest prices directly in the table, toggle stock status, or delete dishes.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="manage-menu-cat-filter" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-800">
+              <option value="All">All Categories</option>
+            </select>
+            <div class="relative w-48">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2"></i>
+              <input id="manage-menu-search" type="text" placeholder="Filter dishes..." class="w-full pl-8 pr-2.5 py-1.5 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="py-3 px-4">Dish Name & Code</th>
+                <th class="py-3 px-3">Category</th>
+                <th class="py-3 px-3">Type</th>
+                <th class="py-3 px-3 text-right text-emerald-800">Regular Rate</th>
+                <th class="py-3 px-3 text-right text-amber-800">Guest Rate</th>
+                <th class="py-3 px-3 text-center">Stock</th>
+                <th class="py-3 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="manage-menu-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: MANAGE STAFF / EMPLOYEES & SHIFTS (ADMIN ONLY)                 -->
+    <!-- ===================================================================== -->
+    <section id="tab-staff" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div class="lg:col-span-4 space-y-5">
+        <div class="bg-white border border-slate-200/90 rounded-2xl shadow-sm overflow-hidden">
           <div class="bg-[#0F172A] text-white px-5 py-3.5 flex items-center justify-between">
             <div class="flex items-center gap-2">
-              <i data-lucide="plus-circle" class="w-4 h-4 text-amber-400"></i>
-              <h3 id="menu-form-title" class="text-sm font-bold">Add New Food Item</h3>
+              <i data-lucide="user-plus" class="w-4 h-4 text-amber-400"></i>
+              <h3 id="staff-form-title" class="text-sm font-bold">Add New Employee / Cashier</h3>
             </div>
-            <button id="btn-cancel-edit-menu" type="button" class="hidden text-xs text-amber-300 hover:text-white underline cursor-pointer">
+            <button id="btn-cancel-edit-staff" type="button" class="hidden text-xs text-amber-300 hover:text-white underline cursor-pointer">
               Cancel Edit
             </button>
           </div>
 
-          <form id="menu-item-form" class="p-5 space-y-3.5 text-xs sm:text-sm">
-            <input type="hidden" id="menu-edit-id" value="" />
+          <form id="staff-member-form" class="p-5 space-y-3.5 text-xs sm:text-sm">
+            <input type="hidden" id="staff-edit-id" value="" />
 
             <div>
-              <label for="menu-name-input" class="block text-xs font-bold text-slate-700 mb-1">Food Item Name *</label>
-              <input id="menu-name-input" type="text" required placeholder="e.g., Madurai Kari Dosa, Mutton Biryani" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold focus:outline-none focus:border-amber-500" />
+              <label for="staff-name-input" class="block text-xs font-bold text-slate-700 mb-1">Employee Full Name *</label>
+              <input id="staff-name-input" type="text" required placeholder="e.g., Senthil Kumar" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold focus:outline-none focus:border-amber-500" />
             </div>
 
-            <!-- Dual Customer Pricing Inputs: Regular vs Guest / New -->
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Customer Rate Tiers (₹)</span>
-                <button type="button" id="btn-auto-guest-price" class="text-[11px] font-bold text-amber-700 hover:text-amber-900 underline cursor-pointer">
-                  Auto +15% Guest
-                </button>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="staff-role-input" class="block text-xs font-bold text-slate-700 mb-1">Counter Role *</label>
+                <select id="staff-role-input" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold focus:outline-none">
+                  <option value="Main Cashier">Main Cashier</option>
+                  <option value="Tiffin Counter">Tiffin Counter</option>
+                  <option value="Parcel & Online">Parcel & Online</option>
+                  <option value="Floor Captain">Floor Captain</option>
+                  <option value="Shift Manager">Shift Manager</option>
+                </select>
               </div>
-              <div class="grid grid-cols-2 gap-2.5">
-                <div>
-                  <label for="menu-regular-price-input" class="block text-[11px] font-bold text-emerald-800 mb-1">Regular Price (₹) *</label>
-                  <input id="menu-regular-price-input" type="number" min="1" step="0.5" required placeholder="120" class="w-full px-3 py-2 bg-white border border-emerald-300 rounded-xl text-xs sm:text-sm font-extrabold text-emerald-950 tabular-nums focus:outline-none focus:border-emerald-600" />
-                </div>
-                <div>
-                  <label for="menu-guest-price-input" class="block text-[11px] font-bold text-amber-800 mb-1">Guest / New Price (₹) *</label>
-                  <input id="menu-guest-price-input" type="number" min="1" step="0.5" required placeholder="140" class="w-full px-3 py-2 bg-white border border-amber-300 rounded-xl text-xs sm:text-sm font-extrabold text-amber-950 tabular-nums focus:outline-none focus:border-amber-600" />
-                </div>
+              <div>
+                <label for="staff-shift-input" class="block text-xs font-bold text-slate-700 mb-1">Assigned Shift *</label>
+                <select id="staff-shift-input" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold focus:outline-none"></select>
               </div>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label for="menu-category-select" class="block text-xs font-bold text-slate-700 mb-1">Category *</label>
-                <select id="menu-category-select" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold focus:outline-none">
-                  <!-- Populated dynamically -->
-                </select>
+                <label for="staff-float-input" class="block text-xs font-bold text-slate-700 mb-1">Opening Cash Float (₹)</label>
+                <input id="staff-float-input" type="number" min="0" step="100" value="3000" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-bold tabular-nums focus:outline-none" />
               </div>
               <div>
-                <label for="menu-type-input" class="block text-xs font-bold text-slate-700 mb-1">Food Type *</label>
-                <select id="menu-type-input" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold focus:outline-none">
-                  <option value="Veg">Veg</option>
-                  <option value="Non-Veg">Non-Veg</option>
-                  <option value="Beverage">Beverage / Dessert</option>
-                </select>
+                <label for="staff-phone-input" class="block text-xs font-bold text-slate-700 mb-1">Phone Number</label>
+                <input id="staff-phone-input" type="text" placeholder="98421-XXXXX" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm focus:outline-none" />
               </div>
             </div>
 
-            <div id="custom-category-box" class="hidden">
-              <label for="menu-custom-category" class="block text-xs font-bold text-amber-800 mb-1">New Category Name *</label>
-              <input id="menu-custom-category" type="text" placeholder="e.g., Tandoori & Grills" class="w-full px-3 py-2 bg-amber-50 border border-amber-300 rounded-xl text-xs sm:text-sm font-semibold focus:outline-none" />
-            </div>
-
-            <div class="grid grid-cols-2 gap-3 items-center">
-              <div>
-                <label for="menu-code-input" class="block text-xs font-bold text-slate-700 mb-1">Short Code</label>
-                <input id="menu-code-input" type="text" placeholder="e.g., MKD-02" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-mono uppercase focus:outline-none" />
-              </div>
-              <div class="pt-5 flex items-center gap-2">
-                <input id="menu-instock-input" type="checkbox" checked class="w-4 h-4 accent-emerald-600 rounded cursor-pointer" />
-                <label for="menu-instock-input" class="text-xs font-bold text-slate-700 cursor-pointer">Available in Stock</label>
-              </div>
-            </div>
-
-            <div>
-              <label for="menu-desc-input" class="block text-xs font-bold text-slate-700 mb-1">Description / Serving Note</label>
-              <textarea id="menu-desc-input" rows="2" placeholder="Optional dish details..." class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:outline-none"></textarea>
-            </div>
-
-            <button id="btn-save-menu-item" type="submit" class="w-full py-2.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-2 transition cursor-pointer">
-              <i data-lucide="save" class="w-4 h-4"></i>
-              <span>Save Food Item to POS</span>
+            <button id="btn-save-staff" type="submit" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-2 transition cursor-pointer">
+              <i data-lucide="user-check" class="w-4 h-4"></i>
+              <span>Save Employee & Activate</span>
             </button>
           </form>
         </div>
 
-        <!-- Right Table: Food Menu Directory with Inline Dual-Price Edit & Delete -->
-        <div class="lg:col-span-8 bg-white border border-slate-200/90 rounded-2xl shadow-sm overflow-hidden">
-          <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h3 class="text-base font-bold text-slate-900">Food Menu & Dual-Price Directory</h3>
-              <p class="text-xs text-slate-500">Edit Regular or Guest prices directly in the table, toggle stock status, or delete dishes.</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <select id="manage-menu-cat-filter" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-semibold text-slate-800">
-                <option value="All">All Categories</option>
-              </select>
-              <div class="relative w-48">
-                <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2"></i>
-                <input id="manage-menu-search" type="text" placeholder="Filter dishes..." class="w-full pl-8 pr-2.5 py-1.5 bg-slate-50 border border-slate-300 rounded-xl text-xs focus:outline-none" />
-              </div>
-            </div>
+        <div class="bg-white border border-slate-200/90 rounded-2xl shadow-sm p-5 space-y-3">
+          <div class="flex items-center gap-2">
+            <i data-lucide="clock" class="w-4 h-4 text-amber-600"></i>
+            <h3 class="text-sm font-bold text-slate-900">Shift Names & Timings</h3>
           </div>
-
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                  <th class="py-3 px-4">Dish Name & Code</th>
-                  <th class="py-3 px-3">Category</th>
-                  <th class="py-3 px-3">Type</th>
-                  <th class="py-3 px-3 text-right text-emerald-800">Regular Rate</th>
-                  <th class="py-3 px-3 text-right text-amber-800">Guest Rate</th>
-                  <th class="py-3 px-3 text-center">Stock</th>
-                  <th class="py-3 px-4 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody id="manage-menu-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm">
-                <!-- Populated dynamically -->
-              </tbody>
-            </table>
-          </div>
+          <div id="shift-config-list" class="space-y-2.5"></div>
         </div>
-      </section>
+      </div>
 
-      <!-- ===================================================================== -->
-      <!-- TAB 4: MANAGE STAFF / EMPLOYEES & SHIFTS (ADD / EDIT / DELETE)        -->
-      <!-- ===================================================================== -->
-      <section id="tab-staff" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        
-        <!-- Left Column: Add/Edit Employee & Shift Timings -->
-        <div class="lg:col-span-4 space-y-5">
-          
-          <!-- Add / Edit Employee Card -->
-          <div class="bg-white border border-slate-200/90 rounded-2xl shadow-sm overflow-hidden">
-            <div class="bg-[#0F172A] text-white px-5 py-3.5 flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <i data-lucide="user-plus" class="w-4 h-4 text-amber-400"></i>
-                <h3 id="staff-form-title" class="text-sm font-bold">Add New Employee / Cashier</h3>
-              </div>
-              <button id="btn-cancel-edit-staff" type="button" class="hidden text-xs text-amber-300 hover:text-white underline cursor-pointer">
-                Cancel Edit
-              </button>
-            </div>
-
-            <form id="staff-member-form" class="p-5 space-y-3.5 text-xs sm:text-sm">
-              <input type="hidden" id="staff-edit-id" value="" />
-
-              <div>
-                <label for="staff-name-input" class="block text-xs font-bold text-slate-700 mb-1">Employee Full Name *</label>
-                <input id="staff-name-input" type="text" required placeholder="e.g., Senthil Kumar" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold focus:outline-none focus:border-amber-500" />
-              </div>
-
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label for="staff-role-input" class="block text-xs font-bold text-slate-700 mb-1">Counter Role *</label>
-                  <select id="staff-role-input" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold focus:outline-none">
-                    <option value="Main Cashier">Main Cashier</option>
-                    <option value="Tiffin Counter">Tiffin Counter</option>
-                    <option value="Parcel & Online">Parcel & Online</option>
-                    <option value="Floor Captain">Floor Captain</option>
-                    <option value="Shift Manager">Shift Manager</option>
-                  </select>
-                </div>
-                <div>
-                  <label for="staff-shift-input" class="block text-xs font-bold text-slate-700 mb-1">Assigned Shift *</label>
-                  <select id="staff-shift-input" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold focus:outline-none">
-                    <!-- Populated dynamically -->
-                  </select>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label for="staff-float-input" class="block text-xs font-bold text-slate-700 mb-1">Opening Cash Float (₹)</label>
-                  <input id="staff-float-input" type="number" min="0" step="100" value="3000" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-bold tabular-nums focus:outline-none" />
-                </div>
-                <div>
-                  <label for="staff-phone-input" class="block text-xs font-bold text-slate-700 mb-1">Phone Number</label>
-                  <input id="staff-phone-input" type="text" placeholder="98421-XXXXX" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm focus:outline-none" />
-                </div>
-              </div>
-
-              <button id="btn-save-staff" type="submit" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-2 transition cursor-pointer">
-                <i data-lucide="user-check" class="w-4 h-4"></i>
-                <span>Save Employee & Activate</span>
-              </button>
-            </form>
+      <div class="lg:col-span-8 bg-white border border-slate-200/90 rounded-2xl shadow-sm overflow-hidden">
+        <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Restaurant Cashiers & Staff Directory</h3>
+            <p class="text-xs text-slate-500">Reassign employee shifts inline, edit details, or delete staff accounts safely.</p>
           </div>
-
-          <!-- Shift Labels & Timings Configuration -->
-          <div class="bg-white border border-slate-200/90 rounded-2xl shadow-sm p-5 space-y-3">
-            <div class="flex items-center gap-2">
-              <i data-lucide="clock" class="w-4 h-4 text-amber-600"></i>
-              <h3 class="text-sm font-bold text-slate-900">Shift Names & Timings</h3>
-            </div>
-            <div id="shift-config-list" class="space-y-2.5">
-              <!-- Populated dynamically -->
-            </div>
-          </div>
+          <span id="staff-directory-count" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">0 Employees</span>
         </div>
 
-        <!-- Right Column: Staff Directory Table -->
-        <div class="lg:col-span-8 bg-white border border-slate-200/90 rounded-2xl shadow-sm overflow-hidden">
-          <div class="p-5 border-b border-slate-200 flex items-center justify-between">
-            <div>
-              <h3 class="text-base font-bold text-slate-900">Restaurant Cashiers & Staff Directory</h3>
-              <p class="text-xs text-slate-500">Reassign employee shifts inline, edit details, or delete staff accounts safely.</p>
-            </div>
-            <span id="staff-directory-count" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">0 Employees</span>
-          </div>
-
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                  <th class="py-3 px-4">Employee</th>
-                  <th class="py-3 px-3">Role</th>
-                  <th class="py-3 px-3">Assigned Shift</th>
-                  <th class="py-3 px-3 text-right">Opening Float</th>
-                  <th class="py-3 px-3 text-right">All-Time Sales</th>
-                  <th class="py-3 px-4 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody id="manage-staff-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm">
-                <!-- Populated dynamically -->
-              </tbody>
-            </table>
-          </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <th class="py-3 px-4">Employee</th>
+                <th class="py-3 px-3">Role</th>
+                <th class="py-3 px-3">Assigned Shift</th>
+                <th class="py-3 px-3 text-right">Opening Float</th>
+                <th class="py-3 px-3 text-right">All-Time Sales</th>
+                <th class="py-3 px-4 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="manage-staff-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+          </table>
         </div>
-      </section>
+      </div>
+    </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 5: BILL HISTORY & MONTHLY RECORDS ARCHIVE                         -->
+    <!-- TAB 5: BILL HISTORY & MONTHLY RECORDS ARCHIVE (ADMIN ONLY)            -->
     <!-- ===================================================================== -->
     <section id="tab-audit" class="tab-panel hidden space-y-5">
-      
-      <!-- Period Filter Bar -->
       <div class="bg-white border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
         <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
           <div>
@@ -839,7 +780,6 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <!-- Quick Period Presets -->
             <div class="inline-flex flex-wrap rounded-xl bg-slate-100 p-1 border border-slate-200 gap-0.5">
               <button type="button" data-audit-preset="today" class="audit-preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white transition cursor-pointer">Today</button>
               <button type="button" data-audit-preset="yesterday" class="audit-preset-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white transition cursor-pointer">Yesterday</button>
@@ -855,13 +795,10 @@
           </div>
         </div>
 
-        <!-- Month, Date Range, Staff, Shift, Tier & Search Filters -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-2.5 pt-2 border-t border-slate-100">
           <div>
             <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Select Month</label>
-            <select id="audit-filter-month" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-800">
-              <!-- Populated dynamically -->
-            </select>
+            <select id="audit-filter-month" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-800"></select>
           </div>
           <div>
             <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">From Date</label>
@@ -955,9 +892,7 @@
                 <th class="py-2.5 px-4 text-right">Action</th>
               </tr>
             </thead>
-            <tbody id="daily-summary-tbody" class="divide-y divide-slate-100 text-xs">
-              <!-- Populated dynamically -->
-            </tbody>
+            <tbody id="daily-summary-tbody" class="divide-y divide-slate-100 text-xs"></tbody>
           </table>
         </div>
       </div>
@@ -982,9 +917,7 @@
                 <th class="py-3 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody id="audit-log-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm">
-              <!-- Populated dynamically -->
-            </tbody>
+            <tbody id="audit-log-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
           </table>
         </div>
       </div>
@@ -993,7 +926,7 @@
   </main>
 
   <!-- ======================================================================= -->
-  <!-- MODAL 1: THERMAL RECEIPT / KOT PREVIEW (WITH PAPER SIZE SELECTOR)       -->
+  <!-- MODAL 1: THERMAL RECEIPT / KOT PREVIEW                                  -->
   <!-- ======================================================================= -->
   <div id="receipt-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[92vh]">
@@ -1002,12 +935,11 @@
           <i data-lucide="receipt" class="w-4 h-4 text-amber-400"></i>
           <span id="receipt-modal-title" class="text-sm font-bold">Thermal Receipt Preview</span>
         </div>
-        <button id="btn-close-receipt" class="text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer">
+        <button id="btn-close-receipt" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
-      <!-- Paper Size Selector Bar -->
       <div class="px-5 py-2.5 bg-slate-100 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 no-print">
         <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Paper Roll / Print Size:</span>
         <div class="inline-flex rounded-lg bg-white p-0.5 border border-slate-300">
@@ -1017,7 +949,6 @@
         </div>
       </div>
 
-      <!-- Receipt Visual Preview Container -->
       <div class="p-5 overflow-y-auto bg-slate-200/60 flex justify-center">
         <div id="receipt-modal-body" class="bg-white shadow-md border border-slate-300 p-4 text-xs text-slate-900 space-y-3 font-mono w-[80mm] transition-all"></div>
       </div>
@@ -1025,11 +956,11 @@
       <div class="p-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2.5 no-print">
         <span class="text-[11px] text-slate-500">SKM A/C Restaurant • Ganguvarpatti</span>
         <div class="flex items-center gap-2">
-          <button id="btn-print-receipt" class="px-4 py-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-2 transition cursor-pointer shadow-sm">
+          <button id="btn-print-receipt" type="button" class="px-4 py-2 rounded-xl bg-[#0F172A] hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-2 transition cursor-pointer shadow-sm">
             <i data-lucide="printer" class="w-4 h-4 text-amber-400"></i>
             <span>Print Bill Now (Ctrl+P)</span>
           </button>
-          <button id="btn-done-receipt" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition cursor-pointer">
+          <button id="btn-done-receipt" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition cursor-pointer">
             Done
           </button>
         </div>
@@ -1042,7 +973,6 @@
   <!-- ======================================================================= -->
   <div id="reconcile-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[92vh]">
-      
       <div class="bg-[#0F172A] text-white px-6 py-4 flex items-center justify-between no-print">
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-400">
@@ -1053,7 +983,7 @@
             <p class="text-xs text-slate-400">Verify physical notes & coins and lock staff shift handover</p>
           </div>
         </div>
-        <button id="btn-close-reconcile" class="text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer">
+        <button id="btn-close-reconcile" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -1065,7 +995,7 @@
             <div id="rec-staff-name" class="font-bold text-slate-900 mt-0.5">—</div>
           </div>
           <div>
-            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Shift & Role</div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Shift & Date</div>
             <div id="rec-shift-role" class="font-semibold text-slate-800 mt-0.5">—</div>
           </div>
           <div>
@@ -1078,7 +1008,6 @@
           </div>
         </div>
 
-        <!-- Indian Currency Denomination Counter -->
         <div class="border border-slate-200 rounded-xl overflow-hidden">
           <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex items-center justify-between">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Denomination Counter (INR ₹)</span>
@@ -1174,7 +1103,7 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- MODAL 3: CUSTOM CONFIRMATION DIALOG (REPLACES WINDOW.CONFIRM)           -->
+  <!-- MODAL 3: CUSTOM CONFIRMATION DIALOG                                     -->
   <!-- ======================================================================= -->
   <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
@@ -1192,20 +1121,20 @@
           Cancel
         </button>
         <button id="btn-confirm-proceed" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm cursor-pointer">
-          Confirm Delete
+          Confirm
         </button>
       </div>
     </div>
   </div>
 
   <!-- ======================================================================= -->
-  <!-- MODAL 4: STEP 2 SETTLE PRINTED BILL (WHEN CUSTOMER PAYS MONEY)          -->
+  <!-- MODAL 4: STEP 2 SETTLE PRINTED PENDING BILL                             -->
   <!-- ======================================================================= -->
   <div id="settle-pending-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
       <div class="bg-[#0F172A] text-white px-5 py-3.5 flex items-center justify-between">
         <div class="flex items-center gap-2">
-          <i data-lucide="badge-indian-rupee" class="w-4 h-4 text-emerald-400"></i>
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
           <h3 class="text-sm font-bold">Step 2: Settle Customer Payment</h3>
         </div>
         <button id="btn-close-settle-pending" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer">
@@ -1214,53 +1143,50 @@
       </div>
 
       <div class="p-5 space-y-4 text-xs sm:text-sm">
-        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 flex items-center justify-between">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-center justify-between">
           <div>
             <div id="sp-bill-id" class="text-sm font-extrabold text-slate-900">SKM-1050</div>
-            <div id="sp-bill-meta" class="text-xs font-semibold text-slate-600 mt-0.5">Dine-In • Table 4</div>
+            <div id="sp-bill-meta" class="text-xs text-slate-500 mt-0.5">Dine-In • Table 1</div>
           </div>
           <div class="text-right">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-800 block">Amount Due</span>
-            <span id="sp-bill-total" class="text-xl font-extrabold text-emerald-700 tabular-nums">₹0.00</span>
+            <div class="text-[10px] font-bold uppercase text-slate-400">Amount Payable</div>
+            <div id="sp-bill-total" class="text-xl font-extrabold text-emerald-700 tabular-nums">₹0.00</div>
           </div>
         </div>
 
-        <div id="sp-bill-items-preview" class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl p-2.5 max-h-24 overflow-y-auto"></div>
+        <div id="sp-bill-items-preview" class="text-xs text-slate-600 bg-amber-50/60 border border-amber-200 rounded-xl p-2.5 max-h-24 overflow-y-auto"></div>
 
         <div>
-          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">Select Payment Received Method</label>
-          <div class="grid grid-cols-2 gap-2" id="sp-payment-mode-grid">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Select Payment Received</label>
+          <div class="grid grid-cols-2 gap-2">
             <button type="button" data-spmode="Cash" class="sp-mode-btn flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-emerald-950 text-xs font-extrabold cursor-pointer">
               <i data-lucide="banknote" class="w-4 h-4 text-emerald-600"></i>
-              <span>Cash Received</span>
+              <span>Cash</span>
             </button>
             <button type="button" data-spmode="UPI" class="sp-mode-btn flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-bold cursor-pointer">
-              <i data-lucide="qr-code" class="w-4 h-4 text-slate-500"></i>
-              <span>UPI Received</span>
+              <i data-lucide="qr-code" class="w-4 h-4 text-purple-600"></i>
+              <span>UPI</span>
             </button>
             <button type="button" data-spmode="Card" class="sp-mode-btn flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-bold cursor-pointer">
-              <i data-lucide="credit-card" class="w-4 h-4 text-slate-500"></i>
-              <span>Card Swipe</span>
+              <i data-lucide="credit-card" class="w-4 h-4 text-blue-600"></i>
+              <span>Card</span>
             </button>
             <button type="button" data-spmode="Split" class="sp-mode-btn flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-bold cursor-pointer">
-              <i data-lucide="split" class="w-4 h-4 text-slate-500"></i>
+              <i data-lucide="split" class="w-4 h-4 text-amber-600"></i>
               <span>Split (Cash + UPI)</span>
             </button>
           </div>
         </div>
 
-        <div id="sp-split-box" class="hidden p-3 bg-amber-50 border border-amber-200 rounded-xl space-y-1.5">
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="block text-[10px] font-bold text-amber-900 uppercase">Cash Part (₹)</label>
-              <input id="sp-split-cash" type="number" min="0" step="1" class="w-full mt-0.5 px-2.5 py-1.5 text-xs font-bold bg-white border border-amber-300 rounded-lg tabular-nums" />
-            </div>
-            <div>
-              <label class="block text-[10px] font-bold text-amber-900 uppercase">UPI Part (₹)</label>
-              <input id="sp-split-upi" type="number" min="0" step="1" class="w-full mt-0.5 px-2.5 py-1.5 text-xs font-bold bg-white border border-amber-300 rounded-lg tabular-nums" />
-            </div>
+        <div id="sp-split-box" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-3 grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-amber-900">Cash Part (₹)</label>
+            <input id="sp-split-cash" type="number" min="0" step="1" class="w-full mt-1 px-2.5 py-1.5 bg-white border border-amber-300 rounded-lg text-xs font-bold tabular-nums" value="0" />
           </div>
-          <div id="sp-split-msg" class="text-[11px] font-semibold text-emerald-700">Split matches total</div>
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-amber-900">UPI Part (₹)</label>
+            <input id="sp-split-upi" type="number" min="0" step="1" class="w-full mt-1 px-2.5 py-1.5 bg-white border border-amber-300 rounded-lg text-xs font-bold tabular-nums" value="0" />
+          </div>
         </div>
       </div>
 
@@ -1270,9 +1196,57 @@
         </button>
         <button id="btn-confirm-settle-pending" type="button" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm flex items-center gap-1.5 cursor-pointer">
           <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-          <span>Confirm Payment & Settle</span>
+          <span>Confirm Payment Settled</span>
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 5: ADMIN OWNER LOGIN DIALOG                                       -->
+  <!-- ======================================================================= -->
+  <div id="admin-login-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-[#0F172A] text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-400">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold">Owner / Admin Authentication</h3>
+            <p class="text-[11px] text-slate-400">Unlock Menu, Staff & Bill History controls</p>
+          </div>
+        </div>
+        <button id="btn-close-admin-login" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="admin-login-form" class="p-5 space-y-4 text-xs sm:text-sm">
+        <div>
+          <label for="admin-email-input" class="block text-xs font-bold text-slate-700 mb-1">Admin User ID (Email)</label>
+          <input id="admin-email-input" type="email" required autocomplete="username" placeholder="Enter owner email ID" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:border-amber-500" />
+        </div>
+
+        <div>
+          <label for="admin-pass-input" class="block text-xs font-bold text-slate-700 mb-1">Admin Password</label>
+          <input id="admin-pass-input" type="password" required autocomplete="current-password" placeholder="Enter password" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:border-amber-500" />
+        </div>
+
+        <div id="admin-login-error" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
+          Invalid Admin User ID or Password.
+        </div>
+
+        <div class="pt-1 flex items-center justify-end gap-2">
+          <button id="btn-cancel-admin-login" type="button" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold shadow-sm flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="unlock" class="w-4 h-4"></i>
+            <span>Unlock Admin Panel</span>
+          </button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -1284,6 +1258,11 @@
   <!-- ======================================================================= -->
   <script>
     const STORAGE_KEY = 'skm_ac_restaurant_pos_v3';
+
+    const ADMIN_CREDENTIALS = {
+      email: 'dharunlogeshmdu@gmail.com',
+      password: '2525'
+    };
 
     const HOTEL_INFO = {
       name: 'SKM A/C RESTAURANT',
@@ -1930,11 +1909,40 @@
       auditDateTo: '',
       dailySummaryVisible: true,
       expandedNoteIndices: {},
+      isAdminLoggedIn: sessionStorage.getItem('skm_admin_unlocked') === 'true',
       reconcileTargetStaffId: null,
       settleTargetPendingId: null,
       settlePaymentMode: 'Cash',
       confirmCallback: null
     };
+
+    function updateAdminVisibility() {
+      const isAdmin = Boolean(uiState.isAdminLoggedIn);
+      document.querySelectorAll('.admin-only-tab').forEach(tabBtn => {
+        tabBtn.classList.toggle('hidden', !isAdmin);
+      });
+
+      const authBtn = document.getElementById('btn-admin-auth');
+      const authLabel = document.getElementById('admin-auth-label');
+      const authIcon = document.getElementById('admin-auth-icon');
+
+      if (authBtn && authLabel && authIcon) {
+        if (isAdmin) {
+          authBtn.className = 'bg-emerald-900/90 hover:bg-emerald-800 border border-emerald-600 text-emerald-200 text-xs font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 cursor-pointer';
+          authLabel.textContent = 'Admin Active (Logout)';
+          authIcon.setAttribute('data-lucide', 'shield-check');
+        } else {
+          authBtn.className = 'bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 text-xs font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 cursor-pointer';
+          authLabel.textContent = 'Admin Login';
+          authIcon.setAttribute('data-lucide', 'shield-alert');
+        }
+      }
+
+      if (!isAdmin && ['menu', 'staff', 'audit'].includes(uiState.activeTab)) {
+        switchTab('pos');
+      }
+      lucide.createIcons();
+    }
 
     function getItemTierPrice(item, tier = uiState.customerTier) {
       const reg = typeof item.regularPrice === 'number' ? item.regularPrice : (item.price || 0);
@@ -3505,13 +3513,13 @@
 
       renderDiningSubSelector();
       refreshAll();
-      openReceiptObjectPreview(pendingRecord, false);
-      showToast('Step 1: Bill Printed & Parked', `${billId} (${formatINR(pendingRecord.total)}) moved to Awaiting Payment queue.`, 'success');
+      printReceiptDirectly(pendingRecord, false);
+      showToast('Step 1: Printing Bill & Parked', `${billId} (${formatINR(pendingRecord.total)}) sent straight to printer & parked in Awaiting Payment.`, 'success');
     }
 
     window.reprintPendingBill = function(pendingId) {
       const pb = (DB.pendingBills || []).find(p => p.id === pendingId);
-      if (pb) openReceiptObjectPreview(pb, false);
+      if (pb) printReceiptDirectly(pb, false);
     };
 
     window.cancelPendingBill = function(pendingId) {
@@ -3686,50 +3694,14 @@
 
       renderDiningSubSelector();
       refreshAll();
-      openBillReceipt(billId);
-      showToast('Bill Settled & Saved', `${billId} (${formatINR(newBill.total)}) credited to ${activeStaff.name}.`, 'success');
+      printReceiptDirectly(newBill, true);
+      showToast('Bill Settled & Printing', `${billId} (${formatINR(newBill.total)}) sent straight to printer.`, 'success');
     }
 
     // -------------------------------------------------------------------------
-    // 12. THERMAL BILL RECEIPT & Z-REPORT HANDOVER MODALS (FIXED PRINT PREVIEW)
+    // 12. THERMAL BILL RECEIPT & Z-REPORT HANDOVER MODALS (DIRECT PRINT SUPPORT)
     // -------------------------------------------------------------------------
-    function applyReceiptPaperSize(size) {
-      uiState.paperSize = size;
-      const bodyEl = document.getElementById('receipt-modal-body');
-      bodyEl.classList.remove('w-[58mm]', 'w-[80mm]', 'w-full', 'max-w-[440px]');
-      if (size === '58mm') {
-        bodyEl.classList.add('w-[58mm]');
-      } else if (size === 'a4') {
-        bodyEl.classList.add('w-full', 'max-w-[440px]');
-      } else {
-        bodyEl.classList.add('w-[80mm]');
-      }
-
-      document.querySelectorAll('.paper-size-btn').forEach(btn => {
-        if (btn.dataset.paper === size) {
-          btn.className = 'paper-size-btn px-2.5 py-1 rounded-md text-xs font-bold bg-amber-600 text-white transition cursor-pointer';
-        } else {
-          btn.className = 'paper-size-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer';
-        }
-      });
-    }
-
-    function triggerCleanPrint(htmlContent, paperClass = 'paper-80mm') {
-      const printArea = document.getElementById('printArea');
-      printArea.className = paperClass;
-      printArea.innerHTML = htmlContent;
-      setTimeout(() => {
-        window.print();
-      }, 60);
-    }
-
-    window.openBillReceipt = function(billId) {
-      const bill = DB.bills.find(b => b.id === billId);
-      if (!bill) return;
-      openReceiptObjectPreview(bill, true);
-    };
-
-    function openReceiptObjectPreview(bill, isPaid = true) {
+    function buildReceiptHtml(bill, isPaid = true) {
       const staff = DB.staff.find(s => s.id === bill.staffId);
       const staffName = staff ? staff.name : (bill.staffNameSnapshot || bill.staffId);
       const isVoid = Boolean(bill.isVoided);
@@ -3742,7 +3714,7 @@
           ? `PAID: SPLIT (Cash: ${formatINR(bill.splitCash)} + UPI: ${formatINR(bill.splitUpi)})`
           : `PAID VIA: ${bill.paymentMode.toUpperCase()}`;
 
-      const receiptHtml = `
+      return `
         <div style="text-align:center; border-bottom:1.5px dashed #000; padding-bottom:6px; margin-bottom:6px;">
           <div style="font-size:15px; font-weight:900; letter-spacing:0.5px; color:#000;">${HOTEL_INFO.name}</div>
           <div style="font-size:11px; font-weight:600; color:#111; margin-top:2px;">${HOTEL_INFO.address}</div>
@@ -3825,6 +3797,52 @@
           <div>Kodaikanal Main Road, Ganguvarpatti</div>
         </div>
       `;
+    }
+
+    function printReceiptDirectly(bill, isPaid = true) {
+      const html = buildReceiptHtml(bill, isPaid);
+      triggerCleanPrint(html, `paper-${uiState.paperSize}`);
+    }
+
+    function applyReceiptPaperSize(size) {
+      uiState.paperSize = size;
+      const bodyEl = document.getElementById('receipt-modal-body');
+      bodyEl.classList.remove('w-[58mm]', 'w-[80mm]', 'w-full', 'max-w-[440px]');
+      if (size === '58mm') {
+        bodyEl.classList.add('w-[58mm]');
+      } else if (size === 'a4') {
+        bodyEl.classList.add('w-full', 'max-w-[440px]');
+      } else {
+        bodyEl.classList.add('w-[80mm]');
+      }
+
+      document.querySelectorAll('.paper-size-btn').forEach(btn => {
+        if (btn.dataset.paper === size) {
+          btn.className = 'paper-size-btn px-2.5 py-1 rounded-md text-xs font-bold bg-amber-600 text-white transition cursor-pointer';
+        } else {
+          btn.className = 'paper-size-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer';
+        }
+      });
+    }
+
+    function triggerCleanPrint(htmlContent, paperClass = 'paper-80mm') {
+      const printArea = document.getElementById('printArea');
+      printArea.className = paperClass;
+      printArea.innerHTML = htmlContent;
+      setTimeout(() => {
+        window.print();
+      }, 60);
+    }
+
+    window.openBillReceipt = function(billId) {
+      const bill = DB.bills.find(b => b.id === billId);
+      if (!bill) return;
+      openReceiptObjectPreview(bill, true);
+    };
+
+    function openReceiptObjectPreview(bill, isPaid = true) {
+      const isVoid = Boolean(bill.isVoided);
+      const receiptHtml = buildReceiptHtml(bill, isPaid);
 
       document.getElementById('receipt-modal-title').textContent = isVoid
         ? `VOIDED Bill Record — ${bill.id}`
@@ -3985,6 +4003,12 @@
     // 13. GLOBAL REFRESH & TAB SWITCHER
     // -------------------------------------------------------------------------
     function switchTab(tabName) {
+      if (['menu', 'staff', 'audit'].includes(tabName) && !uiState.isAdminLoggedIn) {
+        showToast('Admin Access Required', 'Please log in with Owner Admin ID to access this section.', 'warning');
+        document.getElementById('admin-login-modal').classList.remove('hidden');
+        document.getElementById('admin-email-input').focus();
+        return;
+      }
       uiState.activeTab = tabName;
       document.querySelectorAll('.nav-tab').forEach(b => {
         if (b.dataset.tab === tabName) {
@@ -4042,6 +4066,46 @@
 
       // Backup JSON
       document.getElementById('btn-export-json').addEventListener('click', exportBackupJSON);
+
+      // Admin Owner Authentication (Login / Logout)
+      const adminModal = document.getElementById('admin-login-modal');
+      const closeAdminModal = () => {
+        adminModal.classList.add('hidden');
+        document.getElementById('admin-login-error').classList.add('hidden');
+        document.getElementById('admin-login-form').reset();
+      };
+
+      document.getElementById('btn-admin-auth').addEventListener('click', () => {
+        if (uiState.isAdminLoggedIn) {
+          uiState.isAdminLoggedIn = false;
+          sessionStorage.removeItem('skm_admin_unlocked');
+          updateAdminVisibility();
+          showToast('Admin Logged Out', 'Switched to Employee Counter Mode.', 'success');
+        } else {
+          document.getElementById('admin-login-error').classList.add('hidden');
+          adminModal.classList.remove('hidden');
+          document.getElementById('admin-email-input').focus();
+        }
+      });
+
+      document.getElementById('btn-close-admin-login').addEventListener('click', closeAdminModal);
+      document.getElementById('btn-cancel-admin-login').addEventListener('click', closeAdminModal);
+
+      document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const emailVal = document.getElementById('admin-email-input').value.trim().toLowerCase();
+        const passVal = document.getElementById('admin-pass-input').value.trim();
+
+        if (emailVal === ADMIN_CREDENTIALS.email.toLowerCase() && passVal === ADMIN_CREDENTIALS.password) {
+          uiState.isAdminLoggedIn = true;
+          sessionStorage.setItem('skm_admin_unlocked', 'true');
+          closeAdminModal();
+          updateAdminVisibility();
+          showToast('Admin Unlocked', 'Owner access granted to Menu, Staff & Bill History.', 'success');
+        } else {
+          document.getElementById('admin-login-error').classList.remove('hidden');
+        }
+      });
 
       // POS Fast Search & Enter-to-Add
       const catalogSearchInput = document.getElementById('catalog-search');
@@ -4519,6 +4583,7 @@
       });
 
       // Boot Render
+      updateAdminVisibility();
       renderDiningSubSelector();
       refreshAll();
     });
