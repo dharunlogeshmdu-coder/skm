@@ -319,6 +319,33 @@
             <div id="dining-sub-selector"></div>
           </div>
 
+          <!-- Compact Quick-Type Dish Box (Above Current Order) -->
+          <div class="px-3 py-2 bg-amber-50/60 border-b border-amber-200/80 space-y-1.5">
+            <!-- Add to Current Order Quick Type -->
+            <div class="relative">
+              <div class="relative flex items-center">
+                <i data-lucide="zap" class="w-3.5 h-3.5 text-amber-600 absolute left-2.5 pointer-events-none"></i>
+                <input id="quick-order-type-input" type="text" autocomplete="off" placeholder="Add to order: type dish (e.g. idly) & press Enter..." class="w-full pl-8 pr-7 py-1.5 bg-white border border-amber-300 focus:border-amber-600 rounded-lg text-xs font-bold text-slate-900 placeholder:font-normal placeholder:text-slate-400 focus:outline-none" />
+                <button id="btn-clear-quick-type" type="button" class="hidden absolute right-2 text-slate-400 hover:text-slate-700 cursor-pointer">
+                  <i data-lucide="x" class="w-3 h-3"></i>
+                </button>
+              </div>
+              <div id="quick-order-suggestions" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-slate-300 rounded-xl shadow-xl z-30 max-h-48 overflow-y-auto divide-y divide-slate-100"></div>
+            </div>
+
+            <!-- Record Today's Shortage Dish Box (For Employees -> Shown to Admin) -->
+            <div class="relative">
+              <div class="relative flex items-center">
+                <i data-lucide="alert-octagon" class="w-3.5 h-3.5 text-rose-600 absolute left-2.5 pointer-events-none"></i>
+                <input id="shortage-type-input" type="text" autocomplete="off" placeholder="Record Shortage: type finished dish & press Enter..." class="w-full pl-8 pr-7 py-1.5 bg-rose-50/70 border border-rose-300 focus:border-rose-600 rounded-lg text-xs font-bold text-rose-950 placeholder:font-normal placeholder:text-rose-500 focus:outline-none" />
+                <button id="btn-clear-shortage-type" type="button" class="hidden absolute right-2 text-rose-400 hover:text-rose-700 cursor-pointer">
+                  <i data-lucide="x" class="w-3 h-3"></i>
+                </button>
+              </div>
+              <div id="shortage-suggestions" class="hidden absolute left-0 right-0 top-full mt-1 bg-white border border-rose-300 rounded-xl shadow-xl z-30 max-h-48 overflow-y-auto divide-y divide-slate-100"></div>
+            </div>
+          </div>
+
           <!-- Spacious Selected Items List -->
           <div id="cart-items-container" class="px-4 py-1 flex-1 min-h-[210px] max-h-[340px] overflow-y-auto divide-y divide-slate-100"></div>
 
@@ -871,15 +898,15 @@
           <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Customer Breakdown</span>
           <div id="audit-kpi-tier-counts" class="text-xl font-extrabold text-amber-800 tabular-nums mt-1">0 Regular • 0 Guest</div>
           <div id="audit-kpi-avg-bill" class="text-[11px] text-slate-500 mt-0.5">Avg Bill: ₹0.00</div>
-        </div>
-      </div>
-
-      <!-- Admin Dish-Wise Sold Quantity Breakdown -->
+      <!-- Admin Dish-Wise Sold Quantity Breakdown (Auto-Resets Daily at 12:00 AM Midnight) -->
       <div class="bg-white border border-slate-200/90 rounded-2xl shadow-sm overflow-hidden">
         <div class="px-4 py-3 bg-amber-50/70 border-b border-amber-200/80 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <i data-lucide="utensils" class="w-4 h-4 text-amber-700"></i>
-            <h3 class="text-xs sm:text-sm font-bold text-slate-900">Item-Wise Sold Quantity Report (e.g. Parotta — 5 Nos)</h3>
+            <div>
+              <h3 class="text-xs sm:text-sm font-bold text-slate-900">Today's Item-Wise Sold Quantity Report (e.g. Parotta — 5 Nos)</h3>
+              <p id="item-sold-reset-subtitle" class="text-[11px] text-amber-800">Auto-resets every night at 12:00 AM midnight • Showing today's dish counts</p>
+            </div>
           </div>
           <div class="flex items-center gap-3">
             <span id="item-sold-total-badge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-600 text-white tabular-nums">0 Total Qty Sold</span>
@@ -891,6 +918,45 @@
         <div id="item-sold-container" class="p-4">
           <div id="item-sold-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
         </div>
+      </div>
+
+      <!-- Admin Daily Dish Shortage Report (Recorded by Counter Staff) -->
+      <div class="bg-white border border-rose-200/90 rounded-2xl shadow-sm overflow-hidden">
+        <div class="px-4 py-3 bg-rose-50/80 border-b border-rose-200 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <i data-lucide="alert-octagon" class="w-4 h-4 text-rose-600"></i>
+            <div>
+              <h3 class="text-xs sm:text-sm font-bold text-rose-950">Daily Dish Shortage List (Recorded by Staff)</h3>
+              <p class="text-[11px] text-rose-700">Dishes marked out-of-stock by employees during service • Restock to re-enable on POS</p>
+            </div>
+          </div>
+          <span id="admin-shortage-count-badge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-rose-600 text-white tabular-nums">0 Shortages</span>
+        </div>
+        <div id="admin-shortage-list-container" class="p-4">
+          <div id="admin-shortage-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Weekly Top 5 Selling Dishes (Morning, Evening/Afternoon, Night & Overall Max) -->
+      <div class="bg-white border border-slate-200/90 rounded-2xl shadow-sm overflow-hidden">
+        <div class="px-4 py-3 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <i data-lucide="trophy" class="w-4 h-4 text-amber-400"></i>
+            <div>
+              <h3 class="text-xs sm:text-sm font-bold">Weekly Top 5 Best-Selling Dishes — Morning, Evening & Night</h3>
+              <p id="weekly-top5-window-label" class="text-[11px] text-slate-400">Auto-resets every Sunday night at 12:00 AM midnight • Showing this week's shift leaders</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="today-early-max-badge" class="px-2.5 py-1 rounded-lg bg-emerald-950 border border-emerald-700 text-emerald-300 text-[11px] font-bold">
+              Today Max: —
+            </span>
+            <button id="btn-reset-weekly-top5" type="button" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-[11px] font-bold transition cursor-pointer" title="Start a fresh weekly counter from today">
+              Reset Week Now
+            </button>
+          </div>
+        </div>
+        <div id="weekly-top5-grid" class="p-4 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3.5"></div>
       </div>
 
       <!-- Day-by-Day Sales Summary Card -->
@@ -1513,6 +1579,7 @@
               return { ...b, date: d, month: b.month || d.slice(0, 7), customerTier: b.customerTier || 'Regular', isVoided: Boolean(b.isVoided) };
             });
             parsed.pendingBills = Array.isArray(parsed.pendingBills) ? parsed.pendingBills.map(pb => ({ ...pb, isVoided: Boolean(pb.isVoided) })) : [];
+            parsed.shortages = Array.isArray(parsed.shortages) ? parsed.shortages : [];
             return parsed;
           }
         }
@@ -1520,6 +1587,7 @@
         console.error('Failed to load POS data:', e);
       }
       const def = getDefaultData();
+      def.shortages = [];
       saveToStorage(def);
       return def;
     }
@@ -1557,6 +1625,10 @@
         { id: 'FD-103', name: 'Bun Parotta (2 Nos)', regularPrice: 65, guestPrice: 75, price: 65, qty: 2, note: '' }
       ],
       expandedNoteIndices: {},
+      quickTypeQuery: '',
+      quickTypeHighlightIdx: 0,
+      shortageTypeQuery: '',
+      shortageHighlightIdx: 0,
       discountType: 'percent',
       discountValue: 0,
       packingCharge: 0,
@@ -1645,6 +1717,22 @@
       const dateStr = now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
       const el = document.getElementById('live-clock');
       if (el) el.textContent = `${dateStr} • ${timeStr}`;
+
+      // Automatic Daily 12:00 AM Midnight Rollover Check (also handles Sunday 12:00 AM Weekly Reset)
+      const liveDateIso = getLocalISODate(0);
+      if (uiState.lastKnownDateIso && uiState.lastKnownDateIso !== liveDateIso) {
+        uiState.lastKnownDateIso = liveDateIso;
+        uiState.collectionDateFilter = liveDateIso;
+        refreshAll();
+        const isMondayStart = now.getDay() === 1;
+        showToast(
+          isMondayStart ? 'New Day & New Week Started (12:00 AM)' : 'New Day Started (12:00 AM)',
+          isMondayStart
+            ? 'Daily sold items and weekly Top 5 shift records have automatically reset at Sunday 12:00 AM.'
+            : 'Today’s Item-Wise Sold Quantity Report has automatically reset at 12:00 AM midnight.',
+          'success'
+        );
+      }
     }
 
     function updateAdminVisibility() {
@@ -2983,19 +3071,37 @@
       const dailyMap = {};
       const itemSoldMap = {};
 
+      // Determine target day for Daily Item-Wise Sold Quantity Report (defaults to Today; resets automatically at 12:00 AM midnight)
+      const isSingleDaySelected = uiState.auditDateFrom && uiState.auditDateTo && uiState.auditDateFrom === uiState.auditDateTo;
+      const itemSoldTargetDate = isSingleDaySelected ? uiState.auditDateFrom : todayIso;
+      const itemSoldSubtitleEl = document.getElementById('item-sold-reset-subtitle');
+      if (itemSoldSubtitleEl) {
+        itemSoldSubtitleEl.textContent = itemSoldTargetDate === todayIso
+          ? `Today (${formatDisplayDate(todayIso)}) • Resets automatically every night at 12:00 AM midnight`
+          : `Showing dish counts for ${formatDisplayDate(itemSoldTargetDate)} • Daily report resets every night at 12:00 AM`;
+      }
+
+      DB.bills.forEach(bill => {
+        if (bill.isVoided) return;
+        const bDate = bill.date || todayIso;
+        const matchShift = curShift === 'All' || bill.shift === curShift;
+        const matchStaff = curStaff === 'All' || bill.staffId === curStaff;
+        if (bDate === itemSoldTargetDate && matchShift && matchStaff) {
+          (bill.items || []).forEach(it => {
+            const key = it.name;
+            if (!itemSoldMap[key]) {
+              itemSoldMap[key] = { name: it.name, qty: 0, amount: 0 };
+            }
+            itemSoldMap[key].qty += (Number(it.qty) || 0);
+            itemSoldMap[key].amount += ((Number(it.qty) || 0) * (Number(it.price) || 0));
+          });
+        }
+      });
+
       validBills.forEach(bill => {
         totalRev += bill.total;
         if ((bill.customerTier || 'Regular') === 'Guest') guestCount++;
         else regCount++;
-
-        (bill.items || []).forEach(it => {
-          const key = it.name;
-          if (!itemSoldMap[key]) {
-            itemSoldMap[key] = { name: it.name, qty: 0, amount: 0 };
-          }
-          itemSoldMap[key].qty += (Number(it.qty) || 0);
-          itemSoldMap[key].amount += ((Number(it.qty) || 0) * (Number(it.price) || 0));
-        });
 
         let bCash = 0, bUpi = 0, bCard = 0;
         if (bill.paymentMode === 'Cash') bCash = bill.total;
@@ -3027,6 +3133,12 @@
       document.getElementById('audit-kpi-digital-sub').textContent = `UPI: ${formatINR(totalUpi)} • Card: ${formatINR(totalCard)}`;
       document.getElementById('audit-kpi-tier-counts').textContent = `${regCount} Regular • ${guestCount} Guest`;
       document.getElementById('audit-kpi-avg-bill').textContent = `Avg Bill: ${formatINR(validBills.length > 0 ? totalRev / validBills.length : 0)}`;
+
+      // Render Today's Max Sale Dish + Weekly Top 5 (Morning, Evening/Afternoon, Night, Overall)
+      renderWeeklyTop5Section();
+
+      // Render Daily Dish Shortage Report for Admin
+      renderAdminShortageSection();
 
       // Render Item-Wise Sold Quantity Cards
       const soldItemsArr = Object.values(itemSoldMap).sort((a, b) => b.qty - a.qty);
@@ -3155,6 +3267,300 @@
       }).join('');
 
       lucide.createIcons();
+    }
+
+    function getWeekStartISO() {
+      const customReset = DB.weeklyResetDate || '';
+      const now = new Date();
+      // Week runs Monday 00:00 through Sunday 23:59, resetting automatically every Sunday night at 12:00 AM midnight
+      const dayOfWeek = now.getDay(); // 0 = Sun, 1 = Mon...
+      const diffToMonday = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+      const monday = new Date(now);
+      monday.setDate(now.getDate() + diffToMonday);
+      const yyyy = monday.getFullYear();
+      const mm = String(monday.getMonth() + 1).padStart(2, '0');
+      const dd = String(monday.getDate()).padStart(2, '0');
+      const mondayIso = `${yyyy}-${mm}-${dd}`;
+      return customReset && customReset > mondayIso ? customReset : mondayIso;
+    }
+
+    function renderWeeklyTop5Section() {
+      const todayIso = getLocalISODate(0);
+      const weekStartIso = getWeekStartISO();
+
+      const labelEl = document.getElementById('weekly-top5-window-label');
+      if (labelEl) {
+        labelEl.textContent = `Week Window: ${formatDisplayDate(weekStartIso)} → ${formatDisplayDate(todayIso)} • Resets automatically every Sunday night at 12:00 AM midnight`;
+      }
+
+      // 1. Overall Today's Max Sold Dish & Earliest Peak Dish
+      const todayBills = DB.bills.filter(b => !b.isVoided && (b.date || todayIso) === todayIso);
+      const todayMap = {};
+      todayBills.forEach(b => {
+        (b.items || []).forEach(it => {
+          if (!todayMap[it.name]) todayMap[it.name] = { name: it.name, qty: 0, firstTime: b.time || '23:59' };
+          todayMap[it.name].qty += (Number(it.qty) || 0);
+          if ((b.time || '23:59') < todayMap[it.name].firstTime) todayMap[it.name].firstTime = b.time;
+        });
+      });
+      const todaySorted = Object.values(todayMap).sort((a, b) => b.qty - a.qty);
+      const todayMaxBadge = document.getElementById('today-early-max-badge');
+      if (todayMaxBadge) {
+        if (todaySorted.length > 0) {
+          todayMaxBadge.textContent = `Today Max: ${todaySorted[0].name} (${todaySorted[0].qty} Nos • First sold ${todaySorted[0].firstTime})`;
+        } else {
+          todayMaxBadge.textContent = 'Today Max: No sales yet';
+        }
+      }
+
+      // 2. Weekly Top 5 per Shift (Morning, Afternoon/Evening, Night) & Overall Week
+      const weekBills = DB.bills.filter(b => !b.isVoided && (b.date || todayIso) >= weekStartIso);
+
+      const buildTop5 = (shiftFilter) => {
+        const map = {};
+        weekBills.forEach(b => {
+          if (shiftFilter !== 'ALL' && b.shift !== shiftFilter) return;
+          (b.items || []).forEach(it => {
+            if (!map[it.name]) map[it.name] = { name: it.name, qty: 0, sales: 0 };
+            map[it.name].qty += (Number(it.qty) || 0);
+            map[it.name].sales += ((Number(it.qty) || 0) * (Number(it.price) || 0));
+          });
+        });
+        return Object.values(map).sort((a, b) => b.qty - a.qty).slice(0, 5);
+      };
+
+      const buckets = [
+        { title: 'Morning Top 5', sub: '06:00 - 14:00 Tiffin', badgeCls: 'bg-amber-100 text-amber-900 border-amber-300', items: buildTop5('Morning') },
+        { title: 'Evening / Afternoon Top 5', sub: '14:00 - 20:00 Meals & Snacks', badgeCls: 'bg-orange-100 text-orange-900 border-orange-300', items: buildTop5('Afternoon') },
+        { title: 'Night Top 5', sub: '20:00 - 01:00 Dinner', badgeCls: 'bg-indigo-100 text-indigo-900 border-indigo-300', items: buildTop5('Night') },
+        { title: 'Overall Week Max Top 5', sub: 'All Shifts Combined', badgeCls: 'bg-emerald-100 text-emerald-900 border-emerald-300', items: buildTop5('ALL') }
+      ];
+
+      const gridEl = document.getElementById('weekly-top5-grid');
+      if (!gridEl) return;
+
+      gridEl.innerHTML = buckets.map(bucket => `
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2 mb-2">
+              <div>
+                <div class="text-xs font-extrabold text-slate-900">${bucket.title}</div>
+                <div class="text-[10px] text-slate-500">${bucket.sub}</div>
+              </div>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${bucket.badgeCls}">Top 5</span>
+            </div>
+            ${bucket.items.length === 0 ? `
+              <div class="py-6 text-center text-xs text-slate-400">No sales recorded this week</div>
+            ` : `
+              <ol class="space-y-1.5">
+                ${bucket.items.map((dish, i) => `
+                  <li class="flex items-center justify-between gap-2 bg-white border border-slate-200/80 rounded-lg px-2.5 py-1.5">
+                    <div class="min-w-0 flex items-center gap-1.5">
+                      <span class="w-4 h-4 rounded-full ${i === 0 ? 'bg-amber-500 text-white' : 'bg-slate-200 text-slate-700'} text-[10px] font-extrabold flex items-center justify-center shrink-0">${i + 1}</span>
+                      <span class="text-xs font-bold text-slate-800 truncate" title="${dish.name}">${dish.name}</span>
+                    </div>
+                    <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-extrabold tabular-nums shrink-0">${dish.qty} Nos</span>
+                  </li>
+                `).join('')}
+              </ol>
+            `}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderQuickTypeSuggestions() {
+      const box = document.getElementById('quick-order-suggestions');
+      const clearBtn = document.getElementById('btn-clear-quick-type');
+      if (!box) return;
+
+      const q = (uiState.quickTypeQuery || '').toLowerCase().trim();
+      if (clearBtn) {
+        if (q) clearBtn.classList.remove('hidden');
+        else clearBtn.classList.add('hidden');
+      }
+
+      if (!q) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+
+      const matches = DB.menu.filter(m =>
+        m.inStock !== false &&
+        (m.name.toLowerCase().includes(q) || (m.code && m.code.toLowerCase().includes(q)))
+      ).slice(0, 7);
+
+      if (matches.length === 0) {
+        box.classList.remove('hidden');
+        box.innerHTML = `<div class="px-3 py-2 text-xs text-slate-400">No dish matching "${uiState.quickTypeQuery}"</div>`;
+        return;
+      }
+
+      if (uiState.quickTypeHighlightIdx >= matches.length) uiState.quickTypeHighlightIdx = 0;
+
+      box.classList.remove('hidden');
+      box.innerHTML = matches.map((item, idx) => {
+        const price = getItemTierPrice(item, uiState.customerTier);
+        const isHi = idx === uiState.quickTypeHighlightIdx;
+        return `
+          <button type="button" onclick="selectQuickTypeItem('${item.id}')" class="w-full px-3 py-2 text-left flex items-center justify-between gap-2 text-xs transition cursor-pointer ${isHi ? 'bg-amber-100 text-amber-950' : 'hover:bg-slate-50 text-slate-800'}">
+            <div class="min-w-0">
+              <span class="font-extrabold">${item.name}</span>
+              <span class="ml-1.5 text-[10px] text-slate-400">${item.category}</span>
+            </div>
+            <span class="font-extrabold text-emerald-700 tabular-nums shrink-0">${formatINR(price)} ↵</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    window.selectQuickTypeItem = function(itemId) {
+      addToCart(itemId);
+      uiState.quickTypeQuery = '';
+      uiState.quickTypeHighlightIdx = 0;
+      const inp = document.getElementById('quick-order-type-input');
+      if (inp) {
+        inp.value = '';
+        inp.focus();
+      }
+      renderQuickTypeSuggestions();
+    };
+
+    function renderShortageSuggestions() {
+      const box = document.getElementById('shortage-suggestions');
+      const clearBtn = document.getElementById('btn-clear-shortage-type');
+      if (!box) return;
+
+      const q = (uiState.shortageTypeQuery || '').toLowerCase().trim();
+      if (clearBtn) {
+        if (q) clearBtn.classList.remove('hidden');
+        else clearBtn.classList.add('hidden');
+      }
+
+      if (!q) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+
+      const matches = DB.menu.filter(m =>
+        m.name.toLowerCase().includes(q) || (m.code && m.code.toLowerCase().includes(q))
+      ).slice(0, 7);
+
+      if (matches.length === 0) {
+        box.classList.remove('hidden');
+        box.innerHTML = `<div class="px-3 py-2 text-xs text-slate-400">No recorded dish matching "${uiState.shortageTypeQuery}"</div>`;
+        return;
+      }
+
+      if (uiState.shortageHighlightIdx >= matches.length) uiState.shortageHighlightIdx = 0;
+
+      box.classList.remove('hidden');
+      box.innerHTML = matches.map((item, idx) => {
+        const isHi = idx === uiState.shortageHighlightIdx;
+        const alreadyOut = item.inStock === false;
+        return `
+          <button type="button" onclick="recordDishShortage('${item.id}')" class="w-full px-3 py-2 text-left flex items-center justify-between gap-2 text-xs transition cursor-pointer ${isHi ? 'bg-rose-100 text-rose-950' : 'hover:bg-rose-50 text-slate-800'}">
+            <div class="min-w-0">
+              <span class="font-extrabold">${item.name}</span>
+              <span class="ml-1.5 text-[10px] text-slate-400">${item.category}</span>
+            </div>
+            <span class="px-2 py-0.5 rounded ${alreadyOut ? 'bg-slate-200 text-slate-600' : 'bg-rose-600 text-white'} text-[10px] font-extrabold shrink-0">
+              ${alreadyOut ? 'Already Shortage' : 'Mark Shortage ↵'}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    window.recordDishShortage = function(itemId) {
+      const item = DB.menu.find(m => m.id === itemId);
+      if (!item) return;
+
+      const activeStaff = DB.staff.find(s => s.id === DB.activeStaffId);
+      const todayIso = getLocalISODate(0);
+      const timeStr = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
+
+      item.inStock = false;
+      if (!Array.isArray(DB.shortages)) DB.shortages = [];
+
+      const existingEntry = DB.shortages.find(s => s.itemId === item.id && s.date === todayIso && !s.restocked);
+      if (!existingEntry) {
+        DB.shortages.unshift({
+          id: `SH-${Date.now().toString().slice(-6)}`,
+          itemId: item.id,
+          itemName: item.name,
+          category: item.category,
+          date: todayIso,
+          time: timeStr,
+          shift: DB.activeShift,
+          recordedBy: activeStaff ? activeStaff.name : DB.activeStaffId,
+          restocked: false
+        });
+      }
+
+      saveToStorage();
+      uiState.shortageTypeQuery = '';
+      uiState.shortageHighlightIdx = 0;
+      const inp = document.getElementById('shortage-type-input');
+      if (inp) inp.value = '';
+      renderShortageSuggestions();
+      refreshAll();
+      showToast('Shortage Recorded', `"${item.name}" added to today's shortage list & marked Out of Stock.`, 'warning');
+    };
+
+    window.restockShortageDish = function(shortageId) {
+      const entry = (DB.shortages || []).find(s => s.id === shortageId);
+      if (!entry) return;
+      entry.restocked = true;
+      entry.restockedAt = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: false });
+
+      const menuItem = DB.menu.find(m => m.id === entry.itemId);
+      if (menuItem) menuItem.inStock = true;
+
+      saveToStorage();
+      refreshAll();
+      showToast('Dish Restocked', `"${entry.itemName}" is back In Stock on the POS menu.`, 'success');
+    };
+
+    function renderAdminShortageSection() {
+      const grid = document.getElementById('admin-shortage-grid');
+      const badge = document.getElementById('admin-shortage-count-badge');
+      if (!grid || !badge) return;
+
+      const todayIso = getLocalISODate(0);
+      const targetDate = (uiState.auditDateFrom && uiState.auditDateTo && uiState.auditDateFrom === uiState.auditDateTo)
+        ? uiState.auditDateFrom
+        : todayIso;
+
+      const dayShortages = (DB.shortages || []).filter(s => s.date === targetDate);
+      const activeCount = dayShortages.filter(s => !s.restocked).length;
+      badge.textContent = `${activeCount} Active Shortage${activeCount === 1 ? '' : 's'} (${formatDisplayDate(targetDate)})`;
+
+      if (dayShortages.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-4 text-xs text-slate-400">No dish shortages recorded for ${formatDisplayDate(targetDate)}.</div>`;
+        return;
+      }
+
+      grid.innerHTML = dayShortages.map(s => `
+        <div class="border ${s.restocked ? 'bg-slate-50 border-slate-200 opacity-75' : 'bg-rose-50/70 border-rose-200'} rounded-xl p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs font-extrabold ${s.restocked ? 'line-through text-slate-500' : 'text-rose-950'} truncate">${s.itemName}</span>
+              <span class="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase ${s.restocked ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-600 text-white'}">${s.restocked ? 'Restocked' : 'Shortage'}</span>
+            </div>
+            <div class="text-[11px] text-slate-600 mt-0.5">
+              By <strong>${s.recordedBy}</strong> (${s.shift}) • ${s.time}
+            </div>
+          </div>
+          ${!s.restocked ? `
+            <button type="button" onclick="restockShortageDish('${s.id}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold shrink-0 cursor-pointer">
+              Restock
+            </button>
+          ` : ''}
+        </div>
+      `).join('');
     }
 
     window.filterAuditBySingleDate = function(isoDate) {
@@ -3566,6 +3972,7 @@
     // 14. EVENT LISTENERS INITIALIZATION
     // -------------------------------------------------------------------------
     document.addEventListener('DOMContentLoaded', () => {
+      uiState.lastKnownDateIso = getLocalISODate(0);
       updateClock();
       setInterval(updateClock, 1000);
 
@@ -3769,6 +4176,95 @@
         catalogSearchInput.focus();
         renderPosMenu();
       });
+
+      // Compact Quick-Type Dish Box Above Current Order
+      const quickTypeInput = document.getElementById('quick-order-type-input');
+      if (quickTypeInput) {
+        quickTypeInput.addEventListener('input', (e) => {
+          uiState.quickTypeQuery = e.target.value;
+          uiState.quickTypeHighlightIdx = 0;
+          renderQuickTypeSuggestions();
+        });
+
+        quickTypeInput.addEventListener('keydown', (e) => {
+          const q = (uiState.quickTypeQuery || '').toLowerCase().trim();
+          const matches = q
+            ? DB.menu.filter(m => m.inStock !== false && (m.name.toLowerCase().includes(q) || (m.code && m.code.toLowerCase().includes(q)))).slice(0, 7)
+            : [];
+
+          if (e.key === 'ArrowDown' && matches.length > 0) {
+            e.preventDefault();
+            uiState.quickTypeHighlightIdx = (uiState.quickTypeHighlightIdx + 1) % matches.length;
+            renderQuickTypeSuggestions();
+          } else if (e.key === 'ArrowUp' && matches.length > 0) {
+            e.preventDefault();
+            uiState.quickTypeHighlightIdx = (uiState.quickTypeHighlightIdx - 1 + matches.length) % matches.length;
+            renderQuickTypeSuggestions();
+          } else if (e.key === 'Enter' && matches.length > 0) {
+            e.preventDefault();
+            const picked = matches[uiState.quickTypeHighlightIdx] || matches[0];
+            if (picked) selectQuickTypeItem(picked.id);
+          } else if (e.key === 'Escape') {
+            uiState.quickTypeQuery = '';
+            quickTypeInput.value = '';
+            renderQuickTypeSuggestions();
+          }
+        });
+      }
+
+      document.getElementById('btn-clear-quick-type')?.addEventListener('click', () => {
+        uiState.quickTypeQuery = '';
+        if (quickTypeInput) {
+          quickTypeInput.value = '';
+          quickTypeInput.focus();
+        }
+        renderQuickTypeSuggestions();
+      });
+
+      // Record Shortage Dish Box Above Current Order
+      const shortageTypeInput = document.getElementById('shortage-type-input');
+      if (shortageTypeInput) {
+        shortageTypeInput.addEventListener('input', (e) => {
+          uiState.shortageTypeQuery = e.target.value;
+          uiState.shortageHighlightIdx = 0;
+          renderShortageSuggestions();
+        });
+
+        shortageTypeInput.addEventListener('keydown', (e) => {
+          const q = (uiState.shortageTypeQuery || '').toLowerCase().trim();
+          const matches = q
+            ? DB.menu.filter(m => m.name.toLowerCase().includes(q) || (m.code && m.code.toLowerCase().includes(q))).slice(0, 7)
+            : [];
+
+          if (e.key === 'ArrowDown' && matches.length > 0) {
+            e.preventDefault();
+            uiState.shortageHighlightIdx = (uiState.shortageHighlightIdx + 1) % matches.length;
+            renderShortageSuggestions();
+          } else if (e.key === 'ArrowUp' && matches.length > 0) {
+            e.preventDefault();
+            uiState.shortageHighlightIdx = (uiState.shortageHighlightIdx - 1 + matches.length) % matches.length;
+            renderShortageSuggestions();
+          } else if (e.key === 'Enter' && matches.length > 0) {
+            e.preventDefault();
+            const picked = matches[uiState.shortageHighlightIdx] || matches[0];
+            if (picked) recordDishShortage(picked.id);
+          } else if (e.key === 'Escape') {
+            uiState.shortageTypeQuery = '';
+            shortageTypeInput.value = '';
+            renderShortageSuggestions();
+          }
+        });
+      }
+
+      document.getElementById('btn-clear-shortage-type')?.addEventListener('click', () => {
+        uiState.shortageTypeQuery = '';
+        if (shortageTypeInput) {
+          shortageTypeInput.value = '';
+          shortageTypeInput.focus();
+        }
+        renderShortageSuggestions();
+      });
+
       // Global Fast Billing Keyboard Shortcuts (F2 = Focus Search, F8 = Print Bill & Park, F9 = Instant Settle)
       document.addEventListener('keydown', (e) => {
         if (uiState.activeTab !== 'pos') return;
@@ -4145,6 +4641,20 @@
           container.classList.add('hidden');
           label.textContent = 'Show Items';
         }
+      });
+
+      document.getElementById('btn-reset-weekly-top5')?.addEventListener('click', () => {
+        openConfirmModal(
+          'Reset Weekly Top 5 Counter',
+          'Start a fresh weekly Top 5 dish ranking starting from today? (Your historical bills remain safe in Bill History.)',
+          'Reset Week Now',
+          () => {
+            DB.weeklyResetDate = getLocalISODate(0);
+            saveToStorage();
+            renderWeeklyTop5Section();
+            showToast('Weekly Ranking Reset', 'Weekly Top 5 shift counters reset starting from today.', 'success');
+          }
+        );
       });
 
       document.getElementById('btn-export-monthly-csv').addEventListener('click', exportFilteredBillsCSV);
