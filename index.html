@@ -159,6 +159,12 @@
           <span class="hidden xl:inline">Backup JSON</span>
         </button>
 
+        <!-- One-Time Default Printer & Paper Size Setup Button -->
+        <button id="btn-printer-setup" type="button" title="Configure Default Printer & Paper Size" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold px-3 py-2 rounded-xl transition flex items-center gap-1.5 cursor-pointer">
+          <i data-lucide="printer" class="w-3.5 h-3.5 text-emerald-400"></i>
+          <span id="nav-printer-badge-label" class="hidden sm:inline">80mm Thermal</span>
+        </button>
+
         <!-- Admin Owner Login / Logout Button -->
         <button id="btn-admin-auth" type="button" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 text-xs font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 cursor-pointer">
           <i id="admin-auth-icon" data-lucide="shield-alert" class="w-3.5 h-3.5 text-amber-400"></i>
@@ -1250,6 +1256,78 @@
     </div>
   </div>
 
+  <!-- ======================================================================= -->
+  <!-- MODAL 6: ONE-TIME DEFAULT PRINTER & PAPER SIZE SETUP                    -->
+  <!-- ======================================================================= -->
+  <div id="printer-setup-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-[#0F172A] text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-sm font-bold">Default Printer & Paper Size Setup</h3>
+            <p class="text-[11px] text-slate-400">One-time configuration saved automatically for all bills</p>
+          </div>
+        </div>
+        <button id="btn-close-printer-setup" type="button" class="text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="printer-setup-form" class="p-5 space-y-4 text-xs sm:text-sm">
+        <div>
+          <label for="default-printer-select" class="block text-xs font-bold text-slate-700 mb-1">Select Default Counter Printer</label>
+          <select id="default-printer-select" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:border-amber-500">
+            <option value="Thermal POS Counter Printer">Thermal POS Counter Printer (USB / Bluetooth)</option>
+            <option value="Kitchen & Tiffin Thermal Printer">Kitchen & Tiffin Thermal Printer</option>
+            <option value="Front Desk Laser / Inkjet Printer">Front Desk Laser / Inkjet Printer</option>
+            <option value="System Default Printer">System Default Printer</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Default Receipt Paper Size</label>
+          <div class="grid grid-cols-3 gap-2" id="setup-paper-size-grid">
+            <button type="button" data-setup-paper="80mm" class="setup-paper-btn flex flex-col items-center justify-center p-2.5 rounded-xl border-2 border-amber-600 bg-amber-50 text-amber-950 font-extrabold text-xs cursor-pointer transition">
+              <span>80mm</span>
+              <span class="text-[10px] font-medium text-amber-800 mt-0.5">Standard POS</span>
+            </button>
+            <button type="button" data-setup-paper="58mm" class="setup-paper-btn flex flex-col items-center justify-center p-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 font-bold text-xs cursor-pointer transition">
+              <span>58mm</span>
+              <span class="text-[10px] font-medium text-slate-500 mt-0.5">Mini Roll</span>
+            </button>
+            <button type="button" data-setup-paper="a4" class="setup-paper-btn flex flex-col items-center justify-center p-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 font-bold text-xs cursor-pointer transition">
+              <span>A4 Sheet</span>
+              <span class="text-[10px] font-medium text-slate-500 mt-0.5">Full Page</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-3 text-[11px] text-amber-950 leading-relaxed">
+          <strong>Tip:</strong> When you click <strong>Save as Default</strong>, all direct prints (<kbd class="px-1 py-0.5 bg-white border border-amber-300 rounded font-bold">1. Print Bill</kbd>, <kbd class="px-1 py-0.5 bg-white border border-amber-300 rounded font-bold">Settle</kbd>, and <kbd class="px-1 py-0.5 bg-white border border-amber-300 rounded font-bold">Z-Report</kbd>) will automatically use this paper size.
+        </div>
+
+        <div class="pt-1 flex items-center justify-between gap-2">
+          <button id="btn-test-default-printer" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="printer" class="w-3.5 h-3.5 text-amber-700"></i>
+            <span>Test Print</span>
+          </button>
+          <div class="flex items-center gap-2">
+            <button id="btn-cancel-printer-setup" type="button" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer">
+              Cancel
+            </button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-sm flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="check" class="w-4 h-4"></i>
+              <span>Save as Default</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Direct Body Child Print Area (Prevents Blank Print Preview in Chrome/Edge) -->
   <div id="printArea" class="hidden"></div>
 
@@ -1886,6 +1964,14 @@
     const TODAY_ISO = getLocalISODate(0);
     const CURRENT_MONTH_ISO = TODAY_ISO.slice(0, 7);
 
+    const savedPrinterSettings = (() => {
+      try {
+        return JSON.parse(localStorage.getItem('skm_pos_printer_settings')) || {};
+      } catch (e) {
+        return {};
+      }
+    })();
+
     let uiState = {
       activeTab: 'pos',
       selectedCategory: 'All',
@@ -1902,7 +1988,9 @@
       packingCharge: 0,
       applyGst: true,
       paymentMode: 'Cash',
-      paperSize: '80mm', // '80mm' | '58mm' | 'a4'
+      paperSize: savedPrinterSettings.paperSize || '80mm', // '80mm' | '58mm' | 'a4'
+      defaultPrinterName: savedPrinterSettings.printerName || 'Thermal POS Counter Printer',
+      pendingSetupPaperSize: savedPrinterSettings.paperSize || '80mm',
       collectionDateFilter: TODAY_ISO, // 'YYYY-MM-DD' or '' for all
       auditMonthFilter: CURRENT_MONTH_ISO, // 'YYYY-MM' or 'All'
       auditDateFrom: '',
@@ -2146,6 +2234,13 @@
       document.getElementById('badge-menu-count').textContent = DB.menu.length;
       document.getElementById('badge-staff-count').textContent = DB.staff.length;
       document.getElementById('badge-tx-count').textContent = DB.bills.length;
+
+      const printerBadgeLabel = document.getElementById('nav-printer-badge-label');
+      if (printerBadgeLabel) {
+        const sizeLabel = uiState.paperSize === '58mm' ? '58mm Mini' : uiState.paperSize === 'a4' ? 'A4 Sheet' : '80mm Thermal';
+        printerBadgeLabel.textContent = `${sizeLabel}`;
+        document.getElementById('btn-printer-setup').title = `Default Printer: ${uiState.defaultPrinterName} (${sizeLabel})`;
+      }
 
       // Locked Shift State
       const lockedBanner = document.getElementById('shift-locked-banner');
@@ -3806,6 +3901,12 @@
 
     function applyReceiptPaperSize(size) {
       uiState.paperSize = size;
+      try {
+        localStorage.setItem('skm_pos_printer_settings', JSON.stringify({
+          printerName: uiState.defaultPrinterName,
+          paperSize: uiState.paperSize
+        }));
+      } catch (e) {}
       const bodyEl = document.getElementById('receipt-modal-body');
       bodyEl.classList.remove('w-[58mm]', 'w-[80mm]', 'w-full', 'max-w-[440px]');
       if (size === '58mm') {
@@ -3823,9 +3924,10 @@
           btn.className = 'paper-size-btn px-2.5 py-1 rounded-md text-xs font-semibold text-slate-700 hover:bg-slate-100 transition cursor-pointer';
         }
       });
+      renderTopBar();
     }
 
-    function triggerCleanPrint(htmlContent, paperClass = 'paper-80mm') {
+    function triggerCleanPrint(htmlContent, paperClass = `paper-${uiState.paperSize}`) {
       const printArea = document.getElementById('printArea');
       printArea.className = paperClass;
       printArea.innerHTML = htmlContent;
@@ -3951,7 +4053,7 @@
           <span>_______________<br/>Manager Sign</span>
         </div>
       `;
-      triggerCleanPrint(zHtml, 'paper-80mm');
+      triggerCleanPrint(zHtml, `paper-${uiState.paperSize}`);
     }
 
     function exportShiftCSV() {
@@ -4066,6 +4168,64 @@
 
       // Backup JSON
       document.getElementById('btn-export-json').addEventListener('click', exportBackupJSON);
+
+      // One-Time Default Printer & Paper Size Setup Modal
+      const printerModal = document.getElementById('printer-setup-modal');
+      const syncSetupPaperButtons = (selectedSize) => {
+        uiState.pendingSetupPaperSize = selectedSize;
+        document.querySelectorAll('.setup-paper-btn').forEach(btn => {
+          if (btn.dataset.setupPaper === selectedSize) {
+            btn.className = 'setup-paper-btn flex flex-col items-center justify-center p-2.5 rounded-xl border-2 border-amber-600 bg-amber-50 text-amber-950 font-extrabold text-xs cursor-pointer transition';
+          } else {
+            btn.className = 'setup-paper-btn flex flex-col items-center justify-center p-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 font-bold text-xs cursor-pointer transition';
+          }
+        });
+      };
+
+      document.getElementById('btn-printer-setup').addEventListener('click', () => {
+        document.getElementById('default-printer-select').value = uiState.defaultPrinterName;
+        syncSetupPaperButtons(uiState.paperSize);
+        printerModal.classList.remove('hidden');
+        lucide.createIcons();
+      });
+
+      const closePrinterModal = () => printerModal.classList.add('hidden');
+      document.getElementById('btn-close-printer-setup').addEventListener('click', closePrinterModal);
+      document.getElementById('btn-cancel-printer-setup').addEventListener('click', closePrinterModal);
+
+      document.querySelectorAll('.setup-paper-btn').forEach(btn => {
+        btn.addEventListener('click', () => syncSetupPaperButtons(btn.dataset.setupPaper));
+      });
+
+      document.getElementById('printer-setup-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        uiState.defaultPrinterName = document.getElementById('default-printer-select').value;
+        applyReceiptPaperSize(uiState.pendingSetupPaperSize);
+        closePrinterModal();
+        const label = uiState.paperSize === '58mm' ? '58mm Mini' : uiState.paperSize === 'a4' ? 'A4 Sheet' : '80mm Thermal';
+        showToast('Default Printer Saved', `${uiState.defaultPrinterName} (${label}) is now your default printer.`, 'success');
+      });
+
+      document.getElementById('btn-test-default-printer').addEventListener('click', () => {
+        const chosenPrinter = document.getElementById('default-printer-select').value;
+        const chosenPaper = uiState.pendingSetupPaperSize;
+        const testHtml = `
+          <div style="text-align:center; border-bottom:1.5px dashed #000; padding-bottom:6px; margin-bottom:6px;">
+            <div style="font-size:14px; font-weight:900;">${HOTEL_INFO.name}</div>
+            <div style="font-size:10px;">${HOTEL_INFO.address}</div>
+            <div style="font-size:11px; font-weight:800; margin-top:4px;">PRINTER & PAPER ALIGNMENT TEST</div>
+          </div>
+          <div style="font-size:11px; space-y:3px;">
+            <div>Printer: <strong>${chosenPrinter}</strong></div>
+            <div>Paper Size: <strong>${chosenPaper.toUpperCase()}</strong></div>
+            <div>Status: <strong>Ready for Direct Printing</strong></div>
+          </div>
+          <div style="text-align:center; font-size:10px; border-top:1px dashed #000; margin-top:8px; padding-top:6px;">
+            Test Receipt OK — SKM POS
+          </div>
+        `;
+        triggerCleanPrint(testHtml, `paper-${chosenPaper}`);
+      });
 
       // Admin Owner Authentication (Login / Logout)
       const adminModal = document.getElementById('admin-login-modal');
