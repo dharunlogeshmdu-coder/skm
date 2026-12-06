@@ -1981,13 +1981,20 @@
           occupied.add(pb.diningRef);
         }
       });
-      if (uiState.diningMode === 'Dine-In' && uiState.cart.length > 0 && uiState.diningRef) {
-        occupied.add(uiState.diningRef);
-      }
       return occupied;
     }
 
+    function getFirstFreeTable(occupiedSet = getOccupiedTablesSet()) {
+      const tables = Array.from({ length: 14 }, (_, i) => `Table ${i + 1}`);
+      return tables.find(t => !occupiedSet.has(t)) || null;
+    }
+
     window.selectDiningTable = function(tableName) {
+      const occupiedSet = getOccupiedTablesSet();
+      if (occupiedSet.has(tableName)) {
+        showToast('Table Already Occupied', `${tableName} is waiting for payment settlement. Settle it first or pick a free table.`, 'warning');
+        return;
+      }
       uiState.diningRef = tableName;
       renderDiningSubSelector();
     };
@@ -1998,33 +2005,41 @@
 
       if (uiState.diningMode === 'Dine-In') {
         const tables = Array.from({ length: 14 }, (_, i) => `Table ${i + 1}`);
-        if (!tables.includes(uiState.diningRef)) uiState.diningRef = 'Table 1';
         const occupiedSet = getOccupiedTablesSet();
+        const allTablesFull = occupiedSet.size >= tables.length;
+
+        // Auto-advance selection to the next free table if current table is occupied
+        if (allTablesFull) {
+          uiState.diningRef = '';
+        } else if (!tables.includes(uiState.diningRef) || occupiedSet.has(uiState.diningRef)) {
+          uiState.diningRef = getFirstFreeTable(occupiedSet) || '';
+        }
 
         container.innerHTML = `
-          <div class="bg-white border border-slate-200 rounded-xl p-2 space-y-1.5">
+          <div class="bg-white border ${allTablesFull ? 'border-rose-400 bg-rose-50/60' : 'border-slate-200'} rounded-xl p-2 space-y-1.5">
             <div class="flex items-center justify-between text-[10px]">
-              <span class="font-bold uppercase text-slate-500">Select Table: <strong class="text-slate-900">${uiState.diningRef}</strong></span>
+              ${allTablesFull
+                ? `<span class="font-extrabold uppercase text-rose-700">All 14 Tables Full — Settle a Table First</span>`
+                : `<span class="font-bold uppercase text-slate-500">Active Table: <strong class="text-emerald-700">${uiState.diningRef}</strong></span>`
+              }
               <span class="flex items-center gap-2 font-semibold">
                 <span class="inline-flex items-center gap-1 text-rose-700"><span class="w-2 h-2 rounded-full bg-rose-600"></span>Occupied (${occupiedSet.size})</span>
-                <span class="inline-flex items-center gap-1 text-slate-500"><span class="w-2 h-2 rounded-full bg-slate-300"></span>Free</span>
+                <span class="inline-flex items-center gap-1 text-slate-500"><span class="w-2 h-2 rounded-full bg-slate-300"></span>Free (${tables.length - occupiedSet.size})</span>
               </span>
             </div>
             <div class="grid grid-cols-7 gap-1">
               ${tables.map((t, idx) => {
-                const isSelected = uiState.diningRef === t;
+                const isSelected = !allTablesFull && uiState.diningRef === t;
                 const isOccupied = occupiedSet.has(t);
-                let btnClass = 'py-1 rounded-lg text-[11px] font-bold transition cursor-pointer border ';
+                let btnClass = 'py-1 rounded-lg text-[11px] font-bold transition border ';
                 if (isOccupied) {
-                  btnClass += isSelected
-                    ? 'bg-rose-600 text-white border-rose-800 ring-2 ring-rose-400 shadow-xs'
-                    : 'bg-rose-600 hover:bg-rose-700 text-white border-rose-700';
+                  btnClass += 'bg-rose-600 text-white border-rose-700 opacity-90 cursor-not-allowed';
                 } else {
                   btnClass += isSelected
-                    ? 'bg-amber-600 text-white border-amber-700 shadow-xs'
-                    : 'bg-slate-50 hover:bg-slate-200 text-slate-700 border-slate-200';
+                    ? 'bg-emerald-600 text-white border-emerald-700 ring-2 ring-emerald-300 shadow-xs cursor-pointer'
+                    : 'bg-slate-50 hover:bg-amber-50 text-slate-700 border-slate-200 cursor-pointer';
                 }
-                return `<button type="button" onclick="selectDiningTable('${t}')" class="${btnClass}" title="${t}${isOccupied ? ' (Occupied - Unsettled)' : ' (Available)'}">T${idx + 1}</button>`;
+                return `<button type="button" ${isOccupied ? 'disabled' : `onclick="selectDiningTable('${t}')"`} class="${btnClass}" title="${t}${isOccupied ? ' (Occupied - Locked until settled)' : ' (Free - Click to select)'}">T${idx + 1}</button>`;
               }).join('')}
             </div>
           </div>
@@ -2227,8 +2242,17 @@
 
       const activeStaff = DB.staff.find(s => s.id === DB.activeStaffId);
       const isClosed = activeStaff && activeStaff.status === 'Handed Over';
-      document.getElementById('btn-print-pending-bill').disabled = isClosed || uiState.cart.length === 0;
-      document.getElementById('btn-print-kot').disabled = isClosed || uiState.cart.length === 0;
+      const occupiedSet = getOccupiedTablesSet();
+      const dineInBlocked = uiState.diningMode === 'Dine-In' && (occupiedSet.size >= 14 || !uiState.diningRef || occupiedSet.has(uiState.diningRef));
+
+      const printBtn = document.getElementById('btn-print-pending-bill');
+      printBtn.disabled = isClosed || uiState.cart.length === 0 || dineInBlocked;
+      if (uiState.diningMode === 'Dine-In' && occupiedSet.size >= 14) {
+        printBtn.innerHTML = `<i data-lucide="ban" class="w-4 h-4"></i><span>All 14 Tables Full</span>`;
+      } else {
+        printBtn.innerHTML = `<i data-lucide="printer" class="w-4 h-4"></i><span>1. Print Bill [F8]</span>`;
+      }
+      document.getElementById('btn-print-kot').disabled = isClosed || uiState.cart.length === 0 || dineInBlocked;
 
       renderDiningSubSelector();
       renderPendingBillsQueue();
@@ -2432,11 +2456,24 @@
       }
       if (uiState.cart.length === 0) return;
 
+      const ref = getCurrentDiningReference();
+      if (uiState.diningMode === 'Dine-In') {
+        const occupiedSet = getOccupiedTablesSet();
+        if (occupiedSet.size >= 14) {
+          showToast('All Tables Full', 'All 14 tables are waiting for settlement. Settle a table or switch to Parcel.', 'error');
+          return;
+        }
+        if (!ref || occupiedSet.has(ref)) {
+          showToast('Table Occupied', `${ref || 'Selected table'} already has an unsettled bill. Pick a free table.`, 'error');
+          renderDiningSubSelector();
+          return;
+        }
+      }
+
       const totals = calculateOrderTotals();
       const timeStr = getCurrentTimeAMPM(false);
       const todayIso = getLocalISODate(0);
       const billId = `SKM-${DB.billCounter++}`;
-      const ref = getCurrentDiningReference();
 
       const pendingObj = {
         id: billId,
@@ -2465,6 +2502,10 @@
 
       if (uiState.diningMode === 'Parcel') {
         DB.parcelCounter += 1;
+      } else if (uiState.diningMode === 'Dine-In') {
+        // Automatically advance active table selection to the next available free table
+        const nextFree = getFirstFreeTable(getOccupiedTablesSet());
+        uiState.diningRef = nextFree || '';
       }
 
       saveToStorage();
@@ -2478,7 +2519,10 @@
 
       refreshAll();
       printReceiptDirectly(pendingObj, false);
-      showToast('Bill Printed & Parked', `${billId} (${formatINR(pendingObj.total)}) sent to printer & parked in Awaiting Payment.`, 'success');
+      const nextMsg = uiState.diningMode === 'Dine-In'
+        ? (uiState.diningRef ? ` Next active table: ${uiState.diningRef}.` : ' All 14 tables are now full!')
+        : '';
+      showToast('Bill Printed & Parked', `${billId} (${ref} • ${formatINR(pendingObj.total)}) parked.${nextMsg}`, 'success');
     }
 
     window.reprintPendingBill = function(pendingId) {
