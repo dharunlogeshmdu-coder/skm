@@ -1278,13 +1278,32 @@
 
       <form id="printer-setup-form" class="p-5 space-y-4 text-xs sm:text-sm">
         <div>
-          <label for="default-printer-select" class="block text-xs font-bold text-slate-700 mb-1">Select Default Counter Printer</label>
-          <select id="default-printer-select" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:border-amber-500">
-            <option value="Thermal POS Counter Printer">Thermal POS Counter Printer (USB / Bluetooth)</option>
-            <option value="Kitchen & Tiffin Thermal Printer">Kitchen & Tiffin Thermal Printer</option>
-            <option value="Front Desk Laser / Inkjet Printer">Front Desk Laser / Inkjet Printer</option>
+          <label for="default-printer-select" class="block text-xs font-bold text-slate-700 mb-1">Select Counter Printer Model or Custom Name</label>
+          <select id="default-printer-select" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:border-amber-500">
+            <option value="Epson TM-T82 / TM-T88 Thermal">Epson TM-T82 / TM-T88 Thermal</option>
+            <option value="TVS RP-3200 / RP-3160 Thermal">TVS RP-3200 / RP-3160 Thermal</option>
+            <option value="Rugtek RP326 / RP80 Thermal">Rugtek RP326 / RP80 Thermal</option>
+            <option value="Retsol RTP-80 / RTP-82 Thermal">Retsol RTP-80 / RTP-82 Thermal</option>
+            <option value="Bixolon / Citizen 80mm POS">Bixolon / Citizen 80mm POS</option>
+            <option value="58mm Bluetooth / USB Mini Printer">58mm Bluetooth / USB Mini Printer</option>
+            <option value="HP / Canon / Brother A4 Office Printer">HP / Canon / Brother A4 Office Printer</option>
             <option value="System Default Printer">System Default Printer</option>
+            <option value="__CUSTOM__">+ Enter Exact Windows / Mac Printer Name...</option>
           </select>
+          <div id="custom-printer-name-box" class="hidden mt-2">
+            <input id="custom-printer-name-input" type="text" placeholder="Type exact printer name (e.g. EPSON TM-T82X Receipt)" class="w-full px-3 py-2 bg-amber-50/70 border border-amber-300 rounded-xl text-xs font-bold text-slate-900 focus:outline-none focus:border-amber-500" />
+          </div>
+        </div>
+
+        <!-- Direct USB Thermal Printer Detection (WebUSB) -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-[11px] font-bold text-slate-800">USB Thermal Printer Direct Link</div>
+            <div id="usb-printer-status" class="text-[10px] text-slate-500 truncate">Browser privacy blocks auto-reading OS printer names</div>
+          </div>
+          <button id="btn-detect-usb-printer" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-[11px] font-bold shrink-0 cursor-pointer">
+            Detect USB Printer
+          </button>
         </div>
 
         <div>
@@ -1306,7 +1325,7 @@
         </div>
 
         <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-3 text-[11px] text-amber-950 leading-relaxed">
-          <strong>Tip:</strong> When you click <strong>Save as Default</strong>, all direct prints (<kbd class="px-1 py-0.5 bg-white border border-amber-300 rounded font-bold">1. Print Bill</kbd>, <kbd class="px-1 py-0.5 bg-white border border-amber-300 rounded font-bold">Settle</kbd>, and <kbd class="px-1 py-0.5 bg-white border border-amber-300 rounded font-bold">Z-Report</kbd>) will automatically use this paper size.
+          <strong>Why OS printers aren't auto-listed:</strong> Web browsers hide your Windows/Mac installed printer list for security. Select your printer in the Chrome/Edge print dialog once (and set it as your Windows Default Printer) so every bill prints automatically in your chosen paper size.
         </div>
 
         <div class="pt-1 flex items-center justify-between gap-2">
@@ -1989,7 +2008,7 @@
       applyGst: true,
       paymentMode: 'Cash',
       paperSize: savedPrinterSettings.paperSize || '80mm', // '80mm' | '58mm' | 'a4'
-      defaultPrinterName: savedPrinterSettings.printerName || 'Thermal POS Counter Printer',
+      defaultPrinterName: savedPrinterSettings.printerName || 'Epson TM-T82 / TM-T88 Thermal',
       pendingSetupPaperSize: savedPrinterSettings.paperSize || '80mm',
       collectionDateFilter: TODAY_ISO, // 'YYYY-MM-DD' or '' for all
       auditMonthFilter: CURRENT_MONTH_ISO, // 'YYYY-MM' or 'All'
@@ -4171,6 +4190,10 @@
 
       // One-Time Default Printer & Paper Size Setup Modal
       const printerModal = document.getElementById('printer-setup-modal');
+      const printerSelectEl = document.getElementById('default-printer-select');
+      const customPrinterBox = document.getElementById('custom-printer-name-box');
+      const customPrinterInput = document.getElementById('custom-printer-name-input');
+
       const syncSetupPaperButtons = (selectedSize) => {
         uiState.pendingSetupPaperSize = selectedSize;
         document.querySelectorAll('.setup-paper-btn').forEach(btn => {
@@ -4182,8 +4205,48 @@
         });
       };
 
+      printerSelectEl.addEventListener('change', () => {
+        if (printerSelectEl.value === '__CUSTOM__') {
+          customPrinterBox.classList.remove('hidden');
+          customPrinterInput.focus();
+        } else {
+          customPrinterBox.classList.add('hidden');
+        }
+      });
+
+      document.getElementById('btn-detect-usb-printer').addEventListener('click', async () => {
+        const statusEl = document.getElementById('usb-printer-status');
+        if (!navigator.usb) {
+          statusEl.textContent = 'WebUSB not supported in this browser; pick model above.';
+          showToast('Browser Restriction', 'Use Chrome/Edge to detect USB printers or enter your printer name manually.', 'warning');
+          return;
+        }
+        try {
+          const device = await navigator.usb.requestDevice({ filters: [] });
+          const detectedName = device.productName || `USB Printer (${device.manufacturerName || 'POS'})`;
+          const opt = document.createElement('option');
+          opt.value = detectedName;
+          opt.textContent = `${detectedName} (Connected USB)`;
+          printerSelectEl.insertBefore(opt, printerSelectEl.firstChild);
+          printerSelectEl.value = detectedName;
+          customPrinterBox.classList.add('hidden');
+          statusEl.textContent = `Connected: ${detectedName}`;
+          showToast('USB Printer Detected', `Selected "${detectedName}". Click Save as Default.`, 'success');
+        } catch (err) {
+          statusEl.textContent = 'No USB printer selected (browser security requires user selection).';
+        }
+      });
+
       document.getElementById('btn-printer-setup').addEventListener('click', () => {
-        document.getElementById('default-printer-select').value = uiState.defaultPrinterName;
+        const optionExists = Array.from(printerSelectEl.options).some(o => o.value === uiState.defaultPrinterName);
+        if (optionExists) {
+          printerSelectEl.value = uiState.defaultPrinterName;
+          customPrinterBox.classList.add('hidden');
+        } else {
+          printerSelectEl.value = '__CUSTOM__';
+          customPrinterBox.classList.remove('hidden');
+          customPrinterInput.value = uiState.defaultPrinterName;
+        }
         syncSetupPaperButtons(uiState.paperSize);
         printerModal.classList.remove('hidden');
         lucide.createIcons();
@@ -4199,7 +4262,10 @@
 
       document.getElementById('printer-setup-form').addEventListener('submit', (e) => {
         e.preventDefault();
-        uiState.defaultPrinterName = document.getElementById('default-printer-select').value;
+        const chosen = printerSelectEl.value === '__CUSTOM__'
+          ? (customPrinterInput.value.trim() || 'Custom POS Printer')
+          : printerSelectEl.value;
+        uiState.defaultPrinterName = chosen;
         applyReceiptPaperSize(uiState.pendingSetupPaperSize);
         closePrinterModal();
         const label = uiState.paperSize === '58mm' ? '58mm Mini' : uiState.paperSize === 'a4' ? 'A4 Sheet' : '80mm Thermal';
@@ -4207,7 +4273,9 @@
       });
 
       document.getElementById('btn-test-default-printer').addEventListener('click', () => {
-        const chosenPrinter = document.getElementById('default-printer-select').value;
+        const chosenPrinter = printerSelectEl.value === '__CUSTOM__'
+          ? (customPrinterInput.value.trim() || 'Custom POS Printer')
+          : printerSelectEl.value;
         const chosenPaper = uiState.pendingSetupPaperSize;
         const testHtml = `
           <div style="text-align:center; border-bottom:1.5px dashed #000; padding-bottom:6px; margin-bottom:6px;">
