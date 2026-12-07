@@ -1,0 +1,20 @@
+{
+  "name": "SKM Bakery — Visual POS & Cashier Treasury",
+  "short_name": "SKM Bakery",
+  "description": "Bilingual English & Tamil (தமிழ்) Visual Photo POS Billing, Mobile Camera Item Upload, Cashier Treasury, and Stock In/Out Tally System for SKM Bakery, Ganguvarpatti.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0F172A",
+  "theme_color": "#0F172A",
+  "lang": "en-IN",
+  "categories": ["business", "finance", "food"],
+  "icons": [
+    {
+      "src": "./logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
