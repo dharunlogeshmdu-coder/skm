@@ -1,0 +1,109 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SKM Bakery App Icon & Logo with 4 Coconut Trees">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#451A03"/>
+      <stop offset="55%" stop-color="#1E1B18"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </radialGradient>
+    <radialGradient id="sunHalo" cx="50%" cy="46%" r="44%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.45"/>
+      <stop offset="70%" stop-color="#D97706" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="goldBorder" x1="24" y1="24" x2="488" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="35%" stop-color="#F59E0B"/>
+      <stop offset="70%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <linearGradient id="goldTitle" x1="256" y1="150" x2="256" y2="275" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFBEB"/>
+      <stop offset="50%" stop-color="#FCD34D"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="trunkGold" x1="0" y1="0" x2="0" y2="140" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="55%" stop-color="#B45309"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+    <linearGradient id="palmLeaf" x1="0" y1="0" x2="70" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6EE7B7"/>
+      <stop offset="55%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+  </defs>
+
+  <!-- App Icon Rounded Background -->
+  <rect x="12" y="12" width="488" height="488" rx="108" fill="url(#bgGlow)"/>
+  <circle cx="256" cy="245" r="210" fill="url(#sunHalo)"/>
+  <rect x="24" y="24" width="464" height="464" rx="96" stroke="url(#goldBorder)" stroke-width="10"/>
+  <rect x="40" y="40" width="432" height="432" rx="82" stroke="#FBBF24" stroke-opacity="0.25" stroke-width="2"/>
+
+  <!-- Ground Horizon Arc -->
+  <path d="M74 402 Q256 364 438 402" stroke="url(#goldBorder)" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Tree 1: Left Outer Coconut Tree -->
+  <g transform="translate(56, 212) scale(3.5)">
+    <path d="M9.5 48 Q5.5 32 9.5 14" stroke="url(#trunkGold)" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M7.5 40 L10.3 39.2 M6.9 33 L9.7 32.2 M7.2 26 L10 25.2 M8 19.5 L10.5 18.8" stroke="#FEF3C7" stroke-opacity="0.55" stroke-width="0.9"/>
+    <path d="M9.5 14 Q2.5 8 0 16" stroke="url(#palmLeaf)" stroke-width="2.1" stroke-linecap="round"/>
+    <path d="M9.5 14 Q3.5 3.5 1 8.5" stroke="#6EE7B7" stroke-width="1.9" stroke-linecap="round"/>
+    <path d="M9.5 14 Q10.5 3 16.5 6" stroke="#6EE7B7" stroke-width="1.9" stroke-linecap="round"/>
+    <path d="M9.5 14 Q16.5 8 19 16" stroke="url(#palmLeaf)" stroke-width="2.1" stroke-linecap="round"/>
+    <path d="M9.5 14 Q4 14.5 2 21.5" stroke="#059669" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M9.5 14 Q15 14.5 17 21.5" stroke="#059669" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="7.8" cy="16.2" r="1.7" fill="#F59E0B" stroke="#78350F" stroke-width="0.6"/>
+    <circle cx="11.2" cy="16.4" r="1.7" fill="#D97706" stroke="#78350F" stroke-width="0.6"/>
+  </g>
+
+  <!-- Tree 2: Left Inner Coconut Tree -->
+  <g transform="translate(116, 186) scale(3.9)">
+    <path d="M9.5 52 Q12.8 34 9.5 14" stroke="url(#trunkGold)" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M8.8 43 L11.7 42.2 M9.4 35.5 L12.3 34.7 M9.1 28 L12 27.2 M8.6 20.5 L11.2 19.8" stroke="#FEF3C7" stroke-opacity="0.6" stroke-width="0.95"/>
+    <path d="M9.5 14 Q2 8 -0.5 16.5" stroke="url(#palmLeaf)" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M9.5 14 Q3.5 3 1 8" stroke="#6EE7B7" stroke-width="2" stroke-linecap="round"/>
+    <path d="M9.5 14 Q10.5 2.5 17 5.5" stroke="#6EE7B7" stroke-width="2" stroke-linecap="round"/>
+    <path d="M9.5 14 Q17 8 19.5 16.5" stroke="url(#palmLeaf)" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M9.5 14 Q4 14.5 1.8 22" stroke="#059669" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M9.5 14 Q15 14.5 17.2 22" stroke="#059669" stroke-width="1.7" stroke-linecap="round"/>
+    <circle cx="7.8" cy="16.2" r="1.85" fill="#FBBF24" stroke="#78350F" stroke-width="0.6"/>
+    <circle cx="11.2" cy="16.4" r="1.85" fill="#D97706" stroke="#78350F" stroke-width="0.6"/>
+  </g>
+
+  <!-- Tree 3: Right Inner Coconut Tree -->
+  <g transform="translate(322, 186) scale(3.9)">
+    <path d="M9.5 52 Q6.2 34 9.5 14" stroke="url(#trunkGold)" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M7.3 43 L10.2 42.2 M6.7 35.5 L9.6 34.7 M7 28 L9.9 27.2 M7.8 20.5 L10.4 19.8" stroke="#FEF3C7" stroke-opacity="0.6" stroke-width="0.95"/>
+    <path d="M9.5 14 Q2 8 -0.5 16.5" stroke="url(#palmLeaf)" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M9.5 14 Q3.5 3 1 8" stroke="#6EE7B7" stroke-width="2" stroke-linecap="round"/>
+    <path d="M9.5 14 Q10.5 2.5 17 5.5" stroke="#6EE7B7" stroke-width="2" stroke-linecap="round"/>
+    <path d="M9.5 14 Q17 8 19.5 16.5" stroke="url(#palmLeaf)" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M9.5 14 Q4 14.5 1.8 22" stroke="#059669" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M9.5 14 Q15 14.5 17.2 22" stroke="#059669" stroke-width="1.7" stroke-linecap="round"/>
+    <circle cx="7.8" cy="16.2" r="1.85" fill="#FBBF24" stroke="#78350F" stroke-width="0.6"/>
+    <circle cx="11.2" cy="16.4" r="1.85" fill="#D97706" stroke="#78350F" stroke-width="0.6"/>
+  </g>
+
+  <!-- Tree 4: Right Outer Coconut Tree -->
+  <g transform="translate(389, 212) scale(3.5)">
+    <path d="M9.5 48 Q13.5 32 9.5 14" stroke="url(#trunkGold)" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M8.7 40 L11.5 39.2 M9.3 33 L12.1 32.2 M9 26 L11.8 25.2 M8.5 19.5 L11 18.8" stroke="#FEF3C7" stroke-opacity="0.55" stroke-width="0.9"/>
+    <path d="M9.5 14 Q2.5 8 0 16" stroke="url(#palmLeaf)" stroke-width="2.1" stroke-linecap="round"/>
+    <path d="M9.5 14 Q3.5 3.5 1 8.5" stroke="#6EE7B7" stroke-width="1.9" stroke-linecap="round"/>
+    <path d="M9.5 14 Q10.5 3 16.5 6" stroke="#6EE7B7" stroke-width="1.9" stroke-linecap="round"/>
+    <path d="M9.5 14 Q16.5 8 19 16" stroke="url(#palmLeaf)" stroke-width="2.1" stroke-linecap="round"/>
+    <path d="M9.5 14 Q4 14.5 2 21.5" stroke="#059669" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M9.5 14 Q15 14.5 17 21.5" stroke="#059669" stroke-width="1.6" stroke-linecap="round"/>
+    <circle cx="7.8" cy="16.2" r="1.7" fill="#F59E0B" stroke="#78350F" stroke-width="0.6"/>
+    <circle cx="11.2" cy="16.4" r="1.7" fill="#D97706" stroke="#78350F" stroke-width="0.6"/>
+  </g>
+
+  <!-- Center Royal SKM Emblem Shield -->
+  <rect x="136" y="76" width="240" height="126" rx="28" fill="#0F172A" fill-opacity="0.92" stroke="url(#goldBorder)" stroke-width="5"/>
+  <path d="M162 94 H350" stroke="#FBBF24" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="256" y="162" text-anchor="middle" fill="url(#goldTitle)" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="76" letter-spacing="6">SKM</text>
+
+  <!-- Bottom Ribbon: BAKERY -->
+  <rect x="146" y="408" width="220" height="46" rx="14" fill="#B45309" stroke="#FDE68A" stroke-width="2.5"/>
+  <text x="256" y="438" text-anchor="middle" fill="#FFFBEB" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="24" letter-spacing="6">BAKERY</text>
+</svg>
