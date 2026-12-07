@@ -1049,12 +1049,24 @@
 
       <!-- Individual Stock In / Out & Minus Tally Table -->
       <div class="bg-white border border-slate-200/90 rounded-2xl shadow-sm overflow-hidden">
-        <div class="px-5 py-3.5 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2">
+        <div class="px-5 py-3.5 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-2">
             <i data-lucide="packages" class="w-4 h-4 text-amber-400"></i>
             <h3 class="text-sm font-bold">Individual Bakery Item Stock Tally Table (Stock In − Stock Out = Net Balance)</h3>
           </div>
-          <span id="stock-table-summary-pill" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">0 Bakery Items</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="relative">
+              <i data-lucide="search" class="w-3.5 h-3.5 text-amber-300 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input id="stock-tally-table-search" type="text" placeholder="Search item name / தமிழ் / code..." class="pl-8 pr-7 py-1.5 rounded-xl bg-slate-800 border border-slate-600 focus:border-amber-400 text-xs font-semibold text-white placeholder:text-slate-400 focus:outline-none w-52 sm:w-64" />
+              <button id="btn-clear-stock-tally-search" type="button" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white cursor-pointer" title="Clear search">
+                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <select id="stock-tally-cat-filter" class="py-1.5 px-2.5 rounded-xl bg-slate-800 border border-slate-600 focus:border-amber-400 text-xs font-semibold text-amber-100 focus:outline-none cursor-pointer">
+              <option value="All">All Categories</option>
+            </select>
+            <span id="stock-table-summary-pill" class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30 tabular-nums">0 Bakery Items</span>
+          </div>
         </div>
 
         <div class="overflow-x-auto">
@@ -5769,13 +5781,35 @@
         }
       });
 
-      const q = (document.getElementById('stock-ledger-search')?.value || '').toLowerCase().trim();
+      const catSelEl = document.getElementById('stock-tally-cat-filter');
+      const curStockCat = catSelEl?.value || 'All';
+      if (catSelEl) {
+        const cats = Array.from(new Set(DB.menu.map(m => m.category).filter(Boolean)));
+        catSelEl.innerHTML = `<option value="All">All Categories</option>` +
+          cats.map(c => `<option value="${c}">${c}</option>`).join('');
+        catSelEl.value = cats.includes(curStockCat) ? curStockCat : 'All';
+      }
+
+      const topQ = (document.getElementById('stock-ledger-search')?.value || '').toLowerCase().trim();
+      const tableQ = (document.getElementById('stock-tally-table-search')?.value || '').toLowerCase().trim();
+      const q = tableQ || topQ;
+
+      const clearTableSearchBtn = document.getElementById('btn-clear-stock-tally-search');
+      if (clearTableSearchBtn) {
+        if (tableQ) clearTableSearchBtn.classList.remove('hidden');
+        else clearTableSearchBtn.classList.add('hidden');
+      }
+
+      const activeCat = catSelEl?.value || 'All';
       const filtered = DB.menu.filter(item => {
         const net = getItemNetStock(item);
+        const matchCat = activeCat === 'All' || item.category === activeCat;
+        if (!matchCat) return false;
         const matchSearch = !q ||
           item.name.toLowerCase().includes(q) ||
           (item.tamilName && item.tamilName.toLowerCase().includes(q)) ||
-          (item.code && item.code.toLowerCase().includes(q));
+          (item.code && item.code.toLowerCase().includes(q)) ||
+          (item.category && item.category.toLowerCase().includes(q));
         if (!matchSearch) return false;
         if (uiState.stockFilter === 'minus') return net < 0;
         if (uiState.stockFilter === 'low') return net >= 0 && net <= 5;
@@ -6773,7 +6807,31 @@
           renderStockLedgerTab();
         });
       });
-      document.getElementById('stock-ledger-search')?.addEventListener('input', renderStockLedgerTab);
+      const topStockSearchEl = document.getElementById('stock-ledger-search');
+      const tableStockSearchEl = document.getElementById('stock-tally-table-search');
+
+      topStockSearchEl?.addEventListener('input', (e) => {
+        if (tableStockSearchEl && tableStockSearchEl.value !== e.target.value) {
+          tableStockSearchEl.value = e.target.value;
+        }
+        renderStockLedgerTab();
+      });
+
+      tableStockSearchEl?.addEventListener('input', (e) => {
+        if (topStockSearchEl && topStockSearchEl.value !== e.target.value) {
+          topStockSearchEl.value = e.target.value;
+        }
+        renderStockLedgerTab();
+      });
+
+      document.getElementById('btn-clear-stock-tally-search')?.addEventListener('click', () => {
+        if (tableStockSearchEl) tableStockSearchEl.value = '';
+        if (topStockSearchEl) topStockSearchEl.value = '';
+        tableStockSearchEl?.focus();
+        renderStockLedgerTab();
+      });
+
+      document.getElementById('stock-tally-cat-filter')?.addEventListener('change', renderStockLedgerTab);
 
       // Tab 4: Manage Staff Form
       document.getElementById('btn-cancel-edit-staff').addEventListener('click', resetStaffForm);
