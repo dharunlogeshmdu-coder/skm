@@ -1,0 +1,19 @@
+{
+  "name": "SKM Bakery — POS & Cashier Treasury",
+  "short_name": "SKM Bakery",
+  "description": "Visual Photo POS Billing, Stock Tally & Cashier Treasury for SKM Bakery (Ganguvarpatti)",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0F172A",
+  "theme_color": "#0F172A",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
