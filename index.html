@@ -1,4 +1,4 @@
-=<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -446,6 +446,34 @@
       color: #000000 !important;
       backdrop-filter: none !important;
     }
+
+      /* Frosted Glass Spatial Sidebar Active & Collapsed States */
+      #main-site-header.header-collapsed {
+        display: none !important;
+      }
+
+      #main-site-header .nav-tab {
+        border-radius: 16px !important;
+        padding: 0.55rem 0.75rem !important;
+        color: rgba(241, 245, 249, 0.88) !important;
+        border: 1px solid transparent !important;
+      }
+
+      #main-site-header .nav-tab:hover {
+        background: rgba(255, 255, 255, 0.1) !important;
+        color: #ffffff !important;
+      }
+
+      #main-site-header .nav-tab.bg-amber-600 {
+        background: rgba(255, 255, 255, 0.16) !important;
+        color: #ffffff !important;
+        border: 1px solid rgba(255, 255, 255, 0.28) !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+      }
+
+      #main-site-header .nav-tab.bg-amber-600::before {
+        display: none !important;
+      }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-amber-100 selection:text-amber-900">
@@ -456,292 +484,234 @@
   <!-- ======================================================================= -->
   <!-- TOP NAVIGATION & ACTIVE SHIFT / CASHIER BAR (MANUAL HIDE BUTTON)        -->
   <!-- ======================================================================= -->
-  <header id="main-site-header" class="bg-[#0F172A] text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
-    <div class="max-w-[1640px] mx-auto px-4 sm:px-6 pt-3 pb-2.5 flex flex-col gap-2.5">
-      
-      <!-- Centered Enlarged SKM Bakery Brand Emblem & Shop Details -->
-      <div class="w-full flex flex-col sm:flex-row items-center justify-center text-center sm:text-left gap-3 sm:gap-4 pb-2 border-b border-slate-800/80">
-        <div class="px-3.5 py-1.5 rounded-2xl bg-gradient-to-br from-slate-900 via-[#1E140B] to-amber-950 flex items-center justify-center shadow-xl border-2 border-amber-400/70 shrink-0" title="SKM Bakery — Luxury 4 Coconut Trees Crest">
-          <svg width="212" height="62" viewBox="0 0 164 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="SKM Bakery Luxury Logo with 4 Coconut Trees">
-            <defs>
-              <radialGradient id="skmSunsetHalo" cx="50%" cy="48%" r="50%">
-                <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.42"/>
-                <stop offset="65%" stop-color="#D97706" stop-opacity="0.12"/>
-                <stop offset="100%" stop-color="#0F172A" stop-opacity="0"/>
-              </radialGradient>
-              <linearGradient id="skmGoldStroke" x1="0" y1="0" x2="164" y2="48" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FDE68A"/>
-                <stop offset="45%" stop-color="#F59E0B"/>
-                <stop offset="75%" stop-color="#FEF3C7"/>
-                <stop offset="100%" stop-color="#D97706"/>
-              </linearGradient>
-              <linearGradient id="skmTextGold" x1="82" y1="10" x2="82" y2="33" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FFFBEB"/>
-                <stop offset="50%" stop-color="#FCD34D"/>
-                <stop offset="100%" stop-color="#D97706"/>
-              </linearGradient>
-              <linearGradient id="skmTrunkGrad" x1="0" y1="12" x2="0" y2="40" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FBBF24"/>
-                <stop offset="55%" stop-color="#B45309"/>
-                <stop offset="100%" stop-color="#78350F"/>
-              </linearGradient>
-              <linearGradient id="skmFrondBright" x1="0" y1="4" x2="18" y2="20" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#6EE7B7"/>
-                <stop offset="55%" stop-color="#10B981"/>
-                <stop offset="100%" stop-color="#047857"/>
-              </linearGradient>
-            </defs>
-
-            <!-- Outer Ornamental Crest Frame & Sunset Glow -->
-            <rect x="1" y="1" width="162" height="46" rx="11" fill="url(#skmSunsetHalo)" stroke="url(#skmGoldStroke)" stroke-width="1.3"/>
-            <path d="M14 43.5 Q82 39.5 150 43.5" stroke="url(#skmGoldStroke)" stroke-width="1" stroke-opacity="0.7" stroke-linecap="round"/>
-
-            <!-- Left Outer Coconut Tree (Tree 1) -->
-            <g transform="translate(4, 6)">
-              <path d="M9.5 35 Q6.2 24 9.5 12" stroke="url(#skmTrunkGrad)" stroke-width="2.3" stroke-linecap="round"/>
-              <path d="M7.6 30 L10.1 29.3 M7.1 25 L9.6 24.3 M7.4 20 L9.9 19.3 M8.1 15.5 L10.3 15" stroke="#FEF3C7" stroke-opacity="0.45" stroke-width="0.8"/>
-              <path d="M9.5 12 Q3 7 0.5 14" stroke="url(#skmFrondBright)" stroke-width="1.8" stroke-linecap="round"/>
-              <path d="M9.5 12 Q4 3.5 1.5 7.5" stroke="#6EE7B7" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M9.5 12 Q10 3 15.5 5.5" stroke="#6EE7B7" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M9.5 12 Q15.5 7 18 14" stroke="url(#skmFrondBright)" stroke-width="1.8" stroke-linecap="round"/>
-              <path d="M9.5 12 Q4.5 12.5 2.5 18.5" stroke="#059669" stroke-width="1.4" stroke-linecap="round"/>
-              <path d="M9.5 12 Q14.5 12.5 16.5 18.5" stroke="#059669" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="8" cy="13.8" r="1.45" fill="#F59E0B" stroke="#78350F" stroke-width="0.5"/>
-              <circle cx="10.9" cy="13.9" r="1.45" fill="#D97706" stroke="#78350F" stroke-width="0.5"/>
-            </g>
-
-            <!-- Left Inner Coconut Tree (Tree 2) -->
-            <g transform="translate(24, 3)">
-              <path d="M9.5 38 Q12.2 25 9.5 12" stroke="url(#skmTrunkGrad)" stroke-width="2.6" stroke-linecap="round"/>
-              <path d="M8.8 32 L11.5 31.3 M9.3 26.5 L12 25.8 M9.1 21 L11.7 20.3 M8.6 16 L11 15.5" stroke="#FEF3C7" stroke-opacity="0.5" stroke-width="0.85"/>
-              <path d="M9.5 12 Q2.5 7 0 14.5" stroke="url(#skmFrondBright)" stroke-width="1.9" stroke-linecap="round"/>
-              <path d="M9.5 12 Q3.5 3 1.5 7" stroke="#6EE7B7" stroke-width="1.7" stroke-linecap="round"/>
-              <path d="M9.5 12 Q10 2.5 16 5" stroke="#6EE7B7" stroke-width="1.7" stroke-linecap="round"/>
-              <path d="M9.5 12 Q16.5 7 19 14.5" stroke="url(#skmFrondBright)" stroke-width="1.9" stroke-linecap="round"/>
-              <path d="M9.5 12 Q4.5 12.5 2 19" stroke="#059669" stroke-width="1.5" stroke-linecap="round"/>
-              <path d="M9.5 12 Q14.5 12.5 17 19" stroke="#059669" stroke-width="1.5" stroke-linecap="round"/>
-              <circle cx="8" cy="13.8" r="1.6" fill="#FBBF24" stroke="#78350F" stroke-width="0.5"/>
-              <circle cx="11" cy="13.9" r="1.6" fill="#D97706" stroke="#78350F" stroke-width="0.5"/>
-            </g>
-
-            <!-- Center Royal Gold Crest for SKM -->
-            <rect x="48" y="5" width="68" height="36" rx="8" fill="#0F172A" fill-opacity="0.82" stroke="url(#skmGoldStroke)" stroke-width="1.5"/>
-            <path d="M54 9.5 H110" stroke="#FBBF24" stroke-opacity="0.45" stroke-width="0.8"/>
-            <text x="82" y="27.5" text-anchor="middle" fill="url(#skmTextGold)" font-family="Playfair Display, Georgia, serif" font-weight="800" font-size="20" letter-spacing="1.8">SKM</text>
-            <rect x="59" y="30.5" width="46" height="8" rx="3" fill="#B45309" fill-opacity="0.75"/>
-            <text x="82" y="36.5" text-anchor="middle" fill="#FEF3C7" font-family="Inter, sans-serif" font-weight="800" font-size="6.2" letter-spacing="1.6">BAKERY</text>
-
-            <!-- Right Inner Coconut Tree (Tree 3) -->
-            <g transform="translate(120, 3)">
-              <path d="M9.5 38 Q6.8 25 9.5 12" stroke="url(#skmTrunkGrad)" stroke-width="2.6" stroke-linecap="round"/>
-              <path d="M7.5 32 L10.2 31.3 M7 26.5 L9.7 25.8 M7.3 21 L9.9 20.3 M8 16 L10.4 15.5" stroke="#FEF3C7" stroke-opacity="0.5" stroke-width="0.85"/>
-              <path d="M9.5 12 Q2.5 7 0 14.5" stroke="url(#skmFrondBright)" stroke-width="1.9" stroke-linecap="round"/>
-              <path d="M9.5 12 Q3.5 3 1.5 7" stroke="#6EE7B7" stroke-width="1.7" stroke-linecap="round"/>
-              <path d="M9.5 12 Q10 2.5 16 5" stroke="#6EE7B7" stroke-width="1.7" stroke-linecap="round"/>
-              <path d="M9.5 12 Q16.5 7 19 14.5" stroke="url(#skmFrondBright)" stroke-width="1.9" stroke-linecap="round"/>
-              <path d="M9.5 12 Q4.5 12.5 2 19" stroke="#059669" stroke-width="1.5" stroke-linecap="round"/>
-              <path d="M9.5 12 Q14.5 12.5 17 19" stroke="#059669" stroke-width="1.5" stroke-linecap="round"/>
-              <circle cx="8" cy="13.8" r="1.6" fill="#FBBF24" stroke="#78350F" stroke-width="0.5"/>
-              <circle cx="11" cy="13.9" r="1.6" fill="#D97706" stroke="#78350F" stroke-width="0.5"/>
-            </g>
-
-            <!-- Right Outer Coconut Tree (Tree 4) -->
-            <g transform="translate(141, 6)">
-              <path d="M9.5 35 Q12.8 24 9.5 12" stroke="url(#skmTrunkGrad)" stroke-width="2.3" stroke-linecap="round"/>
-              <path d="M8.9 30 L11.4 29.3 M9.4 25 L11.9 24.3 M9.1 20 L11.6 19.3 M8.7 15.5 L10.9 15" stroke="#FEF3C7" stroke-opacity="0.45" stroke-width="0.8"/>
-              <path d="M9.5 12 Q3 7 0.5 14" stroke="url(#skmFrondBright)" stroke-width="1.8" stroke-linecap="round"/>
-              <path d="M9.5 12 Q4 3.5 1.5 7.5" stroke="#6EE7B7" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M9.5 12 Q10 3 15.5 5.5" stroke="#6EE7B7" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M9.5 12 Q15.5 7 18 14" stroke="url(#skmFrondBright)" stroke-width="1.8" stroke-linecap="round"/>
-              <path d="M9.5 12 Q4.5 12.5 2.5 18.5" stroke="#059669" stroke-width="1.4" stroke-linecap="round"/>
-              <path d="M9.5 12 Q14.5 12.5 16.5 18.5" stroke="#059669" stroke-width="1.4" stroke-linecap="round"/>
-              <circle cx="8" cy="13.8" r="1.45" fill="#F59E0B" stroke="#78350F" stroke-width="0.5"/>
-              <circle cx="10.9" cy="13.9" r="1.45" fill="#D97706" stroke="#78350F" stroke-width="0.5"/>
-            </g>
-          </svg>
-        </div>
-        <div class="flex flex-col items-center sm:items-start">
-          <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
-            <h1 id="brand-main-title" class="font-serif text-xl sm:text-2xl font-extrabold tracking-wider text-amber-50">SKM BAKERY</h1>
-            <span id="brand-sub-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] font-extrabold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/40">
-              POS & Cashier Treasury
-            </span>
-          </div>
-          <p class="text-xs sm:text-[13px] text-slate-300 flex flex-wrap items-center justify-center sm:justify-start gap-2 mt-0.5">
-            <span id="brand-address-short" class="font-semibold text-amber-200/90">Kodaikanal Main Rd, Ganguvarpatti 625203</span>
-            <span class="text-slate-500">•</span>
-            <span id="live-clock" class="tabular-nums text-slate-200 font-bold"></span>
-          </p>
-        </div>
-      </div>
-
-      <!-- Language Switcher, Active Cashier Switcher & Data Tools -->
-      <div class="w-full flex flex-wrap items-center justify-center sm:justify-between gap-2 sm:gap-2.5">
-
-        <!-- Bilingual English / Tamil (தமிழ்) Switcher -->
-        <div class="bg-slate-800 border border-amber-400/50 rounded-xl p-0.5 flex items-center shadow-inner" role="group" aria-label="Language Switcher">
-          <button type="button" id="btn-lang-en" onclick="setAppLanguage('en')" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer bg-amber-500 text-slate-950">
-            EN
-          </button>
-          <button type="button" id="btn-lang-ta" onclick="setAppLanguage('ta')" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer text-amber-200 hover:text-white">
-            தமிழ்
-          </button>
-        </div>
-
-        <!-- Active Cashier Selector -->
-        <div class="bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-1 flex items-center gap-2">
-          <div id="active-staff-avatar" class="w-6 h-6 rounded-full bg-amber-600 text-white text-[11px] font-bold flex items-center justify-center shrink-0">
-            KR
-          </div>
-          <div class="flex flex-col">
-            <label for="active-staff-select" id="lbl-active-cashier" class="text-[9px] uppercase tracking-wider text-slate-400 font-semibold">Active Cashier / Staff</label>
-            <select id="active-staff-select" class="bg-transparent text-xs font-semibold text-white focus:outline-none cursor-pointer pr-1">
-              <!-- Populated dynamically from employees -->
-            </select>
-          </div>
-        </div>
-
-        <!-- Backup JSON -->
-        <button id="btn-export-json" title="Backup All POS Data to JSON" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold px-3 py-2 rounded-xl transition flex items-center gap-1.5 cursor-pointer">
-          <i data-lucide="download" class="w-3.5 h-3.5 text-amber-400"></i>
-          <span id="lbl-backup-json" class="hidden xl:inline">Backup JSON</span>
-        </button>
-
-        <!-- One-Time Default Printer & Paper Size Setup Button -->
-        <button id="btn-printer-setup" type="button" title="Configure Default Printer & Paper Size" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-semibold px-3 py-2 rounded-xl transition flex items-center gap-1.5 cursor-pointer">
-          <i data-lucide="printer" class="w-3.5 h-3.5 text-emerald-400"></i>
-          <span id="nav-printer-badge-label" class="hidden sm:inline">80mm Thermal</span>
-        </button>
-
-        <!-- Admin Owner Login / Logout & Reset Password Button -->
-        <div class="inline-flex items-center gap-1.5">
-          <button id="btn-admin-auth" type="button" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 text-xs font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 cursor-pointer">
-            <i id="admin-auth-icon" data-lucide="shield-alert" class="w-3.5 h-3.5 text-amber-400"></i>
-            <span id="admin-auth-label">Admin Login</span>
-          </button>
-          <button id="btn-header-reset-admin-pass" type="button" title="Reset Admin Password" class="hidden bg-slate-800 hover:bg-slate-700 border border-amber-500/50 text-amber-300 text-xs font-bold px-2.5 py-2 rounded-xl transition flex items-center gap-1 cursor-pointer">
-            <i data-lucide="key-round" class="w-3.5 h-3.5 text-amber-400"></i>
-            <span class="hidden md:inline">Reset Pass</span>
-          </button>
-        </div>
-
-        <!-- End Shift & Handover CTA -->
-        <button id="btn-open-reconcile" class="bg-amber-600 hover:bg-amber-500 active:bg-amber-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-sm transition flex items-center gap-2 cursor-pointer">
-          <i data-lucide="vault" class="w-4 h-4"></i>
-          <span id="lbl-close-counter">Close Counter & Count Cash</span>
-        </button>
-
-      </div>
-    </div>
-
-    <!-- 5 Navigation Tabs & Live Active Cashier Collection Ticker -->
-    <div class="bg-slate-900/95 border-t border-slate-800/80">
-      <div class="max-w-[1640px] mx-auto px-4 sm:px-6 flex items-center justify-between overflow-x-auto gap-4">
-        <nav class="flex items-center space-x-1 sm:space-x-1.5 py-1" aria-label="Main Navigation">
-          <!-- Compact Tab-Size SKM 4-Coconut-Trees Emblem inside Navigation Bar -->
-          <div class="shrink-0 mr-1 flex items-center justify-center rounded-lg border border-amber-400/60 bg-slate-950 p-0.5 shadow-xs" title="SKM Bakery">
-            <svg width="28" height="28" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <defs>
-                <linearGradient id="tabCrestGrad" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#FDE68A"/>
-                  <stop offset="50%" stop-color="#F59E0B"/>
-                  <stop offset="100%" stop-color="#B45309"/>
-                </linearGradient>
-              </defs>
-              <rect width="128" height="128" rx="28" fill="#0F172A"/>
-              <rect x="5" y="5" width="118" height="118" rx="24" fill="none" stroke="url(#tabCrestGrad)" stroke-width="6"/>
-              <g transform="translate(7,52)">
-                <path d="M9 36 Q6 24 9 12" stroke="#FBBF24" stroke-width="3.6" stroke-linecap="round"/>
-                <path d="M9 12 Q2 7 0 14 M9 12 Q4 3 1 7 M9 12 Q10 3 16 6 M9 12 Q16 7 18 14" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
-                <circle cx="8" cy="14" r="2.2" fill="#F59E0B"/>
-              </g>
-              <g transform="translate(24,48)">
-                <path d="M9 40 Q12 25 9 12" stroke="#FBBF24" stroke-width="3.8" stroke-linecap="round"/>
-                <path d="M9 12 Q2 7 0 14 M9 12 Q4 3 1 7 M9 12 Q10 3 16 6 M9 12 Q16 7 18 14" stroke="#34D399" stroke-width="3" stroke-linecap="round"/>
-                <circle cx="8" cy="14" r="2.3" fill="#FBBF24"/>
-              </g>
-              <g transform="translate(86,48)">
-                <path d="M9 40 Q6 25 9 12" stroke="#FBBF24" stroke-width="3.8" stroke-linecap="round"/>
-                <path d="M9 12 Q2 7 0 14 M9 12 Q4 3 1 7 M9 12 Q10 3 16 6 M9 12 Q16 7 18 14" stroke="#34D399" stroke-width="3" stroke-linecap="round"/>
-                <circle cx="10" cy="14" r="2.3" fill="#FBBF24"/>
-              </g>
-              <g transform="translate(103,52)">
-                <path d="M9 36 Q12 24 9 12" stroke="#FBBF24" stroke-width="3.6" stroke-linecap="round"/>
-                <path d="M9 12 Q2 7 0 14 M9 12 Q4 3 1 7 M9 12 Q10 3 16 6 M9 12 Q16 7 18 14" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
-                <circle cx="10" cy="14" r="2.2" fill="#F59E0B"/>
-              </g>
-              <rect x="20" y="14" width="88" height="38" rx="10" fill="#1E293B" stroke="url(#tabCrestGrad)" stroke-width="4"/>
-              <text x="64" y="41" text-anchor="middle" fill="#FDE68A" font-family="Georgia,serif" font-weight="900" font-size="27" letter-spacing="1.5">SKM</text>
-              <rect x="32" y="92" width="64" height="18" rx="6" fill="#B45309"/>
-              <text x="64" y="105" text-anchor="middle" fill="#FEF3C7" font-family="Arial,sans-serif" font-weight="900" font-size="10.5" letter-spacing="1.8">BAKERY</text>
-            </svg>
-          </div>
-          <button data-tab="pos" class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap bg-amber-600 text-white shadow-sm cursor-pointer">
-            <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
-            <span id="tab-lbl-pos">1. Photo POS Billing</span>
-          </button>
-          <button data-tab="collections" class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer">
-            <i data-lucide="indian-rupee" class="w-3.5 h-3.5"></i>
-            <span id="tab-lbl-collections">2. Cashier Collection & Handover</span>
-          </button>
-          <button data-tab="menu" class="nav-tab admin-only-tab hidden flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer">
-            <i data-lucide="camera" class="w-3.5 h-3.5"></i>
-            <span id="tab-lbl-menu">3. Bakery Menu & Photo</span>
-            <span id="badge-menu-count" class="px-1.5 py-0.5 text-[10px] rounded-full bg-slate-700 text-amber-300 tabular-nums">0</span>
-          </button>
-          <button data-tab="stock" class="nav-tab admin-only-tab hidden flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer">
-            <i data-lucide="packages" class="w-3.5 h-3.5"></i>
-            <span id="tab-lbl-stock">4. Stock In/Out & Minus Tally</span>
-            <span id="badge-minus-stock-count" class="hidden px-1.5 py-0.5 text-[10px] rounded-full bg-rose-600 text-white font-extrabold tabular-nums">0 Minus</span>
-          </button>
-          <button data-tab="staff" class="nav-tab admin-only-tab hidden flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer">
-            <i data-lucide="users" class="w-3.5 h-3.5"></i>
-            <span id="tab-lbl-staff">5. Manage Cashiers & Staff</span>
-            <span id="badge-staff-count" class="px-1.5 py-0.5 text-[10px] rounded-full bg-slate-700 text-amber-300 tabular-nums">0</span>
-          </button>
-          <button data-tab="audit" class="nav-tab admin-only-tab hidden flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer">
-            <i data-lucide="receipt" class="w-3.5 h-3.5"></i>
-            <span id="tab-lbl-audit">6. Bill History & Monthly Records</span>
-            <span id="badge-tx-count" class="px-1.5 py-0.5 text-[10px] rounded-full bg-slate-700 text-slate-200 tabular-nums">0</span>
-          </button>
-        </nav>
-
-        <!-- Real-time Active Cashier Shift Collection & Manual Hide Header Button -->
-        <div class="flex items-center gap-2 text-xs py-1 shrink-0">
-          <div class="hidden lg:flex items-center gap-2">
-            <span id="nav-active-staff-label" class="text-slate-400">Cashier Today Total:</span>
-            <span id="nav-active-staff-total" class="font-bold text-emerald-400 tabular-nums text-xs bg-emerald-950/70 border border-emerald-800/70 px-2.5 py-0.5 rounded-md">
-              ₹0.00
-            </span>
-          </div>
-          <button type="button" onclick="toggleSiteHeader()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 text-xs font-extrabold flex items-center gap-1 cursor-pointer transition" title="Hide Top Logo & Menu Bar">
-            <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
-            <span>Hide Header</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- Floating Show Header Button (Visible only when Top Header is manually hidden) -->
-  <button id="btn-show-header-floating" type="button" onclick="toggleSiteHeader()" class="hidden fixed top-2 right-4 z-40 px-3 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-amber-300 border-2 border-amber-400/70 shadow-lg text-xs font-extrabold flex items-center gap-1.5 cursor-pointer transition no-print" title="Show SKM Logo & Menu Bar">
-    <svg width="20" height="20" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect width="128" height="128" rx="28" fill="#0F172A"/>
-      <rect x="6" y="6" width="116" height="116" rx="24" fill="none" stroke="#F59E0B" stroke-width="8"/>
-      <rect x="20" y="15" width="88" height="38" rx="10" fill="#1E293B" stroke="#FBBF24" stroke-width="5"/>
-      <text x="64" y="42" text-anchor="middle" fill="#FDE68A" font-family="Georgia,serif" font-weight="900" font-size="27">SKM</text>
-      <path d="M16 88 Q13 76 16 64 M33 88 Q36 73 33 60 M95 88 Q92 73 95 60 M112 88 Q115 76 112 64" stroke="#FBBF24" stroke-width="4" stroke-linecap="round"/>
-      <path d="M10 64 Q16 58 22 64 M26 60 Q33 54 40 60 M88 60 Q95 54 102 60 M106 64 Q112 58 118 64" stroke="#10B981" stroke-width="4" stroke-linecap="round"/>
-      <rect x="32" y="92" width="64" height="18" rx="6" fill="#B45309"/>
-    </svg>
-    <span>Show SKM Menu</span>
-    <i data-lucide="chevron-down" class="w-4 h-4"></i>
+  <!-- ======================================================================= -->
+  <!-- MOBILE / COMPACT FLOATING SIDEBAR OPEN BUTTON                           -->
+  <!-- ======================================================================= -->
+  <button id="btn-mobile-sidebar-open" type="button" onclick="toggleGlassSidebar(true)" class="fixed top-3 left-3 z-40 lg:hidden px-3 py-2 rounded-2xl bg-slate-900/85 backdrop-blur-xl border border-white/20 text-white shadow-xl flex items-center gap-2 cursor-pointer no-print" title="Open Menu">
+    <i data-lucide="panel-left-open" class="w-4 h-4 text-lime-400"></i>
+    <span class="text-xs font-extrabold tracking-wide">SKM Menu</span>
   </button>
+
+  <!-- Floating Re-open Button when Desktop Sidebar is Collapsed -->
+  <button id="btn-show-header-floating" type="button" onclick="toggleGlassSidebar(true)" class="hidden fixed top-3 left-3 z-40 px-3.5 py-2 rounded-full bg-slate-900/85 hover:bg-slate-800 backdrop-blur-xl text-lime-300 border border-white/20 shadow-xl text-xs font-extrabold flex items-center gap-2 cursor-pointer transition no-print" title="Expand SKM Sidebar">
+    <span class="w-5 h-5 rounded-full bg-lime-400 text-slate-950 flex items-center justify-center font-black text-[10px]">⚡</span>
+    <span>SKM Menu</span>
+    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+  </button>
+
+  <!-- Mobile Backdrop Overlay -->
+  <div id="sidebar-mobile-backdrop" onclick="toggleGlassSidebar(false)" class="hidden fixed inset-0 z-30 bg-black/60 backdrop-blur-xs lg:hidden no-print"></div>
+
+  <!-- ======================================================================= -->
+  <!-- FROSTED GLASS SPATIAL SIDEBAR (CLEVR AI STYLE FOR SKM BAKERY)           -->
+  <!-- ======================================================================= -->
+  <div id="spatial-app-shell" class="min-h-screen flex flex-col lg:flex-row max-w-[1720px] mx-auto px-2.5 sm:px-4 py-2.5 gap-3.5">
+    <aside id="main-site-header" class="fixed lg:sticky top-2.5 left-2.5 z-40 h-[calc(100vh-20px)] w-[272px] shrink-0 rounded-[28px] border border-white/20 shadow-[0_28px_70px_rgba(0,0,0,0.72),inset_0_1px_0_rgba(255,255,255,0.22)] flex flex-col justify-between overflow-hidden transition-all duration-300 -translate-x-[115%] lg:translate-x-0 no-print" style="background: radial-gradient(circle at 65% 58%, rgba(163, 230, 53, 0.26) 0%, rgba(132, 204, 22, 0.08) 32%, rgba(22, 26, 36, 0.78) 72%); backdrop-filter: blur(34px) saturate(165%); -webkit-backdrop-filter: blur(34px) saturate(165%);">
+      
+      <!-- Top Brand Header + Collapse Circular Pill + Search Bar -->
+      <div class="p-4 pb-2 space-y-3 shrink-0">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <!-- Lime Circle Emblem matching reference -->
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-lime-300 via-lime-400 to-emerald-500 text-slate-950 flex items-center justify-center shadow-[0_0_20px_rgba(163,230,53,0.45)] shrink-0 border border-white/40" title="SKM Bakery — 4 Coconut Trees">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <h1 id="brand-main-title" class="text-sm font-extrabold tracking-tight text-white truncate">SKM Bakery</h1>
+              </div>
+              <p id="brand-sub-badge" class="text-[11px] text-slate-300/80 font-medium truncate">POS &amp; Cashier Workspace</p>
+            </div>
+          </div>
+
+          <!-- Circular Collapse Button (<) matching reference -->
+          <button type="button" onclick="toggleSiteHeader()" class="w-7 h-7 rounded-full bg-white text-slate-900 hover:bg-lime-300 flex items-center justify-center shadow-md transition cursor-pointer shrink-0" title="Collapse Sidebar">
+            <i data-lucide="chevron-left" class="w-4 h-4 stroke-[2.5]"></i>
+          </button>
+        </div>
+
+        <!-- Frosted Search Tools / Quick Jump Input with ⌘K badge -->
+        <div class="relative">
+          <i data-lucide="search" class="w-3.5 h-3.5 text-slate-300/80 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="sidebar-menu-search" type="text" placeholder="Search tools &amp; tabs..." oninput="filterSidebarMenuItems(this.value)" class="w-full pl-8 pr-11 py-2 rounded-xl bg-white/10 hover:bg-white/15 focus:bg-white/15 border border-white/15 focus:border-lime-400/70 text-xs font-medium text-white placeholder:text-slate-300/70 focus:outline-none transition" />
+          <span class="absolute right-2 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded-md bg-white/15 border border-white/15 text-[10px] font-bold text-slate-200 pointer-events-none">⌘K</span>
+        </div>
+      </div>
+
+      <!-- Scrollable Sidebar Navigation Sections (MAIN & WORKSPACE) -->
+      <div class="flex-1 overflow-y-auto px-3.5 py-1 space-y-4">
+        
+        <!-- SECTION: MAIN -->
+        <div class="space-y-1">
+          <div class="px-2.5 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-300/65 mb-1.5">MAIN</div>
+
+          <!-- 1. Photo POS Billing (Dashboard style) -->
+          <button type="button" data-tab="pos" data-search-keys="pos billing photo dashboard counter" class="nav-tab sidebar-nav-item w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-2xl text-xs font-semibold transition cursor-pointer bg-white/15 text-white border border-white/25 shadow-sm">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <i data-lucide="layout-grid" class="w-4 h-4 shrink-0"></i>
+              <span id="tab-lbl-pos" class="truncate">Photo POS Billing</span>
+            </span>
+          </button>
+
+          <!-- 2. Cashier Collection & Handover (Activity + Counter Badge) -->
+          <button type="button" data-tab="collections" data-search-keys="cashier collection handover activity cash" class="nav-tab sidebar-nav-item w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-2xl text-xs font-semibold transition cursor-pointer text-slate-200/90 hover:bg-white/10 hover:text-white">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <i data-lucide="indian-rupee" class="w-4 h-4 shrink-0"></i>
+              <span id="tab-lbl-collections" class="truncate">Cashier Collection</span>
+            </span>
+            <span id="sidebar-today-bills-pill" class="px-2 py-0.5 rounded-full bg-white/15 text-slate-100 text-[10px] font-extrabold tabular-nums">Live</span>
+          </button>
+
+          <!-- 3. Bakery Menu & Photo (Admin Only) -->
+          <button type="button" data-tab="menu" data-search-keys="bakery menu photo items price rate" class="nav-tab admin-only-tab sidebar-nav-item hidden w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-2xl text-xs font-semibold transition cursor-pointer text-slate-200/90 hover:bg-white/10 hover:text-white">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i>
+              <span id="tab-lbl-menu" class="truncate">Bakery Menu &amp; Photo</span>
+            </span>
+            <span id="badge-menu-count" class="px-2 py-0.5 rounded-full bg-white/15 text-slate-100 text-[10px] font-extrabold tabular-nums">0</span>
+          </button>
+
+          <!-- 4. Close Counter & Count Cash (Schedule style with Lime Dot) -->
+          <button type="button" id="btn-open-reconcile" data-search-keys="close counter count cash handover schedule z-report" class="sidebar-nav-item w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-2xl text-xs font-semibold transition cursor-pointer text-slate-200/90 hover:bg-white/10 hover:text-white">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <i data-lucide="vault" class="w-4 h-4 shrink-0"></i>
+              <span id="lbl-close-counter" class="truncate">Close Counter &amp; Cash</span>
+            </span>
+            <span class="w-2 h-2 rounded-full bg-lime-400 shadow-[0_0_8px_#a3e635] shrink-0"></span>
+          </button>
+        </div>
+
+        <!-- SECTION: WORKSPACE -->
+        <div class="space-y-1 pt-1 border-t border-white/10">
+          <div class="px-2.5 text-[10px] font-bold uppercase tracking-[0.12em] text-slate-300/65 mb-1.5">WORKSPACE</div>
+
+          <!-- Active Cashier Selector Card (Messages style with Lime Count Pill) -->
+          <div class="sidebar-nav-item px-3 py-2 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 transition" data-search-keys="cashier staff switch user">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="flex items-center gap-2 text-[11px] font-semibold text-slate-300">
+                <span id="active-staff-avatar" class="w-5 h-5 rounded-full bg-lime-400 text-slate-950 text-[10px] font-extrabold flex items-center justify-center shrink-0">KR</span>
+                <span id="lbl-active-cashier">Active Cashier</span>
+              </span>
+              <span id="nav-active-staff-total" class="px-2 py-0.5 rounded-full bg-lime-400 text-slate-950 text-[10px] font-black tabular-nums">₹0.00</span>
+            </div>
+            <select id="active-staff-select" class="w-full bg-slate-950/60 border border-white/15 rounded-xl px-2 py-1 text-xs font-bold text-white focus:outline-none cursor-pointer"></select>
+            <span id="nav-active-staff-label" class="hidden">Cashier Today Total:</span>
+          </div>
+
+          <!-- Expandable Admin Records Tree (Projects style with Colored Bullet Dots) -->
+          <div id="sidebar-workspace-tree-group" class="admin-only-tab hidden space-y-1">
+            <button type="button" onclick="toggleSidebarSubtree()" class="w-full flex items-center justify-between px-3 py-2 rounded-2xl text-xs font-semibold text-slate-200/90 hover:bg-white/10 hover:text-white transition cursor-pointer">
+              <span class="flex items-center gap-2.5">
+                <i data-lucide="layers" class="w-4 h-4 shrink-0"></i>
+                <span>Admin Controls</span>
+              </span>
+              <i id="sidebar-subtree-chevron" data-lucide="chevron-up" class="w-3.5 h-3.5 text-slate-300 transition-transform"></i>
+            </button>
+
+            <div id="sidebar-subtree-items" class="ml-5 pl-3 border-l border-white/15 space-y-1">
+              <!-- Stock In/Out & Minus Tally -->
+              <button type="button" data-tab="stock" data-search-keys="stock in out minus tally inventory" class="nav-tab sidebar-nav-item w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/10 hover:text-white transition cursor-pointer">
+                <span class="flex items-center gap-2 min-w-0">
+                  <span class="w-2 h-2 rounded-full bg-lime-400 shrink-0"></span>
+                  <span id="tab-lbl-stock" class="truncate">Stock &amp; Minus Tally</span>
+                </span>
+                <span id="badge-minus-stock-count" class="hidden px-1.5 py-0.5 text-[9px] rounded-full bg-rose-500 text-white font-extrabold tabular-nums">0</span>
+              </button>
+
+              <!-- Manage Cashiers & Staff -->
+              <button type="button" data-tab="staff" data-search-keys="staff cashiers employees password" class="nav-tab sidebar-nav-item w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/10 hover:text-white transition cursor-pointer">
+                <span class="flex items-center gap-2 min-w-0">
+                  <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+                  <span id="tab-lbl-staff" class="truncate">Cashiers &amp; Staff</span>
+                </span>
+                <span id="badge-staff-count" class="px-1.5 py-0.5 text-[10px] rounded-full bg-white/10 text-slate-200 tabular-nums">0</span>
+              </button>
+
+              <!-- Bill History & Profit -->
+              <button type="button" data-tab="audit" data-search-keys="bill history monthly profit reports" class="nav-tab sidebar-nav-item w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/10 hover:text-white transition cursor-pointer">
+                <span class="flex items-center gap-2 min-w-0">
+                  <span class="w-2 h-2 rounded-full bg-indigo-400 shrink-0"></span>
+                  <span id="tab-lbl-audit" class="truncate">Bill History &amp; Profit</span>
+                </span>
+                <span id="badge-tx-count" class="px-1.5 py-0.5 text-[10px] rounded-full bg-white/10 text-slate-200 tabular-nums">0</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Printer & Paper Size Setup (Reports style) -->
+          <button id="btn-printer-setup" type="button" data-search-keys="printer thermal 80mm 58mm a4 paper setup" class="sidebar-nav-item w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-2xl text-xs font-semibold text-slate-200/90 hover:bg-white/10 hover:text-white transition cursor-pointer">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <i data-lucide="printer" class="w-4 h-4 shrink-0"></i>
+              <span class="truncate">Printer Setup</span>
+            </span>
+            <span id="nav-printer-badge-label" class="px-2 py-0.5 rounded-full bg-white/10 text-emerald-300 text-[10px] font-bold">80mm Thermal</span>
+          </button>
+
+          <!-- Backup JSON -->
+          <button id="btn-export-json" type="button" data-search-keys="backup json download export data" class="sidebar-nav-item w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-2xl text-xs font-semibold text-slate-200/90 hover:bg-white/10 hover:text-white transition cursor-pointer">
+            <span class="flex items-center gap-2.5 min-w-0">
+              <i data-lucide="download" class="w-4 h-4 shrink-0"></i>
+              <span id="lbl-backup-json" class="truncate">Backup JSON</span>
+            </span>
+          </button>
+
+          <!-- Settings / Admin Login & Reset Password -->
+          <div class="space-y-1">
+            <button id="btn-admin-auth" type="button" data-search-keys="settings admin owner login unlock password" class="sidebar-nav-item w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-2xl text-xs font-semibold text-slate-200/90 hover:bg-white/10 hover:text-white transition cursor-pointer">
+              <span class="flex items-center gap-2.5 min-w-0">
+                <i id="admin-auth-icon" data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+                <span id="admin-auth-label" class="truncate">Admin Settings</span>
+              </span>
+            </button>
+            <button id="btn-header-reset-admin-pass" type="button" class="hidden w-full flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/30 text-amber-200 text-[11px] font-bold transition cursor-pointer">
+              <i data-lucide="key-round" class="w-3.5 h-3.5 text-amber-300"></i>
+              <span>Reset Admin Password</span>
+            </button>
+          </div>
+
+          <!-- Bilingual Switcher Row (Night Mode Toggle Pill Style from Reference) -->
+          <div class="px-3 py-2.5 rounded-2xl flex items-center justify-between gap-2 text-xs font-semibold text-slate-200">
+            <span class="flex items-center gap-2.5">
+              <i data-lucide="languages" class="w-4 h-4 text-slate-300"></i>
+              <span>தமிழ் / EN</span>
+            </span>
+            <div class="bg-white/15 border border-white/15 rounded-full p-0.5 flex items-center" role="group" aria-label="Language Switcher">
+              <button type="button" id="btn-lang-en" onclick="setAppLanguage('en')" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold transition cursor-pointer bg-white text-slate-950 shadow-xs">
+                EN
+              </button>
+              <button type="button" id="btn-lang-ta" onclick="setAppLanguage('ta')" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold transition cursor-pointer text-slate-200 hover:text-white">
+                தமிழ்
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Shop Profile Card (Daniyal @clevr_ai Profile Footer Style) -->
+      <div class="p-3.5 border-t border-white/10 bg-black/20 shrink-0">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-full bg-slate-900 border-2 border-lime-400/80 flex items-center justify-center text-lime-300 font-serif font-black text-xs shrink-0">
+              SKM
+            </div>
+            <div class="min-w-0">
+              <div id="brand-address-short" class="text-xs font-bold text-white truncate">Ganguvarpatti • 625203</div>
+              <div id="live-clock" class="text-[10px] text-slate-300/80 tabular-nums truncate"></div>
+            </div>
+          </div>
+          <button type="button" onclick="toggleSiteHeader()" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer" title="Minimize Sidebar">
+            <i data-lucide="chevrons-up-down" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </aside>
 
   <!-- ======================================================================= -->
   <!-- MAIN WORKSPACE                                                          -->
   <!-- ======================================================================= -->
-  <main class="flex-1 max-w-[1640px] w-full mx-auto px-4 sm:px-6 py-3">
+  <main class="flex-1 min-w-0 w-full px-3.5 sm:px-5 py-3">
 
     <!-- ===================================================================== -->
     <!-- TAB 1: VISUAL PHOTO POS BILLING TERMINAL                              -->
@@ -1936,6 +1906,7 @@
     </section>
 
   </main>
+  </div>
 
   <!-- ======================================================================= -->
   <!-- MODAL 0: QUICK ADD BAKERY ITEM WITH MOBILE CAMERA PHOTO                 -->
@@ -2554,7 +2525,23 @@
     window.toggleSiteHeader = function() {
       const headerEl = document.getElementById('main-site-header');
       const showBtn = document.getElementById('btn-show-header-floating');
+      const backdrop = document.getElementById('sidebar-mobile-backdrop');
       if (!headerEl) return;
+
+      const isMobile = window.innerWidth < 1024;
+      if (isMobile) {
+        const isOpen = !headerEl.classList.contains('-translate-x-[115%]');
+        if (isOpen) {
+          headerEl.classList.add('-translate-x-[115%]');
+          if (backdrop) backdrop.classList.add('hidden');
+        } else {
+          headerEl.classList.remove('-translate-x-[115%]');
+          headerEl.classList.remove('header-collapsed');
+          if (backdrop) backdrop.classList.remove('hidden');
+        }
+        lucide.createIcons();
+        return;
+      }
 
       const isCurrentlyHidden = headerEl.classList.contains('header-collapsed');
       if (isCurrentlyHidden) {
@@ -2565,6 +2552,45 @@
         if (showBtn) showBtn.classList.remove('hidden');
       }
       lucide.createIcons();
+    };
+
+    window.toggleGlassSidebar = function(openState) {
+      const headerEl = document.getElementById('main-site-header');
+      const showBtn = document.getElementById('btn-show-header-floating');
+      const backdrop = document.getElementById('sidebar-mobile-backdrop');
+      if (!headerEl) return;
+      if (openState) {
+        headerEl.classList.remove('header-collapsed');
+        headerEl.classList.remove('-translate-x-[115%]');
+        if (showBtn) showBtn.classList.add('hidden');
+        if (backdrop && window.innerWidth < 1024) backdrop.classList.remove('hidden');
+      } else {
+        headerEl.classList.add('-translate-x-[115%]');
+        if (backdrop) backdrop.classList.add('hidden');
+      }
+      lucide.createIcons();
+    };
+
+    window.toggleSidebarSubtree = function() {
+      const box = document.getElementById('sidebar-subtree-items');
+      const chev = document.getElementById('sidebar-subtree-chevron');
+      if (!box) return;
+      box.classList.toggle('hidden');
+      if (chev) chev.classList.toggle('rotate-180');
+    };
+
+    window.filterSidebarMenuItems = function(query) {
+      const q = (query || '').toLowerCase().trim();
+      document.querySelectorAll('#main-site-header .sidebar-nav-item').forEach(el => {
+        if (el.classList.contains('admin-only-tab') && !uiState.isAdminLoggedIn) return;
+        const text = (el.textContent || '').toLowerCase();
+        const keys = (el.dataset.searchKeys || '').toLowerCase();
+        if (!q || text.includes(q) || keys.includes(q)) {
+          el.classList.remove('hidden');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
     };
 
     // -------------------------------------------------------------------------
@@ -3146,11 +3172,11 @@
       const btnTa = document.getElementById('btn-lang-ta');
       if (btnEn && btnTa) {
         if (uiState.lang === 'en') {
-          btnEn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer bg-amber-500 text-slate-950';
-          btnTa.className = 'px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer text-amber-200 hover:text-white';
+          btnEn.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold transition cursor-pointer bg-white text-slate-950 shadow-xs';
+          btnTa.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold transition cursor-pointer text-slate-200 hover:text-white';
         } else {
-          btnTa.className = 'px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer bg-amber-500 text-slate-950';
-          btnEn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition cursor-pointer text-amber-200 hover:text-white';
+          btnTa.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold transition cursor-pointer bg-white text-slate-950 shadow-xs';
+          btnEn.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-extrabold transition cursor-pointer text-slate-200 hover:text-white';
         }
       }
 
@@ -3356,15 +3382,15 @@
       const adminTabs = document.querySelectorAll('.admin-only-tab');
 
       if (uiState.isAdminLoggedIn) {
-        authBtn.className = 'bg-emerald-900/90 hover:bg-emerald-800 border border-emerald-500/60 text-emerald-200 text-xs font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 cursor-pointer';
+        authBtn.className = 'sidebar-nav-item w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-2xl text-xs font-bold bg-lime-400/15 border border-lime-400/40 text-lime-200 hover:bg-lime-400/25 transition cursor-pointer';
         authLabel.textContent = t.adminActive;
         authIcon.setAttribute('data-lucide', 'shield-check');
         if (headerResetBtn) headerResetBtn.classList.remove('hidden');
         adminTabs.forEach(tb => tb.classList.remove('hidden'));
       } else {
-        authBtn.className = 'bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 text-xs font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 cursor-pointer';
+        authBtn.className = 'sidebar-nav-item w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-2xl text-xs font-semibold text-slate-200/90 hover:bg-white/10 hover:text-white transition cursor-pointer';
         authLabel.textContent = t.adminLogin;
-        authIcon.setAttribute('data-lucide', 'shield-alert');
+        authIcon.setAttribute('data-lucide', 'settings');
         if (headerResetBtn) headerResetBtn.classList.add('hidden');
         adminTabs.forEach(tb => tb.classList.add('hidden'));
         if (['menu', 'stock', 'staff', 'audit'].includes(uiState.activeTab)) {
@@ -3469,6 +3495,11 @@
 
       const txBadgeEl = document.getElementById('badge-tx-count');
       if (txBadgeEl) txBadgeEl.textContent = DB.bills.length;
+      const todayBillsPill = document.getElementById('sidebar-today-bills-pill');
+      if (todayBillsPill) {
+        const todayCount = DB.bills.filter(b => !b.isVoided && b.date === todayIso).length;
+        todayBillsPill.textContent = todayCount;
+      }
 
       const minusCount = DB.menu.filter(m => getItemNetStock(m) < 0).length;
       const minusBadge = document.getElementById('badge-minus-stock-count');
@@ -6540,8 +6571,17 @@
       });
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
       document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+      if (window.innerWidth < 1024) toggleGlassSidebar(false);
       refreshAll();
     }
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        toggleGlassSidebar(true);
+        document.getElementById('sidebar-menu-search')?.focus();
+      }
+    });
 
     function refreshAll() {
       renderTopBar();
