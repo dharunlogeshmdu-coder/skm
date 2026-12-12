@@ -1789,25 +1789,54 @@
         </div>
       </div>
 
-      <!-- Admin Item-Wise Sold Quantity Breakdown -->
+      <!-- Admin Item-Wise Sold Quantity Report (Today / Day / Month / Year filters) -->
       <div class="bg-white border border-slate-200/90 rounded-2xl shadow-sm overflow-hidden">
         <div class="px-4 py-3 bg-amber-50/70 border-b border-amber-200/80 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <i data-lucide="croissant" class="w-4 h-4 text-amber-700"></i>
             <div>
-              <h3 class="text-xs sm:text-sm font-bold text-slate-900">Today's Item-Wise Sold Quantity Report</h3>
-              <p id="item-sold-reset-subtitle" class="text-[11px] text-amber-800">Auto-resets every night at 12:00 AM midnight • Showing today's item counts</p>
+              <h3 class="text-xs sm:text-sm font-bold text-slate-900">Item-Wise Sold Quantity Report</h3>
+              <p id="item-sold-reset-subtitle" class="text-[11px] text-amber-800">Today</p>
             </div>
           </div>
-          <div class="flex items-center gap-3">
-            <span id="item-sold-total-badge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-600 text-white tabular-nums">0 Total Qty Sold</span>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span id="item-sold-total-badge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-600 text-white tabular-nums">0 Items Sold</span>
+            <button id="btn-print-item-sold" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-white text-[11px] font-bold cursor-pointer bg-slate-900 hover:bg-slate-800"><i data-lucide="printer" class="w-3.5 h-3.5 text-amber-400"></i><span>Print</span></button>
+            <button id="btn-pdf-item-sold" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-white text-[11px] font-bold cursor-pointer bg-rose-600 hover:bg-rose-700"><i data-lucide="file-down" class="w-3.5 h-3.5"></i><span>PDF</span></button>
+            <button id="btn-csv-item-sold" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-white text-[11px] font-bold cursor-pointer bg-emerald-600 hover:bg-emerald-700"><i data-lucide="download" class="w-3.5 h-3.5"></i><span>CSV</span></button>
             <button id="btn-toggle-item-sold" type="button" class="text-xs font-bold text-amber-800 hover:text-amber-950 underline cursor-pointer">
               <span id="item-sold-toggle-label">Hide Items</span>
             </button>
           </div>
         </div>
-        <div id="item-sold-container" class="p-4">
-          <div id="item-sold-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+        <div id="item-sold-container">
+          <div class="px-4 pt-4 flex flex-wrap items-end gap-2.5">
+            <div>
+              <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Period</label>
+              <div class="inline-flex flex-wrap rounded-xl bg-slate-100 p-1 border border-slate-200 gap-0.5">
+                <button type="button" data-item-period="today" class="item-period-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white transition cursor-pointer">Today</button>
+                <button type="button" data-item-period="day" class="item-period-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white transition cursor-pointer">Day</button>
+                <button type="button" data-item-period="month" class="item-period-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white transition cursor-pointer">Month</button>
+                <button type="button" data-item-period="year" class="item-period-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white transition cursor-pointer">Year</button>
+                <button type="button" data-item-period="all" class="item-period-btn px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white transition cursor-pointer">All Time</button>
+              </div>
+            </div>
+            <div id="item-wrap-day" class="hidden w-36"><label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Select Date</label><input id="item-filter-day" type="date" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-800" /></div>
+            <div id="item-wrap-month" class="hidden w-44"><label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Select Month</label><select id="item-filter-month" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-800"></select></div>
+            <div id="item-wrap-year" class="hidden w-28"><label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Select Year</label><select id="item-filter-year" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-800"></select></div>
+            <div class="w-44"><label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Find Item</label><input id="item-filter-search" type="text" placeholder="puffs, cake..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-800" /></div>
+            <div class="w-36"><label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">Sort By</label>
+              <select id="item-filter-sort" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-800">
+                <option value="amount">Highest Sales</option>
+                <option value="qty">Highest Qty</option>
+                <option value="name">Name A → Z</option>
+              </select>
+            </div>
+          </div>
+          <div id="item-sold-summary" class="px-4 pt-3 grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+          <div class="p-4">
+            <div id="item-sold-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5"></div>
+          </div>
         </div>
       </div>
 
@@ -2153,10 +2182,18 @@
       </div>
 
       <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3 no-print">
-        <button id="btn-print-zreport" type="button" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold flex items-center gap-2 transition cursor-pointer">
-          <i data-lucide="printer" class="w-4 h-4 text-amber-400"></i>
-          <span>Print Z-Report</span>
-        </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-print-zreport" type="button" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold flex items-center gap-2 transition cursor-pointer">
+            <i data-lucide="printer" class="w-4 h-4 text-amber-400"></i>
+            <span>Print Z-Report</span>
+          </button>
+          <div class="inline-flex flex-wrap items-center gap-1.5 pl-2 border-l border-slate-300">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Items Sold List</span>
+            <button id="btn-slip-print" type="button" class="px-3 py-2.5 rounded-xl text-white text-xs font-bold flex items-center gap-1.5 transition cursor-pointer bg-amber-600 hover:bg-amber-700"><i data-lucide="printer" class="w-3.5 h-3.5"></i><span>Print</span></button>
+            <button id="btn-slip-pdf" type="button" class="px-3 py-2.5 rounded-xl text-white text-xs font-bold flex items-center gap-1.5 transition cursor-pointer bg-rose-600 hover:bg-rose-700"><i data-lucide="file-down" class="w-3.5 h-3.5"></i><span>PDF</span></button>
+            <button id="btn-slip-csv" type="button" class="px-3 py-2.5 rounded-xl text-white text-xs font-bold flex items-center gap-1.5 transition cursor-pointer bg-emerald-600 hover:bg-emerald-700"><i data-lucide="download" class="w-3.5 h-3.5"></i><span>CSV</span></button>
+          </div>
+        </div>
         <div class="flex items-center gap-2">
           <button id="btn-cancel-reconcile" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold transition cursor-pointer">
             Cancel
@@ -3054,6 +3091,12 @@
       stockFilter: 'all',
       dailySummaryVisible: true,
       itemSoldVisible: true,
+      itemPeriod: 'today',
+      itemDay: TODAY_ISO,
+      itemMonth: CURRENT_MONTH_ISO,
+      itemYear: TODAY_ISO.slice(0, 4),
+      itemSort: 'amount',
+      itemSearch: '',
       reconcileTargetStaffId: null,
       settlePaymentMode: 'Cash',
       adminSavedSearchQuery: '',
@@ -5552,6 +5595,201 @@
       });
     }
 
+    // -------------------------------------------------------------------------
+    // ITEM-WISE SOLD REPORT: Today / Day / Month / Year / All-Time filters
+    // -------------------------------------------------------------------------
+    function itemPeriodMatches(billDate) {
+      switch (uiState.itemPeriod) {
+        case 'today': return billDate === getLocalISODate(0);
+        case 'day': return billDate === uiState.itemDay;
+        case 'month': return billDate.slice(0, 7) === uiState.itemMonth;
+        case 'year': return billDate.slice(0, 4) === uiState.itemYear;
+        default: return true;
+      }
+    }
+
+    function getItemPeriodLabel() {
+      const p = uiState.itemPeriod;
+      if (p === 'today') return `Today • ${formatDisplayDate(getLocalISODate(0))}`;
+      if (p === 'day') return formatDisplayDate(uiState.itemDay);
+      if (p === 'month') return formatMonthLabel(uiState.itemMonth);
+      if (p === 'year') return `Year ${uiState.itemYear}`;
+      return 'All Time';
+    }
+
+    function aggregateSoldItems(billFilter) {
+      const todayIso = getLocalISODate(0);
+      const map = {};
+      let bills = 0;
+      DB.bills.forEach(bill => {
+        if (bill.isVoided || !billFilter(bill, bill.date || todayIso)) return;
+        bills++;
+        (bill.items || []).forEach(it => {
+          const uType = it.unitType || 'Piece';
+          const lineVal = typeof it.lineTotal === 'number' ? it.lineTotal : calculateLineAmount(it.price, it.qty, uType);
+          if (!map[it.name]) map[it.name] = { name: it.name, tamilName: it.tamilName || '', unitType: uType, qty: 0, amount: 0 };
+          map[it.name].qty += Number(it.qty) || 0;
+          map[it.name].amount += lineVal;
+        });
+      });
+      return { items: Object.values(map), bills };
+    }
+
+    function getItemSalesData(staffId) {
+      const { items: all, bills } = aggregateSoldItems((b, d) => (staffId === 'All' || b.staffId === staffId) && itemPeriodMatches(d));
+      const q = (uiState.itemSearch || '').toLowerCase().trim();
+      const items = all.filter(it => !q || `${it.name} ${it.tamilName}`.toLowerCase().includes(q));
+      const rank = it => (it.unitType === 'Piece' ? 0 : 1);
+      if (uiState.itemSort === 'qty') items.sort((a, b) => rank(a) - rank(b) || b.qty - a.qty);
+      else if (uiState.itemSort === 'name') items.sort((a, b) => a.name.localeCompare(b.name));
+      else items.sort((a, b) => b.amount - a.amount);
+      return { items, bills };
+    }
+
+    function renderItemSoldReport(curStaff) {
+      curStaff = curStaff || document.getElementById('audit-filter-staff').value || 'All';
+      const todayIso = getLocalISODate(0);
+
+      const months = Array.from(new Set([todayIso.slice(0, 7), uiState.itemMonth, ...DB.bills.map(b => b.month || (b.date || todayIso).slice(0, 7))])).sort().reverse();
+      const years = Array.from(new Set([todayIso.slice(0, 4), uiState.itemYear, ...DB.bills.map(b => (b.date || todayIso).slice(0, 4))])).sort().reverse();
+      document.getElementById('item-filter-month').innerHTML = months.map(m => `<option value="${m}">${formatMonthLabel(m)}</option>`).join('');
+      document.getElementById('item-filter-year').innerHTML = years.map(y => `<option value="${y}">${y}</option>`).join('');
+      document.getElementById('item-filter-day').value = uiState.itemDay;
+      document.getElementById('item-filter-month').value = uiState.itemMonth;
+      document.getElementById('item-filter-year').value = uiState.itemYear;
+      document.getElementById('item-filter-sort').value = uiState.itemSort;
+
+      document.querySelectorAll('.item-period-btn').forEach(b => {
+        const on = b.dataset.itemPeriod === uiState.itemPeriod;
+        b.className = 'item-period-btn px-2.5 py-1 rounded-lg text-xs transition cursor-pointer ' +
+          (on ? 'font-bold bg-amber-600 text-white shadow-2xs' : 'font-semibold text-slate-700 hover:bg-white');
+      });
+      ['day', 'month', 'year'].forEach(k => document.getElementById(`item-wrap-${k}`).classList.toggle('hidden', uiState.itemPeriod !== k));
+
+      const { items, bills } = getItemSalesData(curStaff);
+      const totalSales = items.reduce((t, i) => t + i.amount, 0);
+      const totalPieces = items.reduce((t, i) => t + (i.unitType === 'Piece' ? i.qty : 0), 0);
+
+      document.getElementById('item-sold-reset-subtitle').textContent = `${getItemPeriodLabel()} • ${bills} bills`;
+      document.getElementById('item-sold-total-badge').textContent = `${items.length} Items Sold`;
+
+      const tile = (label, val, cls) => `<div class="bg-slate-50 border border-slate-200/90 rounded-xl px-3 py-2"><div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${label}</div><div class="text-sm font-extrabold tabular-nums ${cls}">${val}</div></div>`;
+      document.getElementById('item-sold-summary').innerHTML =
+        tile('Distinct Items', items.length, 'text-slate-900') +
+        tile('Pieces Sold', totalPieces, 'text-emerald-700') +
+        tile('Bills', bills, 'text-slate-900') +
+        tile('Item Sales', formatINR(totalSales), 'text-amber-800');
+
+      const grid = document.getElementById('item-sold-grid');
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-4 text-xs text-slate-400">No items sold for ${getItemPeriodLabel()}.</div>`;
+        return;
+      }
+      const maxAmt = Math.max(...items.map(i => i.amount), 1);
+      grid.innerHTML = items.map((it, idx) => {
+        const pct = Math.max(8, Math.round((it.amount / maxAmt) * 100));
+        return `
+          <div class="bg-slate-50 border border-slate-200/90 rounded-xl p-3 flex flex-col justify-between gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-extrabold text-slate-900 truncate" title="${it.name}">
+                  <span class="text-amber-700 mr-1">#${idx + 1}</span>${getDisplayItemName(it)}
+                </div>
+                <div class="text-[11px] font-semibold text-slate-500 tabular-nums mt-0.5">Sales: ${formatINR(it.amount)}</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold tabular-nums shrink-0 shadow-2xs">
+                ${formatMeasureDisplay(it.qty, it.unitType || 'Piece')}
+              </span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full bg-amber-500 rounded-full" style="width: ${pct}%"></div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // ITEM SOLD SLIP (e.g. Egg Puff 4 • Tea 5 • Total 9) — Print / PDF / CSV
+    // -------------------------------------------------------------------------
+    function getTotalQtyText(items) {
+      const by = {};
+      items.forEach(i => { const u = i.unitType || 'Piece'; by[u] = (by[u] || 0) + (Number(i.qty) || 0); });
+      const keys = Object.keys(by);
+      if (keys.length === 0) return '0';
+      if (keys.length === 1 && keys[0] === 'Piece') return String(by.Piece);
+      return keys.map(u => u === 'Piece' ? `${by[u]} pcs` : formatMeasureDisplay(by[u], u)).join(' + ');
+    }
+
+    function buildItemSlipHtml(ctx) {
+      const total = ctx.items.reduce((t, i) => t + i.amount, 0);
+      const row = 'display:flex; gap:6px; padding:3px 0; border-bottom:1.5px dotted #000;';
+      const rows = ctx.items.map((it, i) => `
+        <div style="${row}"><span style="flex:1;">${i + 1}. ${it.name}</span>
+          <span style="min-width:60px; text-align:right;">${formatMeasureDisplay(it.qty, it.unitType || 'Piece')}</span>
+          <span style="min-width:80px; text-align:right;">${formatINR(it.amount)}</span></div>`).join('');
+      const tot = 'display:flex; justify-content:space-between; font-size:16px; font-weight:900; padding-top:4px;';
+      return `
+        <div style="text-align:center; border-bottom:2.5px dashed #000; padding-bottom:6px; margin-bottom:6px; color:#000;">
+          <div style="font-size:20px; font-weight:900;">${HOTEL_INFO.name}</div>
+          <div style="font-size:14px; font-weight:900; margin-top:4px;">${ctx.title}</div>
+        </div>
+        <div style="font-size:13.5px; font-weight:800; margin-bottom:6px; color:#000;">${ctx.lines.map(l => `<div>${l}</div>`).join('')}</div>
+        <div style="display:flex; gap:6px; font-weight:900; border-bottom:2px solid #000; padding-bottom:3px; color:#000;">
+          <span style="flex:1;">ITEM</span><span style="min-width:60px; text-align:right;">QTY</span><span style="min-width:80px; text-align:right;">AMOUNT</span>
+        </div>
+        <div style="font-size:14px; font-weight:800; color:#000;">${rows}</div>
+        <div style="border-top:2.5px solid #000; margin-top:6px; color:#000;">
+          <div style="${tot}"><span>TOTAL QTY</span><span>${getTotalQtyText(ctx.items)}</span></div>
+          <div style="${tot}"><span>TOTAL AMOUNT</span><span>${formatINR(total)}</span></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:900; padding-top:22px; color:#000;">
+          <span>_______________<br/>Cashier Sign</span><span>_______________<br/>Owner Sign</span>
+        </div>`;
+    }
+
+    function downloadItemSlipCSV(ctx) {
+      const esc = v => `"${String(v).replace(/"/g, '""')}"`;
+      const total = ctx.items.reduce((t, i) => t + i.amount, 0);
+      const rows = [['S.No', 'Item', 'Qty', 'Unit', 'Amount (INR)'].map(esc).join(',')];
+      ctx.items.forEach((it, i) => rows.push([i + 1, esc(it.name), it.qty, it.unitType || 'Piece', it.amount.toFixed(2)].join(',')));
+      rows.push(['', esc('TOTAL QTY'), esc(getTotalQtyText(ctx.items)), '', ''].join(','));
+      rows.push(['', esc('TOTAL AMOUNT'), '', '', total.toFixed(2)].join(','));
+      const blob = new Blob(['\ufeff' + rows.join('\n')], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `SKM_Items_${String(ctx.fileTag).replace(/[^A-Za-z0-9]+/g, '_')}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast('CSV Downloaded', `${ctx.items.length} items saved to your downloads.`, 'success');
+    }
+
+    function runItemSlip(action, ctx) {
+      if (!ctx || ctx.items.length === 0) {
+        showToast('No Items Sold', 'No items sold for this period yet.', 'warning');
+        return;
+      }
+      if (action === 'csv') { downloadItemSlipCSV(ctx); return; }
+      if (action === 'pdf') showToast('Save as PDF', 'In the print window, choose "Save as PDF" as the destination.', 'success');
+      triggerCleanPrint(buildItemSlipHtml(ctx), action === 'pdf' ? 'paper-pdf-report' : `paper-${uiState.paperSize}`);
+    }
+
+    function getAdminItemSlipCtx() {
+      const { items, bills } = getItemSalesData(document.getElementById('audit-filter-staff').value || 'All');
+      return { title: 'ITEM-WISE SOLD REPORT', lines: [`Period: <strong>${getItemPeriodLabel()}</strong>`, `Bills: <strong>${bills}</strong>`], items, fileTag: getItemPeriodLabel() };
+    }
+
+    function getShiftItemSlipCtx() {
+      const staff = DB.staff.find(s => s.id === uiState.reconcileTargetStaffId);
+      if (!staff) return null;
+      const date = uiState.collectionDateFilter || getLocalISODate(0);
+      const { items, bills } = aggregateSoldItems((b, d) => b.staffId === staff.id && d === date);
+      items.sort((a, b) => b.amount - a.amount);
+      return { title: 'ITEMS SOLD SUMMARY', lines: [`Date: <strong>${formatDisplayDate(date)}</strong>`, `Employee: <strong>${staff.name} (${staff.id})</strong>`, `Bills: <strong>${bills}</strong>`], items, fileTag: `${staff.name}_${date}` };
+    }
+
     function renderAuditLogTab() {
       const monthSelect = document.getElementById('audit-filter-month');
       const todayIso = getLocalISODate(0);
@@ -5596,34 +5834,8 @@
 
       let totalRev = 0, totalCash = 0, totalUpi = 0, totalCard = 0, regCount = 0, guestCount = 0;
       const dailyMap = {};
-      const itemSoldMap = {};
-
       const isSingleDaySelected = uiState.auditDateFrom && uiState.auditDateTo && uiState.auditDateFrom === uiState.auditDateTo;
       const itemSoldTargetDate = isSingleDaySelected ? uiState.auditDateFrom : todayIso;
-      const itemSoldSubtitleEl = document.getElementById('item-sold-reset-subtitle');
-      if (itemSoldSubtitleEl) {
-        itemSoldSubtitleEl.textContent = itemSoldTargetDate === todayIso
-          ? `Today (${formatDisplayDate(todayIso)}) • Resets automatically every night at 12:00 AM midnight`
-          : `Showing item counts for ${formatDisplayDate(itemSoldTargetDate)}`;
-      }
-
-      DB.bills.forEach(bill => {
-        if (bill.isVoided) return;
-        const bDate = bill.date || todayIso;
-        const matchStaff = curStaff === 'All' || bill.staffId === curStaff;
-        if (bDate === itemSoldTargetDate && matchStaff) {
-          (bill.items || []).forEach(it => {
-            const key = it.name;
-            const uType = it.unitType || 'Piece';
-            const lineVal = typeof it.lineTotal === 'number' ? it.lineTotal : calculateLineAmount(it.price, it.qty, uType);
-            if (!itemSoldMap[key]) {
-              itemSoldMap[key] = { name: it.name, tamilName: it.tamilName || '', unitType: uType, qty: 0, amount: 0 };
-            }
-            itemSoldMap[key].qty += (Number(it.qty) || 0);
-            itemSoldMap[key].amount += lineVal;
-          });
-        }
-      });
 
       validBills.forEach(bill => {
         totalRev += bill.total;
@@ -5665,36 +5877,7 @@
       renderAdminShortageSection();
       renderDailyProfitCalculatorSection(itemSoldTargetDate, 'All', curStaff);
 
-      const soldItemsArr = Object.values(itemSoldMap).sort((a, b) => b.amount - a.amount);
-      const maxItemAmt = soldItemsArr.length > 0 ? soldItemsArr[0].amount : 1;
-
-      document.getElementById('item-sold-total-badge').textContent = `${soldItemsArr.length} Items Sold`;
-      const itemSoldGrid = document.getElementById('item-sold-grid');
-      if (soldItemsArr.length === 0) {
-        itemSoldGrid.innerHTML = `<div class="col-span-full text-center py-4 text-xs text-slate-400">No items sold in the selected period.</div>`;
-      } else {
-        itemSoldGrid.innerHTML = soldItemsArr.map((it, idx) => {
-          const pct = Math.max(8, Math.round((it.amount / maxItemAmt) * 100));
-          return `
-            <div class="bg-slate-50 border border-slate-200/90 rounded-xl p-3 flex flex-col justify-between gap-2">
-              <div class="flex items-start justify-between gap-2">
-                <div class="min-w-0">
-                  <div class="text-xs font-extrabold text-slate-900 truncate" title="${it.name}">
-                    <span class="text-amber-700 mr-1">#${idx + 1}</span>${getDisplayItemName(it)}
-                  </div>
-                  <div class="text-[11px] font-semibold text-slate-500 tabular-nums mt-0.5">Sales: ${formatINR(it.amount)}</div>
-                </div>
-                <span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold tabular-nums shrink-0 shadow-2xs">
-                  ${formatMeasureDisplay(it.qty, it.unitType || 'Piece')}
-                </span>
-              </div>
-              <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
-                <div class="h-full bg-amber-500 rounded-full" style="width: ${pct}%"></div>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
+      renderItemSoldReport(curStaff);
 
       const dailyRows = Object.values(dailyMap).sort((a, b) => b.date.localeCompare(a.date));
       const dailyTbody = document.getElementById('daily-summary-tbody');
@@ -6288,6 +6471,8 @@
       uiState.auditMonthFilter = 'All';
       uiState.auditDateFrom = isoDate;
       uiState.auditDateTo = isoDate;
+      uiState.itemPeriod = 'day';
+      uiState.itemDay = isoDate;
       renderAuditLogTab();
       showToast('Filtered by Date', `Showing bills for ${formatDisplayDate(isoDate)}.`, 'success');
     };
@@ -7625,6 +7810,21 @@
             showToast('Weekly Ranking Reset', 'Weekly Top 5 counters reset starting from today.', 'success');
           }
         );
+      });
+
+      // Item-Wise Sold Report filters (Today / Day / Month / Year / All)
+      document.querySelectorAll('.item-period-btn').forEach(btn => btn.addEventListener('click', () => {
+        uiState.itemPeriod = btn.dataset.itemPeriod;
+        renderItemSoldReport();
+      }));
+      document.getElementById('item-filter-day').addEventListener('change', e => { if (e.target.value) { uiState.itemDay = e.target.value; renderItemSoldReport(); } });
+      document.getElementById('item-filter-month').addEventListener('change', e => { uiState.itemMonth = e.target.value; renderItemSoldReport(); });
+      document.getElementById('item-filter-year').addEventListener('change', e => { uiState.itemYear = e.target.value; renderItemSoldReport(); });
+      document.getElementById('item-filter-sort').addEventListener('change', e => { uiState.itemSort = e.target.value; renderItemSoldReport(); });
+      document.getElementById('item-filter-search').addEventListener('input', e => { uiState.itemSearch = e.target.value; renderItemSoldReport(); });
+      ['print', 'pdf', 'csv'].forEach(act => {
+        document.getElementById(`btn-${act}-item-sold`).addEventListener('click', () => runItemSlip(act, getAdminItemSlipCtx()));
+        document.getElementById(`btn-slip-${act}`).addEventListener('click', () => runItemSlip(act, getShiftItemSlipCtx()));
       });
 
       document.getElementById('btn-export-monthly-csv').addEventListener('click', exportFilteredBillsCSV);
